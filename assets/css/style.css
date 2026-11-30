@@ -1305,3 +1305,9 @@ body.over-film .cs-world .hero-title { font-size: clamp(36px, 5vw, 76px); color:
 
 
 .orn-r { background: linear-gradient(160deg, #fff3c8 0%, #e2b55c 38%, #9a6a22 62%, #f0d28c 80%, #8a5c1a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 1px 0 rgba(60,20,5,.55)) drop-shadow(0 0 6px rgba(255,200,120,.25)); opacity: .95; }
+/* Chapters with nothing beside them: text runs wide instead of leaving half the screen empty */
+.chapter.text-only, body.dark-page .chapter.text-only { grid-template-columns: minmax(0, 1fr); padding-block: clamp(48px, 6vw, 96px); }
+.chapter.text-only .chapter-text { position: static; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: clamp(32px, 6vw, 110px); align-items: end; max-width: none; }
+.chapter.text-only .chapter-text > .label { grid-column: 1 / -1; }
+.chapter.text-only .chapter-text p { font-size: clamp(19px, 1.5vw, 24px); }
+@media (max-width: 860px) { .chapter.text-only .chapter-text { grid-template-columns: minmax(0, 1fr); } }

@@ -315,7 +315,7 @@
       ? el("video", { src, muted: "", loop: "", playsinline: "", autoplay: "", preload: "metadata" })
       : el("img", { src, alt: "", loading: "lazy" });
     return el("div", { class: "chapters" }, list.map((c) =>
-      el("section", { class: "chapter reveal in" + (c.wall || c.pairs || c.journey ? " wall" : "") },
+      el("section", { class: "chapter reveal in" + (c.wall || c.pairs || c.journey ? " wall" : "") + (!(c.media && c.media.length) && !c.pairs && !c.journey && !c.reels && !(c.instagram && c.instagram.length) && !(c.list && c.list.length) ? " text-only" : "") },
         el("div", { class: "chapter-text" },
           el("span", { class: "label", text: c.label }),
           el("h2", { class: "display-md", text: c.title, "data-split": "" }),
