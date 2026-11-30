@@ -239,11 +239,143 @@
     hint(world, stitch ? (touchy ? "Drag to stitch" : "Move to stitch") : (touchy ? "Drag to write in chalk" : "Move to write in chalk"));
   }
 
+
+  // ---------- Curtain: red velvet drapes with a gold R close over the House; you part them ----------
+  function curtain(world) {
+    const o = overlay(world), { ctx, m } = o;
+    let open = 0, target = 0, nudged = 0;
+    const touchOpen = () => { target = 1; };
+    world.addEventListener("pointerdown", touchOpen); world.addEventListener("touchstart", touchOpen, { passive: true });
+    function panel(x0, w, W, H, side, t, lean) {
+      const folds = 9, fw = w / folds;
+      for (let i = 0; i < folds; i++) {
+        const fx = x0 + i * fw, sway = Math.sin(t * 0.9 + i * 0.7) * 2 + lean * (side < 0 ? (i / folds) : (1 - i / folds));
+        const g = ctx.createLinearGradient(fx, 0, fx + fw, 0);
+        g.addColorStop(0, "#3e0508"); g.addColorStop(0.35, "#8e0f17"); g.addColorStop(0.55, "#b5161f"); g.addColorStop(0.8, "#6a0a10"); g.addColorStop(1, "#2a0306");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(fx, 0); ctx.lineTo(fx + fw + 1, 0);
+        ctx.quadraticCurveTo(fx + fw + sway, H * 0.6, fx + fw + sway * 1.6 + 1, H); ctx.lineTo(fx + sway * 1.6, H);
+        ctx.quadraticCurveTo(fx + sway, H * 0.6, fx, 0); ctx.fill();
+      }
+      const sh = ctx.createLinearGradient(0, 0, 0, H); sh.addColorStop(0, "rgba(0,0,0,.35)"); sh.addColorStop(0.15, "rgba(0,0,0,0)"); sh.addColorStop(0.85, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(0,0,0,.45)");
+      ctx.fillStyle = sh; ctx.fillRect(x0, 0, w, H);
+      ctx.fillStyle = "rgba(201,160,80,.9)"; ctx.fillRect(x0, H * 0.985, w, H * 0.015); // gold hem
+    }
+    o.loop((now) => {
+      const { W, H } = o.size(), t = now / 1000;
+      const r = world.getBoundingClientRect(), sp = Math.min(1, Math.max(0, -r.top / (r.height * 0.35)));
+      if (now - m.t < 150 && m.x > -999) { nudged = Math.min(1, nudged + 0.03); }
+      target = Math.max(target, nudged * 0.9, sp);
+      if (now > 7000 + (world._t0 || (world._t0 = now)) && target < 1) target = Math.min(1, target + 0.004); // opens on its own after a while
+      open += (target - open) * 0.05;
+      ctx.clearRect(0, 0, W, H);
+      if (open > 0.995) return;
+      const ease = 1 - Math.pow(1 - open, 2), half = W / 2, w = half * (1 - ease * 0.86) + 2;
+      const lean = m.x > -999 && now - m.t < 400 ? (m.x / W - 0.5) * 30 : 0;
+      panel(0, w, W, H, -1, t, lean); panel(W - w, w, W, H, 1, t, lean);
+      if (open < 0.25) { // the gold R where the drapes meet
+        ctx.globalAlpha = 1 - open * 4; ctx.fillStyle = "#d9b469"; ctx.font = `italic ${Math.round(Math.min(W, H) * 0.16)}px Gloock, Georgia, serif`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 18; ctx.fillText("R", half, H * 0.42);
+        ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+      }
+    });
+    hint(world, touchy ? "Tap to open the House" : "Move to part the curtains");
+  }
+
+  // ---------- Bourbon: your cursor pours. A stream falls into a glass that fills as you go ----------
+  function bourbon(world) {
+    const o = overlay(world), { ctx, m } = o; o.c.classList.add("fx-pour");
+    let level = 0.04, holding = false; const drops = [];
+    world.addEventListener("pointerdown", () => holding = true); addEventListener("pointerup", () => holding = false);
+    world.addEventListener("touchstart", () => holding = true, { passive: true }); addEventListener("touchend", () => holding = false);
+    const surf = (x, W, y0, t) => y0 + Math.sin(x / 90 + t * 1.6) * 4 + Math.sin(x / 37 - t * 2.3) * 2;
+    o.loop((now) => {
+      const { W, H } = o.size(), t = now / 1000;
+      const pouring = m.x > -999 && (now - m.t < 250 || holding);
+      const r = world.getBoundingClientRect(), sp = Math.min(1, Math.max(0, -r.top / (r.height * 0.8)));
+      if (pouring) level = Math.min(0.62, level + (holding ? 0.0016 : 0.0007));
+      level = Math.max(level, 0.04 + sp * 0.5);
+      const y0 = H * (1 - level);
+      ctx.clearRect(0, 0, W, H);
+      // pool
+      const g = ctx.createLinearGradient(0, y0 - 20, 0, H);
+      g.addColorStop(0, "rgba(226,140,40,.78)"); g.addColorStop(0.3, "rgba(186,92,16,.85)"); g.addColorStop(1, "rgba(100,40,5,.92)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, H);
+      for (let x = 0; x <= W; x += 8) { const d = pouring ? Math.exp(-Math.pow((x - m.x) / 40, 2)) : 0; ctx.lineTo(x, surf(x, W, y0, t) + d * (6 + Math.sin(t * 20) * 3)); }
+      ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+      // the stream
+      if (pouring && m.y < y0) {
+        const sw = holding ? 9 : 6, sg = ctx.createLinearGradient(m.x - sw, 0, m.x + sw, 0);
+        sg.addColorStop(0, "rgba(140,60,10,.85)"); sg.addColorStop(0.45, "rgba(240,170,70,.95)"); sg.addColorStop(1, "rgba(140,60,10,.85)");
+        ctx.fillStyle = sg; ctx.beginPath(); ctx.moveTo(m.x - sw * 0.6, m.y);
+        for (let y = m.y; y <= y0; y += 12) ctx.lineTo(m.x - sw * (0.6 + (y - m.y) / H * 0.5) + Math.sin(y / 18 + t * 12) * 1.2, y);
+        for (let y = y0; y >= m.y; y -= 12) ctx.lineTo(m.x + sw * (0.6 + (y - m.y) / H * 0.5) + Math.sin(y / 18 + t * 12) * 1.2, y);
+        ctx.fill();
+        for (let k = 0; k < (holding ? 3 : 2); k++) drops.push({ x: m.x, y: y0, vx: (Math.random() - 0.5) * 4, vy: -Math.random() * 4 - 1, life: 1 });
+      }
+      for (let i = drops.length - 1; i >= 0; i--) { const d = drops[i]; d.vy += 0.25; d.x += d.vx; d.y += d.vy; d.life -= 0.035;
+        if (d.life <= 0 || d.y > y0 + 8) { drops.splice(i, 1); continue; }
+        ctx.fillStyle = `rgba(240,170,70,${d.life.toFixed(2)})`; ctx.beginPath(); ctx.arc(d.x, d.y, 2.4, 0, 6.283); ctx.fill(); }
+      ctx.strokeStyle = "rgba(255,214,150,.6)"; ctx.lineWidth = 1.5; ctx.beginPath();
+      for (let x = 0; x <= W; x += 8) { const y = surf(x, W, y0, t); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+    });
+    hint(world, touchy ? "Touch and hold to pour" : "Move to pour. Hold to pour faster");
+  }
+
+  // ---------- Stickers: click to slap campus patches on the page, like a laptop lid ----------
+  function stickers(world) {
+    const o = overlay(world), { ctx } = o; const placed = [];
+    const designs = [
+      { t: "THIRD\nSEMESTER", bg: "#111", fg: "#f2efe6", shape: "round" },
+      { t: "1867", bg: "#7a1424", fg: "#f4e9d8", shape: "round" },
+      { t: "MECCA", bg: "#1b2a55", fg: "#e8352d", shape: "pill" },
+      { t: "HOUSE", bg: "#f2efe6", fg: "#7a1424", shape: "pill" },
+      { t: "FAMU\n1887", bg: "#e46d1c", fg: "#0f4d2c", shape: "shield" },
+      { t: "HU", bg: "#e8352d", fg: "#fff", shape: "shield" },
+      { t: "★", bg: "#7a1424", fg: "#f2efe6", shape: "round" },
+      { t: "C/O\n'19", bg: "#f2efe6", fg: "#1b2a55", shape: "round" },
+      { t: "DOES WHAT\nONCE DID\nNOT EXIST", bg: "#111", fg: "#e9c46a", shape: "pill" }
+    ];
+    let next = 0;
+    const stick = (x, y) => { placed.push({ x, y, d: designs[next++ % designs.length], rot: (Math.random() - 0.5) * 0.6, s: 0, born: performance.now() }); if (placed.length > 26) placed.shift(); };
+    const at = (e) => { const r = world.querySelector(".hero-media").getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    world.addEventListener("click", (e) => { if (e.target.closest("a,button")) return; stick(...at(e)); });
+    setTimeout(() => { const { W, H } = o.size(); stick(W * 0.22, H * 0.3); setTimeout(() => stick(W * 0.78, H * 0.38), 350); setTimeout(() => stick(W * 0.66, H * 0.2), 700); }, 900);
+    function shape(d, R) {
+      ctx.beginPath();
+      if (d.shape === "round") ctx.arc(0, 0, R, 0, 6.283);
+      else if (d.shape === "pill") { const w = R * 1.7, h = R * 0.85; ctx.roundRect ? ctx.roundRect(-w, -h, w * 2, h * 2, h) : ctx.rect(-w, -h, w * 2, h * 2); }
+      else { ctx.moveTo(-R, -R * 0.9); ctx.lineTo(R, -R * 0.9); ctx.lineTo(R, R * 0.2); ctx.quadraticCurveTo(R * 0.6, R * 0.9, 0, R * 1.1); ctx.quadraticCurveTo(-R * 0.6, R * 0.9, -R, R * 0.2); ctx.closePath(); }
+    }
+    o.loop((now) => {
+      const { W, H } = o.size(); ctx.clearRect(0, 0, W, H);
+      const R = Math.max(34, Math.min(W, H) * 0.075);
+      for (const p of placed) {
+        const age = (now - p.born) / 1000; p.s = age < 0.35 ? 1.25 - Math.cos(age / 0.35 * Math.PI) * 0.25 - 0.25 * (age / 0.35) : 1;
+        const sc = Math.min(1.2, age / 0.12) * p.s;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(sc, sc);
+        ctx.shadowColor = "rgba(0,0,0,.4)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
+        ctx.fillStyle = "#fff"; shape(p.d, R + 5); ctx.fill(); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+        ctx.fillStyle = p.d.bg; shape(p.d, R); ctx.fill();
+        const lines = p.d.t.split("\n"), fs = R * (lines.length > 2 ? 0.3 : lines.length > 1 ? 0.42 : p.d.t.length > 4 ? 0.48 : 0.62);
+        let f2 = fs; ctx.font = `700 ${f2}px Jost, Futura, sans-serif`;
+        const maxW = (p.d.shape === "pill" ? R * 3.1 : R * 1.55), widest = Math.max(...lines.map((l) => ctx.measureText(l).width));
+        if (widest > maxW) { f2 = fs * maxW / widest; ctx.font = `700 ${f2}px Jost, Futura, sans-serif`; }
+        ctx.fillStyle = p.d.fg; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        lines.forEach((l, i) => ctx.fillText(l, 0, (i - (lines.length - 1) / 2) * f2 * 1.08));
+        ctx.restore();
+      }
+    });
+    hint(world, touchy ? "Tap to stick a patch" : "Click to stick a patch");
+  }
+
   window.atlasWorldInteraction = function (world, kind) {
     if (reduce || !world) return;
     try { if (kind === "flashlight") flashlight(world); else if (kind === "water") water(world);
       else if (kind === "leaves" || kind === "snow") drift(world, kind);
       else if (kind === "pour") pour(world);
+      else if (kind === "curtain") curtain(world);
+      else if (kind === "bourbon") bourbon(world);
+      else if (kind === "stickers") stickers(world);
       else if (kind === "chalk" || kind === "stitch") trail(world, kind); } catch (e) { /* the film still plays */ }
   };
 })();

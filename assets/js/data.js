@@ -52,7 +52,7 @@ window.ATLAS_FALLBACK = {
     },
     {
       slug: "house-of-rouge",
-      interaction: "snow",
+      interaction: "curtain",
       services: ["Signature Events","Partnerships","Campaign Creative","Merch"],
       pinned: true,
       world_url: "/assets/worlds/house-of-rouge.mp4",
@@ -165,7 +165,7 @@ window.ATLAS_FALLBACK = {
     },
     {
       slug: "black-history-month-campaign",
-      interaction: "pour",
+      interaction: "bourbon",
       services: ["Campaign Creative"],
       world_url: "/assets/worlds/black-history-month-campaign.mp4",
       title: "Black History Month Campaign",
@@ -219,7 +219,7 @@ window.ATLAS_FALLBACK = {
       pinned: true,
       slug: "third-semester",
       world_img: "/assets/work/third-semester/perdue-hall.jpg",
-      interaction: "chalk",
+      interaction: "stickers",
       services: ["Brand Identity", "Merch", "Campaign Creative"],
       title: "Third Semester",
       client: "An Atlas original",
