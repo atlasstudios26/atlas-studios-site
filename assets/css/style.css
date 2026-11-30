@@ -1311,3 +1311,10 @@ body.over-film .cs-world .hero-title { font-size: clamp(36px, 5vw, 76px); color:
 .chapter.text-only .chapter-text > .label { grid-column: 1 / -1; }
 .chapter.text-only .chapter-text p { font-size: clamp(19px, 1.5vw, 24px); }
 @media (max-width: 860px) { .chapter.text-only .chapter-text { grid-template-columns: minmax(0, 1fr); } }
+.pour-line { position: absolute; left: 50%; top: 70%; z-index: 2; width: min(90%, 18ch); margin: 0; transform: translate(-50%, 12px); text-align: center; pointer-events: none;
+  font-family: var(--display); font-size: clamp(28px, 4vw, 64px); line-height: 1.05; color: #fff1d6; text-shadow: 0 2px 18px rgba(80,30,0,.55); opacity: 0; transition: opacity 1s ease, transform 1s ease; }
+.pour-line.on { opacity: 1; transform: translate(-50%, 0); }
+.cs-world .hero-row { z-index: 3; }
+.pour-line { width: min(92%, 26ch); font-size: clamp(26px, 3.2vw, 52px); color: #4a2206; text-shadow: 0 0 18px rgba(255,248,235,.9), 0 0 4px rgba(255,248,235,.8); transition: opacity 1s ease, transform 1s ease, color .8s ease, text-shadow .8s ease; }
+.pour-line.in-pour { color: #fff1d6; text-shadow: 0 2px 18px rgba(80,30,0,.6); }
+@media (max-width: 860px) { .pour-line { font-size: 17px; width: 90%; } }

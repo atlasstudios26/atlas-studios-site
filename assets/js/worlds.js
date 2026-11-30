@@ -284,7 +284,9 @@
   // ---------- Bourbon: your cursor pours. A stream falls into a glass that fills as you go ----------
   function bourbon(world) {
     const o = overlay(world), { ctx, m } = o; o.c.classList.add("fx-pour");
-    let level = 0.04, holding = false; const drops = [];
+    let level = 0.04, holding = false, poured = 0, shown = false; const drops = [];
+    const line = document.createElement("p"); line.className = "pour-line"; line.textContent = "A bourbon, in the hands of Atlanta's creatives.";
+    world.querySelector(".hero-media").append(line);
     world.addEventListener("pointerdown", () => holding = true); addEventListener("pointerup", () => holding = false);
     world.addEventListener("touchstart", () => holding = true, { passive: true }); addEventListener("touchend", () => holding = false);
     const surf = (x, W, y0, t) => y0 + Math.sin(x / 90 + t * 1.6) * 4 + Math.sin(x / 37 - t * 2.3) * 2;
@@ -295,6 +297,15 @@
       if (pouring) level = Math.min(0.62, level + (holding ? 0.0016 : 0.0007));
       level = Math.max(level, 0.04 + sp * 0.5);
       const y0 = H * (1 - level);
+      if (pouring) poured += 1 / 60;
+      if (!shown && (poured > 0.8 || sp > 0.08)) { shown = true; line.classList.add("on"); }
+      if (shown) {
+        const media = world.querySelector(".hero-media").getBoundingClientRect(), row = world.querySelector(".hero-row");
+        const titleTop = row ? row.getBoundingClientRect().top - media.top : H * 0.8;
+        const top = Math.max(H * 0.2, titleTop - line.offsetHeight - 28);
+        line.style.top = top + "px";
+        line.classList.toggle("in-pour", y0 < top + line.offsetHeight * 0.5);
+      }
       ctx.clearRect(0, 0, W, H);
       // pool
       const g = ctx.createLinearGradient(0, y0 - 20, 0, H);
