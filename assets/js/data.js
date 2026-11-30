@@ -246,7 +246,7 @@ window.ATLAS_FALLBACK = {
     },
     {
       slug: "legacy-class-varsity-jacket",
-      world_img: "/assets/worlds/legacy-class-jacket.jpg",
+      world_url: "/assets/worlds/legacy-class-jacket.mp4",
       interaction: "stitch",
       services: ["Merch"],
       title: "The Legacy Class Jacket",
