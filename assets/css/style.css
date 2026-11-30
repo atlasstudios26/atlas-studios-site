@@ -1302,6 +1302,6 @@ body.over-film .cs-world .hero-title { font-size: clamp(36px, 5vw, 76px); color:
 .cs-world.still .hero-shade { background: linear-gradient(0deg, rgba(20,16,12,.78) 0, rgba(20,16,12,.25) 38%, rgba(20,16,12,0) 60%); }
 /* Ornament: gold R and cap ride on top of the glass */
 .orn-r { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; font-family: "Pinyon Script", "Snell Roundhand", "Apple Chancery", "Gloock", Georgia, serif; font-style: italic; color: #e2c27a; text-shadow: 0 1px 0 rgba(90,50,10,.6), 0 0 12px rgba(255,210,140,.35); opacity: .9; will-change: transform; }
-.hero-media.gl-on::after { content: ""; position: absolute; z-index: 2; pointer-events: none; left: var(--orn-cap-x, -99px); top: var(--orn-cap-y, -99px);
-  width: calc(var(--orn-r, 40px) * .42); height: calc(var(--orn-r, 40px) * .26); transform: translate(-50%, -78%); border-radius: 3px 3px 2px 2px;
-  background: linear-gradient(90deg, #7a5a1e, #e9cf86 35%, #fff0c0 50%, #c99a3e 70%, #6b4c18); box-shadow: 0 2px 4px rgba(0,0,0,.4); }
+
+
+.orn-r { background: linear-gradient(160deg, #fff3c8 0%, #e2b55c 38%, #9a6a22 62%, #f0d28c 80%, #8a5c1a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 1px 0 rgba(60,20,5,.55)) drop-shadow(0 0 6px rgba(255,200,120,.25)); opacity: .95; }

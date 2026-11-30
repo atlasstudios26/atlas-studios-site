@@ -378,28 +378,54 @@
     const mark = document.createElement("span"); mark.className = "orn-r"; mark.textContent = "R"; mark.setAttribute("aria-hidden", "true"); media.append(mark);
     const vs = `attribute vec2 p; varying vec2 v; void main(){ v = p*0.5+0.5; v.y = 1.0-v.y; gl_Position = vec4(p,0.,1.); }`;
     const fs = `precision mediump float; varying vec2 v;
-      uniform sampler2D vid; uniform vec2 scale; uniform vec2 c; uniform float r; uniform float aspect; uniform float t;
+      uniform sampler2D vid; uniform vec2 scale; uniform vec2 c; uniform float r; uniform float aspect; uniform float t; uniform float tilt;
       vec3 film(vec2 q){ return texture2D(vid, clamp((q-0.5)*scale+0.5, 0.001, 0.999)).rgb; }
+      vec2 rot(vec2 p, float a){ float s=sin(a), co=cos(a); return vec2(co*p.x - s*p.y, s*p.x + co*p.y); }
       void main(){
-        vec2 d = (v - c) * vec2(aspect, 1.0); float dist = length(d);
+        vec2 d = (v - c) * vec2(aspect, 1.0);
+        vec2 dl = rot(d, -tilt);                    // ornament-local coords (y down)
+        float dist = length(d);
         vec3 col = film(v);
-        // soft shadow the ornament casts on the scene
-        float sh = smoothstep(r*1.35, r*0.9, length(d - vec2(0.012*aspect, -0.02)));
-        col *= 1.0 - sh*0.35;
+        // soft contact shadow, offset away from the light (top-left)
+        float shd = smoothstep(r*1.45, r*0.75, length(d - vec2(0.022, 0.03)));
+        col *= 1.0 - shd*0.42;
+        // thread from the loop up out of frame
+        vec2 top = rot(vec2(0.0, -r*1.32), tilt);
+        float along = clamp(-(d.y - top.y), 0.0, 10.0);
+        vec2 dir = normalize(rot(vec2(0.0,-1.0), tilt));
+        vec2 rel = d - top; float across = abs(rel.x*dir.y - rel.y*dir.x);
+        float thread = step(0.0, -rel.y) * smoothstep(0.0022, 0.0006, across);
+        col = mix(col, vec3(0.78,0.62,0.32), thread*0.85);
+        // cap (ridged metal) and wire loop
+        vec2 cp = dl - vec2(0.0, -r*1.02);
+        float capW = r*0.2, capH = r*0.13;
+        if (abs(cp.x) < capW && cp.y > -capH && cp.y < capH*0.9) {
+          float u = cp.x / capW;
+          vec3 metal = mix(vec3(0.42,0.3,0.1), vec3(1.0,0.9,0.62), pow(1.0-abs(u+0.25),2.0));
+          metal *= 0.75 + 0.25*sin(cp.x/r*95.0);   // ridges
+          metal *= 0.8 + 0.2*smoothstep(capH*0.9, -capH, cp.y);
+          col = metal;
+        }
+        vec2 lp = dl - vec2(0.0, -r*1.24); float ring = abs(length(lp*vec2(1.0,0.8)) - r*0.075);
+        col = mix(col, vec3(0.85,0.7,0.38), smoothstep(r*0.018, r*0.006, ring) * step(lp.y, r*0.03));
         if (dist < r) {
-          float k = dist / r; float z = sqrt(1.0 - k*k);
-          vec2 n = d / r;                               // sphere normal (xy)
-          vec2 q = c + (n * (0.45 + 0.35*z)) * r / vec2(aspect, 1.0) * 1.15; // magnified, curved view
-          vec3 g = film(q);
-          g = mix(g, g*vec3(1.15,0.42,0.42), 0.55);     // red glass
-          g *= 0.55 + 0.6*z;                            // darker toward the rim
-          float fres = pow(1.0 - z, 2.5);
-          g = mix(g, vec3(0.45,0.03,0.05), fres*0.85);  // deep red rim
-          vec2 hl = n - vec2(-0.38, 0.42);
-          g += vec3(1.0,0.95,0.9) * smoothstep(0.17, 0.0, length(hl*vec2(1.0,1.7))) * 0.75;
-          g += vec3(1.0,0.9,0.85) * smoothstep(0.1, 0.0, length((n - vec2(0.45,-0.5))*vec2(1.0,1.5))) * 0.25; // window highlight
-          g += vec3(1.0,0.85,0.7) * smoothstep(0.06, 0.0, abs(k-0.86)) * 0.08;             // thin rim shine
-          float edge = smoothstep(r, r*0.985, dist);
+          float k = dist / r; float z = sqrt(max(0.0, 1.0 - k*k));
+          vec3 N = vec3(dl / r, z);
+          // mirrored glass: reflects the whole scene, curved and compressed
+          vec2 env = vec2(0.5) + rot(N.xy, tilt) * (1.05 / (1.0 + 1.6*z)) * vec2(1.0/aspect*1.5, 1.0);
+          vec3 refl = film(env);
+          vec3 L = normalize(vec3(-0.45, -0.6, 0.65));
+          float diff = clamp(dot(N, L), 0.0, 1.0);
+          vec3 base = vec3(0.55, 0.02, 0.04) * (0.25 + 0.95*diff);
+          float fres = 0.28 + 0.72*pow(1.0 - z, 3.0);
+          vec3 g = base + refl * vec3(0.95, 0.26, 0.22) * (0.35 + 0.65*fres);
+          g = mix(g, refl * vec3(1.05,0.75,0.7), pow(1.0 - z, 4.0) * 0.6);   // grazing edge goes mirror-like
+          vec3 Hh = normalize(L + vec3(0.0,0.0,1.0));
+          g += vec3(1.0, 0.96, 0.9) * pow(max(dot(N, Hh), 0.0), 140.0) * 1.6;  // sharp key light
+          g += vec3(1.0, 0.85, 0.7) * pow(max(dot(N, Hh), 0.0), 18.0) * 0.12;  // soft bloom
+          g += vec3(1.0, 0.8, 0.6) * pow(max(dot(N, normalize(vec3(0.55, 0.45, 0.7))), 0.0), 60.0) * 0.18; // small fill glint
+          g *= 0.92 + 0.08*fract(sin(dot(floor(v*900.0), vec2(12.9898,78.233)))*43758.5453); // a little texture
+          float edge = smoothstep(r, r*0.988, dist);
           col = mix(col, g, edge);
         }
         gl_FragColor = vec4(col, 1.0);
@@ -420,7 +446,7 @@
       const va = (video.videoWidth || 16) / (video.videoHeight || 9), ca = W / H;
       gl.uniform2f(U("scale"), ca > va ? 1 : ca / va, ca > va ? va / ca : 1); gl.uniform1f(U("aspect"), ca); }
     addEventListener("resize", size);
-    let tx = 0.68, ty = 0.42, x = 0.68, y = 0.42, last = 0, t0 = performance.now();
+    let tx = 0.68, ty = 0.42, x = 0.68, y = 0.42, last = 0, t0 = performance.now(); const ang = { a: 0, v: 0 };
     const set = (cx, cy) => { const r = media.getBoundingClientRect(); tx = (cx - r.left) / r.width; ty = (cy - r.top) / r.height; last = performance.now(); };
     world.addEventListener("pointermove", (e) => set(e.clientX, e.clientY));
     world.addEventListener("touchmove", (e) => { const q = e.touches[0]; if (q) set(q.clientX, q.clientY); }, { passive: true });
@@ -431,16 +457,19 @@
       if (!started) { started = true; size(); media.classList.add("gl-on"); }
       const s = (now - t0) / 1000;
       if (now - last > 2500) { tx = 0.66 + 0.08 * Math.sin(s * 0.4); ty = 0.42 + 0.05 * Math.sin(s * 0.7); } // idle: it hangs and sways
-      x += (tx - x) * 0.1; y += (ty - y) * 0.1;
+      const px0 = x; x += (tx - x) * 0.1; y += (ty - y) * 0.1;
+      const vx = (x - px0) * W;                                  // horizontal speed in px/frame
+      ang.v += (-ang.a * 0.014 - vx * 0.0008) - ang.v * 0.11;    // a hanging weight: swings against motion, then settles
+      ang.a = Math.max(-0.6, Math.min(0.6, ang.a + ang.v)) + (now - last > 2500 ? 0 : 0);
+      gl.uniform1f(U("tilt"), ang.a);
       const rad = Math.min(0.16, 0.1 * Math.max(1, (W / H) * 0.9)) * (touchy ? 1.15 : 1); // radius in height units
       gl.uniform2f(U("c"), x, y); gl.uniform1f(U("r"), rad); gl.uniform1f(U("t"), s);
       gl.bindTexture(gl.TEXTURE_2D, tex);
       try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video); } catch (_) { return; }
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       const px = x * W, py = y * H, rp = rad * H;
-      mark.style.transform = `translate(${(px + rp * 0.05).toFixed(1)}px, ${(py + rp * 0.18).toFixed(1)}px) translate(-50%,-50%)`;
+      mark.style.transform = `translate(${(px + rp * 0.02).toFixed(1)}px, ${(py + rp * 0.12).toFixed(1)}px) translate(-50%,-50%) rotate(${ang.a.toFixed(3)}rad) scaleX(.92)`;
       mark.style.fontSize = (rp * 0.62).toFixed(1) + "px";
-      media.style.setProperty("--orn-cap-x", px.toFixed(1) + "px"); media.style.setProperty("--orn-cap-y", (py - rp).toFixed(1) + "px"); media.style.setProperty("--orn-r", rp.toFixed(1) + "px");
     }
     requestAnimationFrame(frame);
     hint(world, touchy ? "Drag the ornament" : "Move the ornament");
