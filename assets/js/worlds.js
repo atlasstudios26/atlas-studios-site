@@ -144,9 +144,107 @@
     hint(world, touchy ? "Touch the water" : "Move across the water");
   }
 
+
+  // ---------- Shared: a canvas laid over the hero, sized to it ----------
+  function overlay(world) {
+    const media = world.querySelector(".hero-media");
+    const c = document.createElement("canvas"); c.className = "world-fx"; c.setAttribute("aria-hidden", "true");
+    media.append(c);
+    const ctx = c.getContext("2d"); let W = 0, H = 0, dpr = 1;
+    const fit = () => { const r = media.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    fit(); addEventListener("resize", fit);
+    const m = { x: -9999, y: -9999, vx: 0, vy: 0, t: 0 };
+    const move = (cx, cy) => { const r = media.getBoundingClientRect(); const x = cx - r.left, y = cy - r.top; m.vx = x - (m.x < -999 ? x : m.x); m.vy = y - (m.y < -999 ? y : m.y); m.x = x; m.y = y; m.t = performance.now(); };
+    world.addEventListener("pointermove", (e) => move(e.clientX, e.clientY));
+    world.addEventListener("touchmove", (e) => { const t = e.touches[0]; if (t) move(t.clientX, t.clientY); }, { passive: true });
+    let visible = true; new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(world);
+    return { c, ctx, m, size: () => ({ W, H }), loop(fn) { const f = (now) => { requestAnimationFrame(f); if (visible) fn(now); }; requestAnimationFrame(f); } };
+  }
+
+  // ---------- Particles that drift and get pushed around by your cursor (tea leaves, snow) ----------
+  function drift(world, kind) {
+    const o = overlay(world), { ctx, m } = o;
+    const leaves = kind === "leaves";
+    const count = Math.round((touchy ? 0.55 : 1) * (leaves ? 55 : 140));
+    const pal = leaves ? ["#4f5c2f", "#5f6b36", "#3d4824", "#6b7340", "#7a6a3a"] : ["#ffffff", "#f3e3c2", "#e9c46a", "#ffffff", "#c9302c"];
+    const P = []; const rnd = (a, b) => a + Math.random() * (b - a);
+    const spawn = (p, top) => { const { W, H } = o.size(); p.x = rnd(0, W); p.y = top ? rnd(-H * 0.2, -10) : rnd(0, H); p.vx = 0; p.vy = 0;
+      p.s = leaves ? rnd(9, 17) : rnd(1.2, 3.6); p.r = rnd(0, 6.28); p.vr = rnd(-0.02, 0.02); p.fall = leaves ? rnd(0.25, 0.6) : rnd(0.35, 1.0);
+      p.sway = rnd(0.4, 1.4); p.ph = rnd(0, 6.28); p.col = pal[(Math.random() * pal.length) | 0]; return p; };
+    for (let i = 0; i < count; i++) P.push(spawn({}, false));
+    o.loop((now) => {
+      const { W, H } = o.size(); ctx.clearRect(0, 0, W, H);
+      const active = now - m.t < 120, R = leaves ? 150 : 170;
+      for (const p of P) {
+        const dx = p.x - m.x, dy = p.y - m.y, d2 = dx * dx + dy * dy;
+        if (active && d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * (leaves ? 2.2 : 1.6);
+          p.vx += dx / d * f + m.vx * 0.04; p.vy += dy / d * f + m.vy * 0.04; p.vr += (Math.random() - 0.5) * 0.06; }
+        p.vx *= 0.93; p.vy *= 0.93;
+        p.x += p.vx + Math.sin(now / 1000 * p.sway + p.ph) * (leaves ? 0.45 : 0.3);
+        p.y += p.vy + p.fall; p.r += p.vr; p.vr *= 0.98;
+        if (p.y > H + 20 || p.x < -40 || p.x > W + 40) spawn(p, true);
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+        if (leaves) { ctx.fillStyle = p.col; ctx.globalAlpha = 0.95; ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 4; ctx.shadowOffsetY = 2; ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * 0.38, 0, 0, 6.283); ctx.fill();
+          ctx.strokeStyle = "rgba(30,34,16,.55)"; ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(-p.s, 0); ctx.lineTo(p.s, 0); ctx.stroke(); }
+        else { ctx.globalAlpha = 0.85; ctx.fillStyle = p.col; ctx.shadowColor = p.col; ctx.shadowBlur = 6; ctx.beginPath(); ctx.arc(0, 0, p.s, 0, 6.283); ctx.fill(); }
+        ctx.restore();
+      }
+    });
+    hint(world, leaves ? (touchy ? "Drag through the leaves" : "Move through the leaves") : (touchy ? "Drag through the snow" : "Move through the snow"));
+  }
+
+  // ---------- Pour: amber bourbon rises as you scroll; its surface follows your cursor ----------
+  function pour(world) {
+    const o = overlay(world), { ctx, m } = o; o.c.classList.add("fx-pour");
+    let level = 0.06, lx = 0.5;
+    o.loop((now) => {
+      const { W, H } = o.size(); ctx.clearRect(0, 0, W, H);
+      const r = world.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height * 0.8)));
+      level += ((0.06 + p * 0.6) - level) * 0.08;
+      if (m.x > -999) lx += (m.x / W - lx) * 0.06;
+      const y0 = H * (1 - level), t = now / 1000, near = now - m.t < 400 ? 1 : 0.35;
+      const g = ctx.createLinearGradient(0, y0 - 30, 0, H);
+      g.addColorStop(0, "rgba(226,140,40,.75)"); g.addColorStop(0.3, "rgba(190,96,18,.82)"); g.addColorStop(1, "rgba(110,46,6,.9)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, H);
+      for (let x = 0; x <= W; x += 8) { const k = Math.exp(-Math.pow((x / W - lx) * 4, 2));
+        const y = y0 + Math.sin(x / 90 + t * 1.6) * 5 + Math.sin(x / 37 - t * 2.3) * 2.5 - k * 26 * near * (0.6 + 0.4 * Math.sin(t * 3)); ctx.lineTo(x, y); }
+      ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "rgba(255,214,150,.55)"; ctx.lineWidth = 1.5; ctx.beginPath();
+      for (let x = 0; x <= W; x += 8) { const k = Math.exp(-Math.pow((x / W - lx) * 4, 2));
+        const y = y0 + Math.sin(x / 90 + t * 1.6) * 5 + Math.sin(x / 37 - t * 2.3) * 2.5 - k * 26 * near * (0.6 + 0.4 * Math.sin(t * 3)); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke();
+      for (let i = 0; i < 14; i++) { const bx = ((i * 137.5) % 100) / 100 * W, by = H - ((t * 40 + i * 53) % (H * level)); ctx.fillStyle = "rgba(255,220,160,.35)"; ctx.beginPath(); ctx.arc(bx, by, 1.6 + (i % 3), 0, 6.283); ctx.fill(); }
+    });
+    hint(world, "Scroll to pour");
+  }
+
+  // ---------- Trail: your cursor draws (chalk on campus, or a stitch of thread) and it fades ----------
+  function trail(world, kind) {
+    const o = overlay(world), { ctx, m } = o; const pts = []; let lx = null, ly = null;
+    const stitch = kind === "stitch";
+    o.loop((now) => {
+      const { W, H } = o.size();
+      if (m.x > -999 && (lx === null || Math.hypot(m.x - lx, m.y - ly) > (stitch ? 9 : 4))) { pts.push({ x: m.x, y: m.y, t: now }); lx = m.x; ly = m.y; }
+      while (pts.length && now - pts[0].t > (stitch ? 2600 : 2200)) pts.shift();
+      ctx.clearRect(0, 0, W, H);
+      for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i]; if (b.t - a.t > 160) continue;
+        const life = 1 - (now - b.t) / (stitch ? 2600 : 2200);
+        if (stitch) { ctx.strokeStyle = `rgba(214,170,74,${(life * 0.95).toFixed(3)})`; ctx.lineWidth = 3; ctx.lineCap = "round";
+          if (i % 2) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+          ctx.fillStyle = `rgba(20,14,10,${(life * 0.5).toFixed(3)})`; ctx.beginPath(); ctx.arc(b.x, b.y, 1.4, 0, 6.283); ctx.fill(); }
+        else { ctx.strokeStyle = `rgba(245,242,232,${(life * 0.8).toFixed(3)})`; ctx.lineWidth = 5; ctx.lineCap = "round";
+          ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(a.x + (Math.random() - .5), a.y + (Math.random() - .5)); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.setLineDash([]); }
+      }
+    });
+    hint(world, stitch ? (touchy ? "Drag to stitch" : "Move to stitch") : (touchy ? "Drag to write in chalk" : "Move to write in chalk"));
+  }
+
   window.atlasWorldInteraction = function (world, kind) {
     if (reduce || !world) return;
-    try { if (kind === "flashlight") flashlight(world); else if (kind === "water") water(world); } catch (e) { /* the film still plays */ }
+    try { if (kind === "flashlight") flashlight(world); else if (kind === "water") water(world);
+      else if (kind === "leaves" || kind === "snow") drift(world, kind);
+      else if (kind === "pour") pour(world);
+      else if (kind === "chalk" || kind === "stitch") trail(world, kind); } catch (e) { /* the film still plays */ }
   };
 })();
 

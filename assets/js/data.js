@@ -52,6 +52,7 @@ window.ATLAS_FALLBACK = {
     },
     {
       slug: "house-of-rouge",
+      interaction: "snow",
       services: ["Signature Events","Partnerships","Campaign Creative","Merch"],
       pinned: true,
       world_url: "/assets/worlds/house-of-rouge.mp4",
@@ -83,7 +84,10 @@ window.ATLAS_FALLBACK = {
           media: ["/assets/work/house-of-rouge/cd-15-days.jpg", "/assets/work/house-of-rouge/cd-4-weeks.jpg", "/assets/work/house-of-rouge/cd-2-weeks.jpg", "/assets/work/house-of-rouge/cd-1-week.jpg", "/assets/work/house-of-rouge/cd-5-days.jpg", "/assets/work/house-of-rouge/cd-2-days.jpg", "/assets/work/house-of-rouge/cd-1-day.jpg"] },
         { label: "04 · The talent", title: "Santa hangs the portraits.", wall: true,
           body: "Instead of a flyer, each talent announcement is a short film: Santa walks the House's portrait gallery and hangs the night's performers and hosts on the wall.",
-          media: ["/assets/work/house-of-rouge/talent-jae-murphy.mp4", "/assets/work/house-of-rouge/talent-dj-p-forreal.mp4", "/assets/work/house-of-rouge/talent-hosts.mp4"] }
+          media: ["/assets/work/house-of-rouge/talent-jae-murphy.mp4", "/assets/work/house-of-rouge/talent-dj-p-forreal.mp4", "/assets/work/house-of-rouge/talent-hosts.mp4"] },
+        { label: "05 · The trailer", title: "The doors open.",
+          body: "The teaser cut for Instagram: from the Roxy's front doors into the House. Sound on.",
+          media: ["/assets/work/house-of-rouge/trailer-film.mp4"] }
       ],
       sort_order: 6
     },
@@ -128,6 +132,8 @@ window.ATLAS_FALLBACK = {
     },
     {
       slug: "the-art-of-blending",
+      world_url: "/assets/worlds/the-art-of-blending.mp4",
+      interaction: "leaves",
       services: ["Launch Worlds","Partnerships"],
       title: "The Art of Blending",
       client: "Just Add Honey Tea Company × Edmond's Honor Bourbon",
@@ -159,6 +165,7 @@ window.ATLAS_FALLBACK = {
     },
     {
       slug: "black-history-month-campaign",
+      interaction: "pour",
       services: ["Campaign Creative"],
       world_url: "/assets/worlds/black-history-month-campaign.mp4",
       title: "Black History Month Campaign",
@@ -211,6 +218,8 @@ window.ATLAS_FALLBACK = {
     {
       pinned: true,
       slug: "third-semester",
+      world_img: "/assets/work/third-semester/perdue-hall.jpg",
+      interaction: "chalk",
       services: ["Brand Identity", "Merch", "Campaign Creative"],
       title: "Third Semester",
       client: "An Atlas original",
@@ -237,6 +246,8 @@ window.ATLAS_FALLBACK = {
     },
     {
       slug: "legacy-class-varsity-jacket",
+      world_img: "/assets/work/legacy-class-jacket/design-back.jpg",
+      interaction: "stitch",
       services: ["Merch"],
       title: "The Legacy Class Jacket",
       client: "Emerging 100 of Atlanta, Class of 2025",

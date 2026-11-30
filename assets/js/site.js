@@ -35,7 +35,7 @@
         // Built-in photos and video fill in anything a managed case study is missing.
         data.forEach((c) => {
           const f = fallback.caseStudies.find((x) => x.slug === c.slug);
-          if (f) ["cover_url", "hero_url", "video_url", "world_url", "interaction", "gallery", "chapters", "stat", "served", "quote", "note"].forEach((k) => { if (!c[k] && f[k]) c[k] = f[k]; });
+          if (f) ["cover_url", "hero_url", "video_url", "world_url", "world_img", "interaction", "gallery", "chapters", "stat", "served", "quote", "note"].forEach((k) => { if (!c[k] && f[k]) c[k] = f[k]; });
         });
         const have = new Set(data.map((c) => c.slug));
         const pinned = fallback.caseStudies.filter((c) => c.pinned && !have.has(c.slug));
@@ -344,8 +344,10 @@
     document.title = `${cs.title} · Atlas Studios`;
     const block = (label, body) => el("div", { class: "cs-block" }, el("span", { class: "label", text: label }), body);
     const ul = (items) => el("ul", { class: "cs-list" }, asList(items).map((t) => el("li", { text: t })));
-    const world = cs.world_url ? el("section", { class: "hero cs-world" },
-      el("div", { class: "hero-media" }, el("video", { class: "hero-video", src: cs.world_url, poster: cs.world_url.replace(/\.mp4$/, ".jpg"), muted: "", loop: "", playsinline: "", autoplay: "", preload: "auto", "aria-hidden": "true" })),
+    const world = (cs.world_url || cs.world_img) ? el("section", { class: "hero cs-world" + (cs.world_url ? "" : " still") },
+      el("div", { class: "hero-media" }, cs.world_url
+        ? el("video", { class: "hero-video", src: cs.world_url, poster: cs.world_url.replace(/\.mp4$/, ".jpg"), muted: "", loop: "", playsinline: "", autoplay: "", preload: "auto", "aria-hidden": "true" })
+        : el("div", { class: "still-wrap" }, el("div", { class: "still-blur", style: `background-image:url('${cs.world_img}')` }), el("img", { class: "still-img", src: cs.world_img, alt: "" }))),
       el("div", { class: "hero-shade", "aria-hidden": "true" }),
       el("div", { class: "wrap hero-row" },
         el("span", { class: "label world-tag", text: "The world" }),
