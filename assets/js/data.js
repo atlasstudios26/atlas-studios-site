@@ -218,7 +218,7 @@ window.ATLAS_FALLBACK = {
     {
       pinned: true,
       slug: "third-semester",
-      world_img: "/assets/work/third-semester/perdue-hall.jpg",
+      world_img: "/assets/worlds/third-semester.jpg",
       interaction: "stickers",
       services: ["Brand Identity", "Merch", "Campaign Creative"],
       title: "Third Semester",
