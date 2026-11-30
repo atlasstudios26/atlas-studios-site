@@ -52,7 +52,7 @@ window.ATLAS_FALLBACK = {
     },
     {
       slug: "house-of-rouge",
-      interaction: "curtain",
+      interaction: "ornament",
       services: ["Signature Events","Partnerships","Campaign Creative","Merch"],
       pinned: true,
       world_url: "/assets/worlds/house-of-rouge.mp4",

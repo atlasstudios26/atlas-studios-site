@@ -368,12 +368,91 @@
     hint(world, touchy ? "Tap to stick a patch" : "Click to stick a patch");
   }
 
+
+  // ---------- Ornament: a red glass bauble you carry over the film; it shows the world through curved glass ----------
+  function ornament(world) {
+    const media = world.querySelector(".hero-media"), video = media.querySelector("video");
+    const canvas = document.createElement("canvas"); canvas.className = "world-gl"; canvas.setAttribute("aria-hidden", "true");
+    const gl = canvas.getContext("webgl", { premultipliedAlpha: false, antialias: true });
+    if (!gl || !video) return; media.append(canvas);
+    const mark = document.createElement("span"); mark.className = "orn-r"; mark.textContent = "R"; mark.setAttribute("aria-hidden", "true"); media.append(mark);
+    const vs = `attribute vec2 p; varying vec2 v; void main(){ v = p*0.5+0.5; v.y = 1.0-v.y; gl_Position = vec4(p,0.,1.); }`;
+    const fs = `precision mediump float; varying vec2 v;
+      uniform sampler2D vid; uniform vec2 scale; uniform vec2 c; uniform float r; uniform float aspect; uniform float t;
+      vec3 film(vec2 q){ return texture2D(vid, clamp((q-0.5)*scale+0.5, 0.001, 0.999)).rgb; }
+      void main(){
+        vec2 d = (v - c) * vec2(aspect, 1.0); float dist = length(d);
+        vec3 col = film(v);
+        // soft shadow the ornament casts on the scene
+        float sh = smoothstep(r*1.35, r*0.9, length(d - vec2(0.012*aspect, -0.02)));
+        col *= 1.0 - sh*0.35;
+        if (dist < r) {
+          float k = dist / r; float z = sqrt(1.0 - k*k);
+          vec2 n = d / r;                               // sphere normal (xy)
+          vec2 q = c + (n * (0.45 + 0.35*z)) * r / vec2(aspect, 1.0) * 1.15; // magnified, curved view
+          vec3 g = film(q);
+          g = mix(g, g*vec3(1.15,0.42,0.42), 0.55);     // red glass
+          g *= 0.55 + 0.6*z;                            // darker toward the rim
+          float fres = pow(1.0 - z, 2.5);
+          g = mix(g, vec3(0.45,0.03,0.05), fres*0.85);  // deep red rim
+          vec2 hl = n - vec2(-0.38, 0.42);
+          g += vec3(1.0,0.95,0.9) * smoothstep(0.17, 0.0, length(hl*vec2(1.0,1.7))) * 0.75;
+          g += vec3(1.0,0.9,0.85) * smoothstep(0.1, 0.0, length((n - vec2(0.45,-0.5))*vec2(1.0,1.5))) * 0.25; // window highlight
+          g += vec3(1.0,0.85,0.7) * smoothstep(0.06, 0.0, abs(k-0.86)) * 0.08;             // thin rim shine
+          float edge = smoothstep(r, r*0.985, dist);
+          col = mix(col, g, edge);
+        }
+        gl_FragColor = vec4(col, 1.0);
+      }`;
+    const sh = (ty, src) => { const o = gl.createShader(ty); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { canvas.remove(); mark.remove(); return; }
+    gl.useProgram(prog);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+    const U = (n) => gl.getUniformLocation(prog, n);
+    let W = 1, H = 1;
+    function size() { const r = media.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 1.5); W = r.width; H = r.height;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); gl.viewport(0, 0, canvas.width, canvas.height);
+      const va = (video.videoWidth || 16) / (video.videoHeight || 9), ca = W / H;
+      gl.uniform2f(U("scale"), ca > va ? 1 : ca / va, ca > va ? va / ca : 1); gl.uniform1f(U("aspect"), ca); }
+    addEventListener("resize", size);
+    let tx = 0.68, ty = 0.42, x = 0.68, y = 0.42, last = 0, t0 = performance.now();
+    const set = (cx, cy) => { const r = media.getBoundingClientRect(); tx = (cx - r.left) / r.width; ty = (cy - r.top) / r.height; last = performance.now(); };
+    world.addEventListener("pointermove", (e) => set(e.clientX, e.clientY));
+    world.addEventListener("touchmove", (e) => { const q = e.touches[0]; if (q) set(q.clientX, q.clientY); }, { passive: true });
+    let started = false, visible = true; new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(world);
+    function frame(now) {
+      requestAnimationFrame(frame);
+      if (!visible || video.readyState < 2) return;
+      if (!started) { started = true; size(); media.classList.add("gl-on"); }
+      const s = (now - t0) / 1000;
+      if (now - last > 2500) { tx = 0.66 + 0.08 * Math.sin(s * 0.4); ty = 0.42 + 0.05 * Math.sin(s * 0.7); } // idle: it hangs and sways
+      x += (tx - x) * 0.1; y += (ty - y) * 0.1;
+      const rad = Math.min(0.16, 0.1 * Math.max(1, (W / H) * 0.9)) * (touchy ? 1.15 : 1); // radius in height units
+      gl.uniform2f(U("c"), x, y); gl.uniform1f(U("r"), rad); gl.uniform1f(U("t"), s);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video); } catch (_) { return; }
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      const px = x * W, py = y * H, rp = rad * H;
+      mark.style.transform = `translate(${(px + rp * 0.05).toFixed(1)}px, ${(py + rp * 0.18).toFixed(1)}px) translate(-50%,-50%)`;
+      mark.style.fontSize = (rp * 0.62).toFixed(1) + "px";
+      media.style.setProperty("--orn-cap-x", px.toFixed(1) + "px"); media.style.setProperty("--orn-cap-y", (py - rp).toFixed(1) + "px"); media.style.setProperty("--orn-r", rp.toFixed(1) + "px");
+    }
+    requestAnimationFrame(frame);
+    hint(world, touchy ? "Drag the ornament" : "Move the ornament");
+  }
+
   window.atlasWorldInteraction = function (world, kind) {
     if (reduce || !world) return;
     try { if (kind === "flashlight") flashlight(world); else if (kind === "water") water(world);
       else if (kind === "leaves" || kind === "snow") drift(world, kind);
       else if (kind === "pour") pour(world);
       else if (kind === "curtain") curtain(world);
+      else if (kind === "ornament") ornament(world);
       else if (kind === "bourbon") bourbon(world);
       else if (kind === "stickers") stickers(world);
       else if (kind === "chalk" || kind === "stitch") trail(world, kind); } catch (e) { /* the film still plays */ }
