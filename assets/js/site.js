@@ -279,7 +279,8 @@
       el("span", { class: "label", text: `${String(i + 1).padStart(2, "0")} · ${st.label}` }),
       el("p", { class: "jr-big", text: st.line }),
       st.sub ? el("p", { class: "jr-sub", text: st.sub }) : null,
-      st.cta ? el("a", { class: "btn", href: tickets || "/events", target: tickets ? "_blank" : null, rel: tickets ? "noopener" : null, text: tickets ? "Get tickets" : "See events" }) : null));
+      st.cta ? el("a", { class: "btn", href: tickets || "/events", target: tickets ? "_blank" : null, rel: tickets ? "noopener" : null, text: tickets ? "Get tickets" : "See events" }) : null,
+      st.link ? el("a", { class: "btn", href: st.link[1], text: st.link[0] }) : null));
     const bar = el("span");
     const stage = el("div", { class: "jr-stage" }, ...layers, el("div", { class: "jr-shade" }), el("div", { class: "jr-lines" }, ...lines), el("div", { class: "jr-progress" }, bar));
     const root = el("div", { class: "journey", style: `height:${stops.length * 90 + 60}vh` }, stage);
@@ -315,11 +316,12 @@
       ? el("video", { src, muted: "", loop: "", playsinline: "", autoplay: "", preload: "metadata" })
       : el("img", { src, alt: "", loading: "lazy" });
     return el("div", { class: "chapters" }, list.map((c) =>
-      el("section", { class: "chapter reveal in" + (c.wall || c.pairs || c.journey ? " wall" : "") + (!(c.media && c.media.length) && !c.pairs && !c.journey && !c.reels && !(c.instagram && c.instagram.length) && !(c.list && c.list.length) ? " text-only" : "") },
+      el("section", { id: c.id || null, class: "chapter reveal in" + (c.wall || c.pairs || c.journey ? " wall" : "") + (!(c.media && c.media.length) && !c.pairs && !c.journey && !c.reels && !(c.instagram && c.instagram.length) && !(c.list && c.list.length) ? " text-only" : "") },
         el("div", { class: "chapter-text" },
           el("span", { class: "label", text: c.label }),
           el("h2", { class: "display-md", text: c.title, "data-split": "" }),
           el("p", { class: "lede", text: c.body }),
+          c.swatches ? el("div", { class: "swatches" }, c.swatches.map((sw) => el("div", { class: "swatch" }, el("span", { style: `background:${sw[1]}` }), el("strong", { text: sw[0] }), el("em", { text: sw[1] })))) : null,
           c.list ? el("ol", { class: "chapter-list" }, c.list.map((li) => el("li", {}, el("strong", { text: li[0] }), el("span", { text: li[1] })))) : null),
         (c.instagram && c.instagram.length) ? igGrid(c.instagram) : null,
         (c.reels && c.reels.length) ? reelWall(c.reels) : null,

@@ -1318,3 +1318,8 @@ body.over-film .cs-world .hero-title { font-size: clamp(36px, 5vw, 76px); color:
 .pour-line { width: min(92%, 26ch); font-size: clamp(26px, 3.2vw, 52px); color: #4a2206; text-shadow: 0 0 18px rgba(255,248,235,.9), 0 0 4px rgba(255,248,235,.8); transition: opacity 1s ease, transform 1s ease, color .8s ease, text-shadow .8s ease; }
 .pour-line.in-pour { color: #fff1d6; text-shadow: 0 2px 18px rgba(80,30,0,.6); }
 @media (max-width: 860px) { .pour-line { font-size: 17px; width: 90%; } }
+.swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 28px 0 8px; max-width: 760px; }
+.swatch span { display: block; aspect-ratio: 1 / 1.15; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.swatch strong { display: block; margin-top: 10px; font-family: var(--display); font-weight: 400; font-size: clamp(17px, 1.4vw, 22px); }
+.swatch em { font-style: normal; font-size: 13px; letter-spacing: .08em; opacity: .6; }
+.up-card.past .up-date { opacity: .55; }
