@@ -66,14 +66,6 @@ window.ATLAS_FALLBACK = {
       chapters: [
         { label: "01 · The concept", title: "Not a Christmas party. A fashion house.",
           body: "Santa launches his own fashion house and serves as its creative director: think Pharrell at Louis Vuitton, but the North Pole. December 12 is the night he debuts his holiday collection, and the Coca-Cola Roxy becomes his atelier, dressed head to toe in red. Avery co-chaired Emerging 100's 15th Annual Holiday Soirée and created the concept, the creative direction, the sponsor program and the marketing.",
-          list: [
-            ["Oct 8", "First version: the December party reimagined through the Met Gala, with a creative bible written so every image stayed consistent."],
-            ["Oct 20", "The Met Gala reference dropped. The name became Holiday Soirée & Benefit: House of Rouge."],
-            ["Oct 28", "Every activation named and tied into one story: the Fitting Room, the Wish List, the Gift Atelier."],
-            ["Nov 2", "Santa redesigned after team feedback, and a rule set: the Creative Director is never fully shown."],
-            ["Nov", "No AI-generated people, at the president's request. The lookbook was rebuilt on mannequins, with Santa as the tailor."],
-            ["Nov 29", "A real Santa hired for the night, so the promo Santa could finally show his face."]
-          ],
           media: ["/assets/work/house-of-rouge/reveal-doors.mp4"] },
         { label: "02 · The system", title: "One world, four reds, a few rules.",
           body: "Every touchpoint ran on the same rules, so 60+ pieces of content, three sponsor decks and the room itself all read as one House.",
