@@ -113,8 +113,8 @@ window.ATLAS_FALLBACK = {
           body: "Beyond the creative, Avery ran the parts guests never see: coordinating the venue and all four bars with the Coca-Cola Roxy, sourcing and budgeting the giveaways, managing vendor load-in, and personally controlling VIP access, with separate VIP and general admission lines and wristbands handed out at the door.",
           media: ["/assets/work/house-of-rouge/photos/room-before-doors-wide.jpg", "/assets/work/house-of-rouge/photos/entrance-tunnel-solo.jpg"] },
         { label: "12 · The stage", title: "Then the lights came up.", wall: true,
-          body: "Atlanta Mayor Andre Dickens addressed the room, then the hosts, DJ P ForReal and the night's performers took the stage inside a gold ornament arch, in front of a floor packed edge to edge.",
-          media: ["/assets/work/house-of-rouge/photos/stage-mayor-andre-dickens.jpg", "/assets/work/house-of-rouge/photos/hosts-pair-stage-color.jpg", "/assets/work/house-of-rouge/photos/stage-singer-smile.jpg", "/assets/work/house-of-rouge/photos/crowd-barricade-reaction.jpg"] },
+          body: "Atlanta Mayor Andre Dickens addressed the room, and the night's hosts kept the stage moving inside a gold ornament arch, in front of a floor packed edge to edge.",
+          media: ["/assets/work/house-of-rouge/photos/stage-mayor-andre-dickens.jpg", "/assets/work/house-of-rouge/photos/hosts-pair-stage-color.jpg", "/assets/work/house-of-rouge/photos/crowd-barricade-reaction.jpg"] },
         { label: "13 · Why it matters", title: "The night, turned into college savings.",
           body: "On stage, Emerging 100 presented Atlanta Unbound Academy with a $2,500 check to fund Georgia Path2College 529 college savings accounts for its students.",
           media: ["/assets/work/house-of-rouge/photos/check-atlanta-unbound-academy.jpg"] }
