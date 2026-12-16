@@ -83,8 +83,7 @@ window.ATLAS_FALLBACK = {
             ["The Creative Director", "Only ever glimpsed: his hands, his fur cuffs, the back of his coat."],
             ["Real logos only", "Partner marks were never drawn by AI. Every logo was placed by hand from the brand's own files."],
             ["One light", "A single amber key light in every image, so the world stayed consistent from the first post to the last."]
-          ],
-          media: ["/assets/work/house-of-rouge/photos/poster-framed-suit.jpg"] },
+          ] },
         { label: "03 · The lookbook", title: "The dress code, released as a collection.",
           body: "Instead of a dress-code line on a flyer, the House released a lookbook. Santa sketches each look at his atelier table, and every one is pinned to a red from the system: oxblood black tie, garnet ball gowns, a cardinal tuxedo. Guests knew exactly how to dress for the runway. Sound on.",
           media: ["/assets/work/house-of-rouge/lookbook-film.mp4"] },

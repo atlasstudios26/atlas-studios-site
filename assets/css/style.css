@@ -1323,3 +1323,5 @@ body.over-film .cs-world .hero-title { font-size: clamp(36px, 5vw, 76px); color:
 .swatch strong { display: block; margin-top: 10px; font-family: var(--display); font-weight: 400; font-size: clamp(17px, 1.4vw, 22px); }
 .swatch em { font-style: normal; font-size: 13px; letter-spacing: .08em; opacity: .6; }
 .up-card.past .up-date { opacity: .55; }
+/* Films sit on the page itself, no grey panel around a tall video */
+.chapter-media figure:has(video.film), body.dark-page .chapter-media figure:has(video.film) { background: transparent; }
