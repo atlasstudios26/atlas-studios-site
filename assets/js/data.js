@@ -75,7 +75,8 @@ window.ATLAS_FALLBACK = {
             ["The Creative Director", "Only ever glimpsed: his hands, his fur cuffs, the back of his coat."],
             ["Real logos only", "Partner marks were never drawn by AI. Every logo was placed by hand from the brand's own files."],
             ["One light", "A single amber key light in every image, so the world stayed consistent from the first post to the last."]
-          ] },
+          ],
+          media: ["/assets/work/house-of-rouge/photos/poster-framed-suit.jpg"] },
         { label: "03 · Walk through the House", title: "The world, as it was designed.",
           body: "Every moment was built to be photographed, and each one was sold whole to a single partner to make its own.",
           journey: [
@@ -105,7 +106,7 @@ window.ATLAS_FALLBACK = {
           ] },
         { label: "07 · The partners", title: "Thirteen brands, each with a place in the world.",
           body: "Avery wrote three sponsor decks and sold each activation whole to one partner instead of selling logo tiers. Four spirits brands lined the sponsor wall, where gloved hands passed drinks through velvet curtains, and poured signature cocktails at every bar. Tito's ran the photo booth, Viarae took the Gift Atelier, Black Health Matters presented the Wish List phone booth, and every corporate partner hosted a section marked with its own House of Rouge lantern.", wall: true,
-          media: ["/assets/work/house-of-rouge/photos/champagne-wall-handoff-multi-bw.jpg", "/assets/work/house-of-rouge/photos/partner-wall-titos-viarae.jpg", "/assets/work/house-of-rouge/photos/gift-atelier-calligraphy-closeup.jpg", "/assets/work/house-of-rouge/photos/bar-titos-pour.jpg", "/assets/work/house-of-rouge/photos/table-card-office-of-mayor.jpg", "/assets/work/house-of-rouge/photos/table-card-delta-community.jpg", "/assets/work/house-of-rouge/photos/table-card-georgia-power.jpg", "/assets/work/house-of-rouge/photos/table-card-mcdonalds.jpg", "/assets/work/house-of-rouge/photos/table-card-townsend-lockett.jpg", "/assets/work/house-of-rouge/photos/table-card-healthcare-equity.jpg", "/assets/work/house-of-rouge/photos/table-card-butter-atl.jpg", "/assets/work/house-of-rouge/thanks-sponsors.jpg"] },
+          media: ["/assets/work/house-of-rouge/photos/champagne-wall-handoff-multi-bw.jpg", "/assets/work/house-of-rouge/photos/sponsor-wall-gloved-hands.jpg", "/assets/work/house-of-rouge/photos/gift-atelier-calligraphy-closeup.jpg", "/assets/work/house-of-rouge/photos/bar-titos-pour.jpg", "/assets/work/house-of-rouge/photos/table-card-office-of-mayor.jpg", "/assets/work/house-of-rouge/photos/table-card-delta-community.jpg", "/assets/work/house-of-rouge/photos/table-card-georgia-power.jpg", "/assets/work/house-of-rouge/photos/table-card-mcdonalds.jpg", "/assets/work/house-of-rouge/photos/table-card-townsend-lockett.jpg", "/assets/work/house-of-rouge/photos/table-card-healthcare-equity.jpg", "/assets/work/house-of-rouge/photos/table-card-butter-atl.jpg", "/assets/work/house-of-rouge/thanks-sponsors.jpg"] },
         { label: "08 · The stage", title: "Then the lights came up.", wall: true,
           body: "The hosts, DJ P ForReal and the night's performers took the stage inside a gold ornament arch, in front of a floor packed edge to edge.",
           media: ["/assets/work/house-of-rouge/photos/dj-pforreal-podium-arch.jpg", "/assets/work/house-of-rouge/photos/hosts-pair-stage-color.jpg", "/assets/work/house-of-rouge/photos/stage-singer-smile.jpg", "/assets/work/house-of-rouge/photos/perf-red-hoodie-lights.jpg", "/assets/work/house-of-rouge/photos/perf-black-tank-lights.jpg", "/assets/work/house-of-rouge/photos/crowd-barricade-reaction.jpg"] },
