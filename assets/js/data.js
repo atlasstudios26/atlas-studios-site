@@ -64,7 +64,7 @@ window.ATLAS_FALLBACK = {
       cover_url: "/assets/work/house-of-rouge/flyer.jpg",
       served: "Every dollar raised expands scholarships and year-round programming for students at B.E.S.T. Academy and Collegiate 100 Atlanta.",
       chapters: [
-        { label: "01 · The concept", title: "Not a Christmas party with a fashion theme.",
+        { label: "01 · The concept", title: "Not a Christmas party. A fashion house.",
           body: "Santa launches his own fashion house and serves as its creative director: think Pharrell at Louis Vuitton, but the North Pole. December 12 is the night he debuts his holiday collection, and the Coca-Cola Roxy becomes his atelier, dressed head to toe in red. Avery co-chaired Emerging 100's 15th Annual Holiday Soirée and created the concept, the creative direction, the sponsor program and the marketing.",
           list: [
             ["Oct 8", "First version: the December party reimagined through the Met Gala, with a creative bible written so every image stayed consistent."],
