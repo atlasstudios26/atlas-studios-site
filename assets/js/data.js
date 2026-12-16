@@ -115,7 +115,13 @@ window.ATLAS_FALLBACK = {
         { label: "12 · The stage", title: "Then the lights came up.", wall: true,
           body: "Atlanta Mayor Andre Dickens addressed the room. Carl McCray, Emerging 100's incoming president for 2027–2029, took the mic, and a Delta representative surprised three guests with gift cards. The night's hosts kept it moving inside a gold ornament arch, in front of a floor packed edge to edge.",
           media: ["/assets/work/house-of-rouge/photos/stage-mayor-andre-dickens.jpg", "/assets/work/house-of-rouge/photos/stage-carl-mccray.jpg", "/assets/work/house-of-rouge/photos/stage-delta-gift-cards.jpg", "/assets/work/house-of-rouge/photos/hosts-pair-stage-color.jpg", "/assets/work/house-of-rouge/photos/stage-floor-crowd.jpg", "/assets/work/house-of-rouge/photos/crowd-barricade-reaction.jpg"] },
-        { label: "13 · Why it matters", title: "The night, turned into college savings.",
+        { label: "13 · What it took", title: "Every constraint became part of the world.",
+          list: [
+            ["The headliners couldn't be named", "The biggest names couldn't be announced on social media. So the countdown hid them in plain sight, in monogrammed stockings, a box of album spines and ornaments on the tree, and turned a restriction into a guessing game."],
+            ["No AI-generated people", "Partway through the campaign, the president ruled out AI-generated people. Avery rebuilt the lookbook on mannequins with Santa as the tailor, and it became one of the strongest pieces of the campaign."],
+            ["A nonprofit that doesn't sell logo tiers", "Without tiered packages to sell, Avery sold whole moments to single partners instead: the Gift Atelier, the Wish List, a section of the room. That approach brought 13 partners into the House."]
+          ] },
+        { label: "14 · Why it matters", title: "The night, turned into college savings.",
           body: "On stage, Emerging 100 presented Atlanta Unbound Academy with a $2,500 check to fund Georgia Path2College 529 college savings accounts for its students.",
           media: ["/assets/work/house-of-rouge/photos/check-atlanta-unbound-academy.jpg"] }
       ],
