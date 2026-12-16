@@ -1325,3 +1325,23 @@ body.over-film .cs-world .hero-title { font-size: clamp(36px, 5vw, 76px); color:
 .up-card.past .up-date { opacity: .55; }
 /* Films sit on the page itself, no grey panel around a tall video */
 .chapter-media figure:has(video.film), body.dark-page .chapter-media figure:has(video.film) { background: transparent; }
+/* Carousel: swipe row, items keep their own shape */
+.carousel { grid-column: 1 / -1; margin-top: 8px; min-width: 0; }
+.carousel-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; outline: none; }
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-track figure { flex: 0 0 auto; margin: 0; scroll-snap-align: start; height: min(66vh, 640px); }
+.carousel-track img, .carousel-track video { height: 100%; width: auto; display: block; }
+.carousel-track figcaption { margin-top: 10px; }
+.carousel-track figure:has(figcaption) { height: auto; }
+.carousel-track figure:has(figcaption) img { height: min(66vh, 640px); }
+.carousel-nav { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+.carousel-nav button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid currentColor; background: none; color: inherit; font-size: 18px; cursor: pointer; transition: background .2s, color .2s; }
+.carousel-nav button:hover { background: var(--charcoal); color: var(--bone); }
+.carousel-count { margin-left: 8px; }
+.carousel-hint { display: none; }
+@media (max-width: 760px) {
+  .carousel-track figure, .carousel-track figure:has(figcaption) { height: auto; width: 80vw; }
+  .carousel-track img, .carousel-track video, .carousel-track figure:has(figcaption) img { width: 100%; height: auto; }
+  .carousel-nav button { display: none; }
+  .carousel-hint { display: inline; margin-left: auto; }
+}

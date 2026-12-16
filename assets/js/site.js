@@ -309,6 +309,26 @@
     return box;
   }
 
+  // Swipeable row: every item keeps its own shape (no cropping); arrows and a counter on computers.
+  function carousel(items, media) {
+    const track = el("div", { class: "carousel-track", tabindex: "0" }, items.map((it) => {
+      const [src, cap] = Array.isArray(it) ? it : [it, null];
+      return el("figure", {}, media(src), cap ? el("figcaption", { class: "label", text: cap }) : null);
+    }));
+    const count = el("span", { class: "carousel-count label", text: `1 / ${items.length}` });
+    const go = (d) => track.scrollBy({ left: d * track.clientWidth * 0.8, behavior: "smooth" });
+    const prev = el("button", { type: "button", "aria-label": "Previous", text: "←" });
+    const next = el("button", { type: "button", "aria-label": "Next", text: "→" });
+    prev.addEventListener("click", () => go(-1)); next.addEventListener("click", () => go(1));
+    track.addEventListener("scroll", () => {
+      const figs = [...track.children], x = track.scrollLeft;
+      let i = 0; figs.forEach((f, k) => { if (f.offsetLeft - track.offsetLeft <= x + 8) i = k; });
+      if (x + track.clientWidth >= track.scrollWidth - 4) i = figs.length - 1;
+      count.textContent = `${i + 1} / ${figs.length}`;
+    }, { passive: true });
+    return el("div", { class: "carousel" }, track, el("div", { class: "carousel-nav" }, prev, next, count, el("span", { class: "carousel-hint label", text: "Swipe" })));
+  }
+
   function chapters(list) {
     const media = (src) => /-film\.mp4$/i.test(src)
       ? el("video", { class: "film", src, poster: src.replace(/\.mp4$/i, ".jpg"), controls: "", playsinline: "", preload: "none" })
@@ -316,7 +336,7 @@
       ? el("video", { src, muted: "", loop: "", playsinline: "", autoplay: "", preload: "metadata" })
       : el("img", { src, alt: "", loading: "lazy" });
     return el("div", { class: "chapters" }, list.map((c) =>
-      el("section", { id: c.id || null, class: "chapter reveal in" + (c.wall || c.pairs || c.journey ? " wall" : "") + (!(c.media && c.media.length) && !c.pairs && !c.journey && !c.reels && !(c.instagram && c.instagram.length) && !(c.list && c.list.length) ? " text-only" : "") },
+      el("section", { id: c.id || null, class: "chapter reveal in" + (c.wall || c.pairs || c.journey || c.carousel ? " wall" : "") + (!(c.media && c.media.length) && !c.pairs && !c.journey && !c.reels && !c.carousel && !(c.instagram && c.instagram.length) && !(c.list && c.list.length) ? " text-only" : "") },
         el("div", { class: "chapter-text" },
           el("span", { class: "label", text: c.label }),
           el("h2", { class: "display-md", text: c.title, "data-split": "" }),
@@ -331,7 +351,8 @@
           el("span", { class: "rr-arrow", "aria-hidden": "true", text: "→" }),
           rrSide(pr.built, `Built: ${pr.caption}`, "Built", " built"),
           el("figcaption", { class: "label", text: pr.caption })))) : null,
-        (c.media && c.media.length) ? el("div", { class: "chapter-media count-" + Math.min(c.media.filter((m) => !/-wide/.test(m)).length, 6) }, c.media.map((m) => el("figure", { class: /-wide/.test(m) ? "wide" : null }, media(m)))) : null
+        (c.media && c.media.length) ? el("div", { class: "chapter-media count-" + Math.min(c.media.filter((m) => !/-wide/.test(m)).length, 6) }, c.media.map((m) => el("figure", { class: /-wide/.test(m) ? "wide" : null }, media(m)))) : null,
+        (c.carousel && c.carousel.length) ? carousel(c.carousel, media) : null
       )));
   }
 
