@@ -1353,3 +1353,6 @@ body.over-film .cs-world .hero-title { font-size: clamp(36px, 5vw, 76px); color:
 .logo-marquee li::after { content: "✦"; font-size: .45em; margin-left: 64px; vertical-align: middle; opacity: .5; }
 @keyframes logo-run { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .logo-marquee ul { animation: none; flex-wrap: wrap; width: auto; gap: 18px 40px; } .logo-marquee li[aria-hidden] { display: none; } .logo-marquee { -webkit-mask-image: none; mask-image: none; } }
+/* Lead film: the one big picture in a chapter, plays on its own (muted until tapped) */
+.chapter-lead { grid-column: 1 / -1; margin-inline: min(0px, calc((100% - min(1680px, 92vw)) / 2)); }
+.chapter-lead video { width: 100%; height: auto; max-height: 88vh; display: block; background: #151210; object-fit: contain; }

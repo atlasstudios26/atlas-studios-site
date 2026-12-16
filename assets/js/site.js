@@ -336,7 +336,7 @@
       ? el("video", { src, muted: "", loop: "", playsinline: "", autoplay: "", preload: "metadata" })
       : el("img", { src, alt: "", loading: "lazy" });
     return el("div", { class: "chapters" }, list.map((c) =>
-      el("section", { id: c.id || null, class: "chapter reveal in" + (c.wall || c.pairs || c.journey || c.carousel || c.logos ? " wall" : "") + (!(c.media && c.media.length) && !c.pairs && !c.journey && !c.reels && !c.carousel && !(c.instagram && c.instagram.length) && !(c.list && c.list.length) ? " text-only" : "") },
+      el("section", { id: c.id || null, class: "chapter reveal in" + (c.wall || c.pairs || c.journey || c.carousel || c.logos || c.lead ? " wall" : "") + (!(c.media && c.media.length) && !c.pairs && !c.journey && !c.reels && !c.carousel && !c.lead && !(c.instagram && c.instagram.length) && !(c.list && c.list.length) ? " text-only" : "") },
         el("div", { class: "chapter-text" },
           el("span", { class: "label", text: c.label }),
           el("h2", { class: "display-md", text: c.title, "data-split": "" }),
@@ -351,6 +351,7 @@
           el("span", { class: "rr-arrow", "aria-hidden": "true", text: "→" }),
           rrSide(pr.built, `Built: ${pr.caption}`, "Built", " built"),
           el("figcaption", { class: "label", text: pr.caption })))) : null,
+        c.lead ? el("div", { class: "chapter-lead" }, (() => { const v = el("video", { class: "lead-film", src: c.lead, poster: c.lead.replace(/\.mp4$/i, ".jpg"), autoplay: "", muted: "", loop: "", playsinline: "", controls: "", preload: "auto" }); v.muted = true; v.defaultMuted = true; return v; })()) : null,
         (c.logos && c.logos.length) ? el("div", { class: "logo-marquee", "aria-label": "Partners" }, el("ul", {}, [...c.logos, ...c.logos].map((n, k) => el("li", { "aria-hidden": k >= c.logos.length ? "true" : null, text: n })))) : null,
         (c.media && c.media.length) ? el("div", { class: "chapter-media count-" + Math.min(c.media.filter((m) => !/-wide/.test(m)).length, 6) }, c.media.map((m) => el("figure", { class: /-wide/.test(m) ? "wide" : null }, media(m)))) : null,
         (c.carousel && c.carousel.length) ? carousel(c.carousel, media) : null

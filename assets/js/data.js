@@ -65,8 +65,8 @@ window.ATLAS_FALLBACK = {
       served: "Every dollar raised expands scholarships and year-round programming for students at B.E.S.T. Academy and Collegiate 100 Atlanta.",
       chapters: [
         { id: "the-night", label: "01 · The night", title: "1,800+ guests, all in red.",
-          body: "The House opened on December 12 at the Coca-Cola Roxy, and the dress code held from the velvet tunnel to the dance floor. This is the night; the rest of the page is how it was built. Sound on. Film by John Dierre. Photography by Eric Vo.",
-          media: ["/assets/work/house-of-rouge/recap-film.mp4", "/assets/work/house-of-rouge/photos/roxy-marquee-color-vertical.jpg", "/assets/work/house-of-rouge/photos/entrance-tunnel-trio.jpg", "/assets/work/house-of-rouge/photos/dance-floor-champagne.jpg"] },
+          body: "The House opened on December 12 at the Coca-Cola Roxy, and the dress code held from the velvet tunnel to the dance floor. This is the night; the rest of the page is how it was built. Film by John Dierre. Photography by Eric Vo.",
+          lead: "/assets/work/house-of-rouge/recap-film.mp4" },
         { label: "02 · The concept", title: "Not a Christmas party. A fashion house.",
           body: "Santa launches his own fashion house and serves as its creative director: think Pharrell at Louis Vuitton, but the North Pole. December 12 is the night he debuts his holiday collection, and the Coca-Cola Roxy becomes his atelier, dressed head to toe in red. Avery co-chaired Emerging 100's 15th Annual Holiday Soirée and created the concept, the creative direction, the sponsor program and the marketing.",
           media: ["/assets/work/house-of-rouge/reveal-doors.mp4"] },
