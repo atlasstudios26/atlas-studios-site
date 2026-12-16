@@ -66,7 +66,7 @@ window.ATLAS_FALLBACK = {
       chapters: [
         { id: "the-night", label: "01 · The night", title: "1,800+ guests, all in red.",
           body: "The House opened on December 12 at the Coca-Cola Roxy, and the dress code held from the velvet tunnel to the dance floor. This is the night; the rest of the page is how it was built. Film by John Dierre. Photography by Eric Vo.",
-          lead: "/assets/work/house-of-rouge/night-recap.mp4" },
+          media: ["/assets/work/house-of-rouge/night-recap-film.mp4"] },
         { label: "02 · The concept", title: "Not a Christmas party. A fashion house.",
           body: "Santa launches his own fashion house and serves as its creative director: think Pharrell at Louis Vuitton, but the North Pole. December 12 is the night he debuts his holiday collection, and the Coca-Cola Roxy becomes his atelier, dressed head to toe in red. Avery co-chaired Emerging 100's 15th Annual Holiday Soirée and created the concept, the creative direction, the sponsor program and the marketing.",
           media: ["/assets/work/house-of-rouge/reveal-doors.mp4"] },
