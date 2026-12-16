@@ -111,7 +111,7 @@ window.ATLAS_FALLBACK = {
           body: "The hosts, DJ P ForReal and the night's performers took the stage inside a gold ornament arch, in front of a floor packed edge to edge.",
           media: ["/assets/work/house-of-rouge/photos/dj-pforreal-podium-arch.jpg", "/assets/work/house-of-rouge/photos/hosts-pair-stage-color.jpg", "/assets/work/house-of-rouge/photos/stage-singer-smile.jpg", "/assets/work/house-of-rouge/photos/perf-red-hoodie-lights.jpg", "/assets/work/house-of-rouge/photos/perf-black-tank-lights.jpg", "/assets/work/house-of-rouge/photos/crowd-barricade-reaction.jpg"] },
         { id: "the-night", label: "09 · The night", title: "1,800+ guests, all in red.",
-          body: "The House opened on December 12, and the dress code held from the velvet tunnel to the dance floor. Sound on. Photography by Eric Vo.",
+          body: "The House opened on December 12, and the dress code held from the velvet tunnel to the dance floor. Sound on. Film by John Dierre. Photography by Eric Vo.",
           media: ["/assets/work/house-of-rouge/recap-film.mp4", "/assets/work/house-of-rouge/photos/roxy-marquee-color-vertical.jpg", "/assets/work/house-of-rouge/photos/entrance-tunnel-trio.jpg", "/assets/work/house-of-rouge/photos/dance-floor-champagne.jpg"] },
         { label: "10 · Why it matters", title: "The night, turned into college savings.",
           body: "On stage, Emerging 100 presented Atlanta Unbound Academy with a $2,500 check to fund Georgia Path2College 529 college savings accounts for its students.",
