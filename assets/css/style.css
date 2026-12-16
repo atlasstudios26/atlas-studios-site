@@ -1358,3 +1358,9 @@ body.over-film .cs-world .hero-title { font-size: clamp(36px, 5vw, 76px); color:
 .chapter-lead video { width: 100%; height: auto; max-height: 88vh; display: block; background: #151210; object-fit: contain; }
 /* Room around the script R so its swashes stay inside the gold fill */
 .orn-r { padding: .3em .55em; line-height: 1.4; display: inline-block; white-space: nowrap; }
+.logo-marquee ul { align-items: center; gap: 72px; }
+.logo-marquee li { display: flex; align-items: center; }
+.logo-marquee li::after { display: none; }
+.logo-marquee img { height: clamp(34px, 4vw, 56px); width: auto; display: block; }
+.logo-marquee { padding: 34px 0; }
+.logo-marquee img { max-width: clamp(140px, 16vw, 230px); max-height: clamp(34px, 4vw, 56px); height: auto; object-fit: contain; }

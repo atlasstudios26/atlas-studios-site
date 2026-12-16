@@ -331,7 +331,7 @@
 
   function chapters(list) {
     const media = (src) => /-film\.mp4$/i.test(src)
-      ? el("video", { class: "film", src, poster: src.replace(/\.mp4$/i, ".jpg"), controls: "", playsinline: "", preload: "none" })
+      ? (() => { const v = el("video", { class: "film", src, poster: src.replace(/\.mp4$/i, ".jpg"), controls: "", playsinline: "", muted: "", loop: "", preload: "metadata" }); v.muted = true; v.defaultMuted = true; new IntersectionObserver(([e]) => { if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }, { threshold: 0.35 }).observe(v); return v; })()
       : /\.mp4$/i.test(src)
       ? el("video", { src, muted: "", loop: "", playsinline: "", autoplay: "", preload: "metadata" })
       : el("img", { src, alt: "", loading: "lazy" });
@@ -352,7 +352,7 @@
           rrSide(pr.built, `Built: ${pr.caption}`, "Built", " built"),
           el("figcaption", { class: "label", text: pr.caption })))) : null,
         c.lead ? el("div", { class: "chapter-lead" }, (() => { const v = el("video", { class: "lead-film", src: c.lead, poster: c.lead.replace(/\.mp4$/i, ".jpg"), autoplay: "", muted: "", loop: "", playsinline: "", controls: "", preload: "auto" }); v.muted = true; v.defaultMuted = true; return v; })()) : null,
-        (c.logos && c.logos.length) ? el("div", { class: "logo-marquee", "aria-label": "Partners" }, el("ul", {}, [...c.logos, ...c.logos].map((n, k) => el("li", { "aria-hidden": k >= c.logos.length ? "true" : null, text: n })))) : null,
+        (c.logos && c.logos.length) ? el("div", { class: "logo-marquee", "aria-label": "Partners" }, el("ul", {}, [...c.logos, ...c.logos].map((n, k) => el("li", { "aria-hidden": k >= c.logos.length ? "true" : null }, Array.isArray(n) ? el("img", { src: n[1], alt: k >= c.logos.length ? "" : n[0], loading: "lazy" }) : document.createTextNode(n))))) : null,
         (c.media && c.media.length) ? el("div", { class: "chapter-media count-" + Math.min(c.media.filter((m) => !/-wide/.test(m)).length, 6) }, c.media.map((m) => el("figure", { class: /-wide/.test(m) ? "wide" : null }, media(m)))) : null,
         (c.carousel && c.carousel.length) ? carousel(c.carousel, media) : null
       )));
