@@ -1,4 +1,8 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/krewe", "destination": "/krewe/index.html" },
+    { "source": "/:file(krewe-march\\.mp4|krewe-scrub\\.mp4|march-poster\\.jpg|wide\\.jpg|wide-ext\\.jpg|tall\\.jpg|tall-ext\\.jpg|lettering-crop\\.webp|atelier\\.jpg|wall\\.jpg|velvet\\.jpg|logo\\.png)", "destination": "/krewe/:file" }
+  ]
 }

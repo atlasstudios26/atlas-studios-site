@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krewe de 30</title>
+<meta name="claude:search" content="Event website for Krewe de 30, a Mardi Gras themed 30th birthday benefit on February 6, 2027 in Atlanta. Visitors read the story, choose a ticket tier shown as New Orleans street signs, watch a glowing bead strand fundraising tracker, follow a seven step plan on a strand of beads and see sponsorship options. Warm impasto oil painting of a French Quarter lamppost paired with dark plum velvet sections, gold accents and wide spaced serif titles, like an editorial event poster.">
+<meta property="og:title" content="Krewe de 30 · The Feast Before the Fast">
+<meta property="og:description" content="Saturday, February 6, 2027 · Atlanta. Suit up so somebody else can.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4e6df,#1d1018);--ink:light-dark(#2e1a26,#f1e4dc);--soft:light-dark(#674c59,#cdb4bf);--plum:light-dark(#5a2a52,#e0b4d8);--gold:light-dark(#94661c,#e0b45e);--line:light-dark(#e0cbc2,#47293f);--wash:light-dark(rgba(244,230,223,.86),rgba(29,16,24,.9));--ivory:#f3ece2;--vgold:#d9ad55;--velvet:#150b11}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h2{font:500 clamp(30px,5.4vw,52px)/1.08 "Cormorant Garamond",Georgia,serif;letter-spacing:.24em;text-transform:uppercase;margin:0 0 10px;color:var(--plum)}
+.sub{font:400 clamp(18px,2.4vw,24px)/1.3 Montserrat,sans-serif;margin:0 0 26px;color:var(--ink)}
+.sub em{color:var(--gold);font-style:italic}
+p{margin:0 0 14px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;border:0;background:var(--plum);color:light-dark(#fbf3ee,#1d1018);font:600 14px Montserrat,sans-serif;letter-spacing:.08em;cursor:pointer;text-decoration:none}
+.stage .btn{background:#5a2a52;color:#fbf3ee}
+.btn.gold{background:var(--vgold);color:#1d1018}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.velvet{background:linear-gradient(rgba(21,11,17,.25),rgba(21,11,17,.45)),url(velvet.jpg) center/cover,var(--velvet);color:var(--ivory)}
+.velvet h2{color:var(--ivory)}.velvet .sub{color:var(--ivory)}.velvet .sub em{color:var(--vgold)}
+.logo{display:inline-block;aspect-ratio:600/504;background:currentColor;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
+.plaster{background:linear-gradient(var(--wash),var(--wash)),url(wall.jpg) center/420px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* ===== Opening scene: march, brush lettering, scroll into the atelier ===== */
+.scene{position:relative}
+.stage{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#e2b3a3 url(tall-ext.jpg) center bottom/100% auto no-repeat}
+.art{position:absolute;left:0;width:100%;bottom:0;aspect-ratio:1080/1920;-webkit-mask:linear-gradient(transparent,#000 12%);mask:linear-gradient(transparent,#000 12%)}
+.art>img,.art>video,.art>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.art .w{display:none}
+.layer{opacity:0;transition:opacity .5s}.layer.on{opacity:1}
+.glow{position:absolute;left:24.9%;top:31.6%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,130,.5),rgba(255,190,90,.14) 40%,transparent 70%);mix-blend-mode:screen;animation:flick 3.2s infinite;pointer-events:none}
+#letter{position:absolute;left:37.62%;top:32.944%;width:36.483%;height:35.282%;background:url(lettering-crop.webp) 0 0/100% 100% no-repeat;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat;display:none}
+#letter.go{animation:brush 2.6s cubic-bezier(.5,0,.3,1) forwards}
+#letter.done{-webkit-mask:none;mask:none}
+@keyframes brush{to{-webkit-mask-position:0 0;mask-position:0 0}}
+#dust{z-index:3;pointer-events:none}
+.veil{position:absolute;inset:0;background:#fff4e6;animation:veil 1.8s .1s ease-out forwards;pointer-events:none;z-index:5}
+.corners{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;gap:16px;padding:20px clamp(20px,3vw,40px);font:500 11px/1.5 Montserrat,sans-serif;letter-spacing:.28em;color:#4a2c3e;z-index:6;transition:opacity .4s}
+.corners span:last-child{text-align:right}
+.corners{text-shadow:0 0 10px rgba(255,240,225,.9),0 0 2px rgba(255,240,225,.9)}
+.cl{display:flex;gap:10px;align-items:center}.cl .logo{width:34px;flex:none;color:#3a1f33}
+.call{position:absolute;left:0;right:0;top:clamp(84px,13svh,150px);text-align:center;padding:0 20px;z-index:6;opacity:0;transform:translateY(14px);transition:opacity 1s,transform 1s}
+.call.on{opacity:1;transform:none}
+.std{font:600 12px Montserrat,sans-serif;letter-spacing:.32em;color:#8a5f1c;margin:0 0 6px}
+.tag{font:italic 600 13px/1.5 Montserrat,sans-serif;letter-spacing:.3em;color:#4a2140;margin:0 auto 18px;max-width:30ch}
+.cue{position:absolute;left:0;right:0;margin:auto;width:max-content;bottom:16px;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 10px Montserrat;letter-spacing:.3em;color:#fff8ee;text-shadow:0 1px 6px rgba(40,10,30,.6);text-decoration:none;z-index:6;opacity:0;transition:opacity 1s}
+.cue.on{opacity:1}
+.cue i{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#d9ad55 45%,#8a5e17);animation:bob 1.6s infinite}
+.storyx{display:none}
+@keyframes flick{0%,100%{opacity:.85}22%{opacity:1}40%{opacity:.72}63%{opacity:.95}80%{opacity:.78}}
+@keyframes bob{50%{transform:translateY(6px)}}
+@keyframes veil{to{opacity:0}}
+@media (max-aspect-ratio:9/10) and (min-aspect-ratio:9/16){.art{top:50%;bottom:auto;transform:translateY(-50%);-webkit-mask:none;mask:none}}
+/* laptops and landscape: the full scroll scene */
+@media (min-aspect-ratio:9/10){
+ .scene{height:460vh}
+ .stage{position:sticky;top:0;height:100vh;background:#e7afbb url(wide-ext.jpg) center bottom/100% auto no-repeat}
+ .art{aspect-ratio:1672/941;-webkit-mask:none;mask:none}
+ .art .t{display:none}.art .w{display:block}
+ #letter{display:block}
+ .glow{left:26.3%;top:15%;width:16%}
+ .call{left:calc(56% - 21vw);right:auto;width:42vw;top:clamp(36px,7vh,80px)}
+ .tag{max-width:none;margin-bottom:14px}
+ .storyx{display:block;position:absolute;left:clamp(24px,5.5vw,90px);top:max(110px,20vh);width:min(600px,42vw);z-index:6;color:#3a1f33;opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+ .storyx.on{opacity:1;transform:none}
+ .storyx .k{font:500 clamp(12px,1vw,14px) "Cormorant Garamond",serif;letter-spacing:.4em;color:#6d3d5c;margin:0 0 14px}
+ .storyx h2{font:700 clamp(24px,2.6vw,38px)/1.15 Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:#3a1f33;margin:0 0 6px}
+ .storyx svg{display:block;width:min(420px,80%);height:14px;margin:0 0 18px;overflow:visible}
+ .storyx svg path{fill:none;stroke:#b98a2c;stroke-width:2;stroke-dasharray:6 7;stroke-dashoffset:0}
+ .storyx .thread{stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 1.6s .3s ease-out;stroke:#b98a2c;stroke-width:1.4}
+ .storyx.on .thread{stroke-dashoffset:0}
+ .storyx p{font:400 clamp(15px,1.25vw,19px)/1.6 Montserrat,sans-serif;color:#3a1f33;margin:0 0 14px;max-width:34em}
+ .storyx p.big{font:500 clamp(17px,1.45vw,22px)/1.45 "Cormorant Garamond",serif;font-style:italic;color:#5a2a52}
+}
+@media (min-aspect-ratio:9/10) and (max-aspect-ratio:1672/941){.art{height:max(78vh,calc(100vw * 941 / 1672));width:auto;left:50%;transform:translateX(-50%);-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}}
+@media (min-aspect-ratio:1672/941){.stage{background-size:cover}.art{bottom:auto;top:50%;transform:translateY(-50%)}}
+.rail{position:fixed;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;z-index:30;pointer-events:none}
+.rail i{width:7px;height:7px;border-radius:50%;background:rgba(120,90,110,.35);transition:background .3s,box-shadow .3s}
+.rail i.on{background:#d9ad55;box-shadow:0 0 6px rgba(240,190,90,.7)}
+@media(max-width:700px){.rail{display:none}}
+</style>
+<div class="scene" id="scene">
+<header class="stage" id="top" aria-label="Krewe de 30 opening scene">
+  <div class="art" id="art">
+    <img class="t" src="tall.jpg" alt="Painting of a French Quarter lamppost with street signs reading Rue Krewe and De 30 St., The Feast Before the Fast lettered on the wall">
+    <img class="w" id="still" src="wide.jpg" alt="Painting of a New Orleans second line parade dancing down a French Quarter street past a lamppost with street signs reading Rue Krewe and De 30 St., The Feast Before the Fast lettered on the wall">
+    <video class="w layer" id="vscrub" muted playsinline preload="auto"></video>
+    <img class="w layer" id="atelier" src="atelier.jpg" alt="Painting of a tailor's atelier with a plum velvet suit on a dress form, a sewing machine and a gilded mirror, late sun streaming through shutters">
+    <video class="w layer" id="vloop" muted loop playsinline preload="none"></video>
+    <video class="w layer on" id="vmarch" muted playsinline preload="auto" poster="march-poster.jpg"></video>
+    <div id="letter" aria-hidden="true"></div>
+    <i class="glow" id="glow"></i>
+    <canvas id="dust"></canvas>
+
+  </div>
+    <div class="storyx" id="storyx">
+      <p class="k">THE STORY</p>
+      <h2>On February 7th, I turn 30.</h2>
+      <svg viewBox="0 0 420 14" preserveAspectRatio="none" aria-hidden="true"><path class="thread" d="M2 8 C 80 2, 160 13, 240 7 S 380 4, 418 8"/></svg>
+      <p>For as long as I can remember, clothes have shaped my life: teaching myself to sew, celebrity styling, building my own clothing brand.</p>
+      <p class="big">This year, I'm not asking for gifts. I'm asking you to help me gift new clothes to neighbors who need them.</p>
+    </div>
+  <div class="veil"></div>
+  <div class="corners" id="corners"><span class="cl"><i class="logo" aria-label="Atlas Creative Studios"></i>AN ATLAS CREATIVE<br>STUDIOS PRODUCTION</span><span>ATLANTA<br>02.06.27</span></div>
+  <div class="call" id="call">
+    <p class="std">SAVE THE DATE</p>
+    <p class="tag">SUIT UP SO SOMEBODY ELSE CAN</p>
+    <a class="btn" href="#tickets">Join the Krewe</a>
+  </div>
+  <a class="cue" id="cue" href="#feast"><span>SCROLL</span><i></i></a>
+</header>
+</div>
+<div class="rail" id="rail" aria-hidden="true"></div>
+
+<main>
+<style>
+main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
+@media (min-aspect-ratio:9/10){.mobstory{display:none}}
+</style>
+
+<style>
+.story{display:grid;gap:30px 56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.story .lead{font:700 clamp(22px,2.8vw,30px)/1.2 Montserrat,sans-serif;margin:0 0 10px}
+.story p{font-size:17px}
+.thirty{border-left:2px solid var(--vgold);padding:4px 0 4px 22px}
+.thirty b{display:block;font:500 clamp(60px,9vw,96px)/.9 "Cormorant Garamond",serif;color:var(--vgold)}
+.thirty p{color:#e3d6cc}
+</style>
+<section id="story" class="velvet mobstory">
+  <h2>The Story</h2>
+  <p class="sub">Mardi Gras is the feast before <em>the fast</em></p>
+  <div class="story">
+    <div>
+      <p class="lead">On February 7th, I turn 30.</p>
+      <p>For as long as I can remember, clothes have shaped my life: teaching myself to sew, celebrity styling, building my own clothing brand.</p>
+      <p>This year, I'm not asking for gifts. I'm asking you to help me gift new clothes to neighbors who need them.</p>
+    </div>
+    <div class="thirty">
+      <b>1997</b>
+      <p>Agape Youth &amp; Family Center opened its doors in northwest Atlanta that year, which means it turns 30 in 2027 too. The night before my birthday, we feast together, and the net proceeds go to the families Agape serves.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.facts{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-bottom:40px}
+.fact{border-top:2px solid var(--gold);padding-top:12px}
+.fact b{display:block;font:600 24px/1.2 "Cormorant Garamond",serif;color:var(--plum)}
+.fact span{color:var(--soft);font-size:15px}
+.plaque{display:inline-grid;grid-template-columns:repeat(4,auto);gap:2px 24px;padding:20px 30px;border-radius:12px;background:linear-gradient(145deg,#ecca7d,#b4842f 45%,#e2bb68 70%,#9c6d22);color:#3a2408;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.2),0 12px 26px rgba(60,30,0,.22);max-width:100%}
+.plaque b{font:600 clamp(32px,6vw,46px)/1 "Cormorant Garamond",serif;text-align:center;font-variant-numeric:tabular-nums}
+.plaque span{font:600 11px Montserrat;letter-spacing:.18em;text-align:center}
+@media(max-width:420px){.plaque{gap:2px 12px;padding:16px 18px}}
+</style>
+<section id="feast" class="plaster">
+  <h2>The Feast</h2>
+  <p class="sub">One night of <em>celebration</em></p>
+  <p>A Mardi Gras night in Atlanta with a DJ, a krewe of friends, beads, a signature toast and a live look at what we raise together.</p>
+  <div class="facts">
+    <div class="fact"><b>Saturday, Feb 6, 2027</b><span>8 PM to midnight</span></div>
+    <div class="fact"><b>Atlanta</b><span>Venue announced with tickets</span></div>
+    <div class="fact"><b>Mardi Gras chic</b><span>Velvet, plum, gold and emerald</span></div>
+  </div>
+  <div class="plaque" role="timer" aria-live="off">
+    <b id="cd-d">0</b><b id="cd-h">00</b><b id="cd-m">00</b><b id="cd-s">00</b>
+    <span>DAYS</span><span>HOURS</span><span>MIN</span><span>SEC</span>
+  </div>
+</section>
+
+<style>
+#tickets{border-top:1px solid var(--line)}
+.tiers{display:grid;gap:30px 22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.tier{display:flex;flex-direction:column;gap:12px}
+.sign{position:relative;background:#141012;color:#f6efe6;border-radius:8px;padding:14px 16px 12px;box-shadow:inset 0 0 0 3px #141012,inset 0 0 0 5px #efe6da,0 10px 22px rgba(30,10,25,.25);text-align:center;transform:rotate(-1.2deg);transition:transform .25s}
+.tier:nth-child(even) .sign{transform:rotate(1deg)}
+.tier:hover .sign{transform:rotate(0) translateY(-3px)}
+.sign small{display:block;font:500 15px "Cormorant Garamond",serif;opacity:.85}
+.sign strong{display:block;font:600 clamp(25px,3vw,30px)/1.05 "Cormorant Garamond",serif;letter-spacing:.06em;text-transform:uppercase}
+.sign em{display:block;font:600 13px Montserrat;font-style:normal;color:#e0b45e;letter-spacing:.14em;margin-top:4px}
+.tier ul{margin:0;padding:0 0 0 18px;color:var(--soft);font-size:15px;flex:1}
+.tier li{margin-bottom:4px}
+.lim{font-size:13px;color:var(--plum);font-weight:600}
+.note{font-size:13px;color:var(--soft);margin-top:26px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);background:#1d1018;color:#f3ece2;border:1px solid #47293f;border-radius:14px;padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .35s;z-index:20;max-width:min(92vw,420px);font-size:15px}
+.toast.on{transform:translate(-50%,0)}
+#throw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:19}
+</style>
+<section id="tickets" class="plaster">
+  <h2>Join the Krewe</h2>
+  <p class="sub">Every ticket is <em>the gift</em></p>
+  <div class="tiers" id="tiers"></div>
+  <p class="note">Tickets open January 11. Tickets are not tax deductible. Net proceeds benefit Agape Youth &amp; Family Center.</p>
+</section>
+
+<style>
+.raised{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:8px}
+.raised b{font:700 clamp(30px,5vw,44px)/1 Montserrat,sans-serif;letter-spacing:.04em;color:var(--ivory)}
+.raised span{font:700 clamp(18px,2.6vw,24px) Montserrat;letter-spacing:.06em;color:#cdbfb3}
+.strand{display:flex;flex-wrap:wrap;gap:6px;padding:22px 0 10px}
+.bead{width:calc((100% - 49*6px)/50);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),transparent 45%),var(--c,#3a2533);box-shadow:inset 0 -2px 3px rgba(0,0,0,.4);transition:background .3s,box-shadow .3s}
+.bead.on{--c:#d9ad55;box-shadow:0 0 10px rgba(240,190,90,.65),inset 0 -2px 3px rgba(0,0,0,.25)}
+.bead.on.p{--c:#7d3672}.bead.on.e{--c:#1f6a50}
+.bead.mark{outline:2px solid var(--vgold);outline-offset:3px}
+@media(max-width:600px){.bead{width:calc((100% - 24*6px)/25)}}
+.legend{display:flex;justify-content:space-between;font:500 12px Montserrat;letter-spacing:.14em;color:#cdbfb3}
+</style>
+<section id="tracker" class="velvet">
+  <h2>The Strand</h2>
+  <p class="sub">Every bead is <em>$200</em> for Agape</p>
+  <div class="raised"><b id="raised">$0</b><span id="of">OF $10,000</span></div>
+  <div class="strand" id="strand" aria-hidden="true"></div>
+  <div class="legend"><span>$0</span><span>$5,000 GOAL</span><span>$10,000 STRETCH</span></div>
+  <p class="note" style="color:#cdbfb3">Gold beads light up as tickets and gifts come in. The same strand glows on screen the night of the Feast. Shown: commitments so far.</p>
+</section>
+
+<style>
+.plan{position:relative;margin-top:38px}
+.plan ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;position:relative}
+.plan ol::before{content:"";position:absolute;left:0;right:0;top:22px;height:8px;background:radial-gradient(circle,#b98a2c 2.4px,transparent 3px) 0 0/10px 8px,radial-gradient(circle,#6d2e63 2.4px,transparent 3px) 5px 0/20px 8px}
+.plan li{position:relative;text-align:center;padding-top:62px}
+.plan li::before{content:"";position:absolute;left:50%;top:8px;width:36px;height:36px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#d9ad55 38%,#8a5e17 100%);box-shadow:0 0 18px rgba(240,190,90,.55)}
+.plan li.feast::before{width:48px;height:48px;top:2px}
+.plan .d{font:500 13px Montserrat;color:var(--vgold);letter-spacing:.06em}
+.plan .d i{font-style:normal}
+.plan b{display:block;font:700 15px/1.2 Montserrat;letter-spacing:.04em;margin:4px 0 6px;color:var(--ivory)}
+.plan li.feast b{color:var(--vgold);font-size:18px}
+.plan p{font-size:13px;line-height:1.45;color:#d8cbbf;margin:0 auto}
+.plan li.now::after{content:"WE ARE HERE";position:absolute;left:50%;top:-22px;transform:translateX(-50%);font:600 10px Montserrat;letter-spacing:.2em;color:var(--vgold);white-space:nowrap}
+.vis{font:500 12px Montserrat;letter-spacing:.14em;color:var(--vgold);margin:0}
+.visrow{display:flex;justify-content:space-between;align-items:end;margin-top:26px}.visrow .logo{width:64px;color:rgba(243,236,226,.35)}
+@media(max-width:900px){
+ .plan ol{grid-template-columns:minmax(0,1fr);gap:0}
+ .plan ol::before{left:17px;right:auto;top:0;bottom:0;width:8px;height:auto;background:radial-gradient(circle,#b98a2c 2.4px,transparent 3px) 0 0/8px 10px,radial-gradient(circle,#6d2e63 2.4px,transparent 3px) 0 5px/8px 20px}
+ .plan li{text-align:left;padding:6px 0 22px 58px}
+ .plan li::before{left:21px;top:6px}
+ .plan li.feast::before{top:0}
+ .plan p{margin:0}
+ .plan li.now::after{left:auto;right:0;top:10px;transform:none}
+}
+</style>
+<section id="plan" class="velvet" style="padding-top:0">
+  <h2>The Plan</h2>
+  <p class="sub">From need to <em>impact</em></p>
+  <div class="plan"><ol id="steps"></ol></div>
+  <div class="visrow"><p class="vis">◆ SPONSOR VISIBILITY</p><i class="logo" aria-hidden="true"></i></div>
+</section>
+
+<style>
+.cause{display:grid;gap:30px 56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.cause a{color:var(--plum)}
+</style>
+<section id="cause" class="plaster">
+  <h2>The Cause</h2>
+  <p class="sub">Who we <em>give</em> with</p>
+  <div class="cause">
+    <p>Agape Youth &amp; Family Center began in 1997 as an outreach of Trinity Presbyterian Church in northwest Atlanta. Its mission is to empower and support underserved families to discover and embrace their full potential, through after school programs, school support and mentoring that can last from elementary school to graduation.</p>
+    <p>Net proceeds from the Feast become new clothes for the families Agape serves, chosen from what they tell us they need, and handed out together on February 13. Learn more at <a href="https://www.agapeatlanta.org">agapeatlanta.org</a>.</p>
+  </div>
+</section>
+
+<style>
+#partners{border-top:1px solid var(--line)}
+.pkgs{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-bottom:28px}
+.pkg{border:1px solid var(--line);border-radius:14px;padding:22px;background:light-dark(rgba(255,255,255,.45),rgba(0,0,0,.2))}
+.pkg.top{border-color:var(--gold)}
+.pkg b{display:block;font:600 26px/1.1 "Cormorant Garamond",serif;color:var(--plum)}
+.pkg em{display:block;font:600 14px Montserrat;font-style:normal;color:var(--gold);letter-spacing:.1em;margin:4px 0 12px}
+.pkg ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}
+</style>
+<section id="partners" class="plaster">
+  <h2>Partner with Us</h2>
+  <p class="sub">Put your brand <em>in the room</em></p>
+  <div class="pkgs" id="pkgs"></div>
+  <a class="btn" href="mailto:averyjordanj@gmail.com?subject=Krewe%20de%2030%20sponsorship">Request the sponsor deck</a>
+  <p class="note">Or email <b>averyjordanj@gmail.com</b>. Logos due January 15 to make the tee and the night's screen.</p>
+</section>
+
+<style>
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font:600 21px "Cormorant Garamond",serif;color:var(--plum);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font:500 20px Montserrat;color:var(--gold)}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--soft)}
+</style>
+<section id="details" class="plaster" style="border-top:1px solid var(--line)">
+  <h2>Good to Know</h2>
+  <p class="sub">Before you <em>suit up</em></p>
+  <details><summary>Where is it?</summary><p>In Atlanta. The venue is announced when tickets open on January 11.</p></details>
+  <details><summary>What should I wear?</summary><p>Mardi Gras chic. Velvet, plum, gold and emerald, a little sparkle, and shoes you can dance in.</p></details>
+  <details><summary>Where does the money go?</summary><p>Ticket sales cover the night's costs, and all net proceeds benefit Agape Youth &amp; Family Center. Avery keeps nothing.</p></details>
+  <details><summary>Are tickets tax deductible?</summary><p>No. Tickets buy entry to a party. To make a tax deductible gift, give directly to Agape; the link is coming soon.</p></details>
+  <details><summary>I can't make it. Can I still help?</summary><p>Yes. Choose The Gift, from $30, and your gift joins the strand.</p></details>
+  <details><summary>Can I transfer my ticket?</summary><p>Yes, tickets can be passed to a friend. Tickets are not refundable.</p></details>
+</section>
+
+<style>
+footer{padding:48px clamp(20px,6vw,76px) 60px;text-align:center}
+footer b{display:block;font:400 clamp(40px,6vw,56px)/1 "Pinyon Script",cursive;color:var(--vgold);margin-bottom:14px}
+footer p{margin:6px auto;font:500 12px Montserrat;letter-spacing:.28em;color:#d8cbbf;max-width:none}
+footer a{color:#d8cbbf}
+.flogo{width:64px;color:var(--vgold);margin-bottom:18px}
+</style>
+<footer class="velvet">
+  <i class="logo flogo" aria-label="Atlas Creative Studios"></i>
+  <b>Krewe de 30</b>
+  <p style="font-style:italic;font-weight:600;color:var(--vgold)">SUIT UP SO SOMEBODY ELSE CAN</p>
+  <p>AN ATLAS CREATIVE STUDIOS PRODUCTION</p>
+  <p style="letter-spacing:.06em"><a href="https://theatlasstudios.com">theatlasstudios.com</a></p>
+</footer>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<canvas id="throw"></canvas>
+
+<script>
+{
+// ===== Settings to update =====
+const TICKETS_URL = '';        // Ticket Tailor link, once tickets open
+const RAISED = 1000;           // dollars raised or committed so far
+const GOAL = 5000, STRETCH = 10000;
+const PARTY = new Date('2027-02-06T20:00:00-05:00');
+
+const tiers = [
+  {name:'The Krewe', price:'$30', perks:['Entry to the Feast','Krewe de 30 beads','Keepsake cup']},
+  {name:'The Court', price:'$60', perks:['Everything in The Krewe','The Krewe de 30 tee']},
+  {name:'Royal Court', price:'$90', perks:['Everything in The Court','Priority entry','Reserved lounge'], lim:'Limited'},
+  {name:'The Crown', price:'$120', perks:['Everything in Royal Court','Medallion beads','Portrait at the party','A thank you in the recap'], lim:'Limited'},
+  {name:'The Gift', price:'From $30', perks:["Can't make it? Give in honor of the night",'Your gift joins the strand']}
+];
+document.getElementById('tiers').innerHTML = tiers.map((t,i)=>`
+  <div class="tier">
+    <div class="sign"><small>Rue</small><strong>${t.name}</strong><em>${t.price}</em></div>
+    <ul>${t.perks.map(p=>`<li>${p}</li>`).join('')}</ul>
+    ${t.lim?`<div class="lim">${t.lim}</div>`:''}
+    <button class="btn" data-i="${i}">${TICKETS_URL?(i===4?'Give':'Get this ticket'):'Opens January 11'}</button>
+  </div>`).join('');
+
+const pkgs = [
+  {n:'Partner', p:'$500', l:['2 tickets','Logo on this page and the night\'s screen','Thank you in the recap']},
+  {n:'Krewe Partner', p:'$1,000', l:['4 tickets','Everything in Partner','Logo on the Krewe de 30 tee','Feature in the recap film']},
+  {n:'Presenting Partner', p:'$2,500 · one only', l:['8 tickets','Everything in Krewe Partner','"Presented by" on every touchpoint','A moment on the mic'], top:true}
+];
+document.getElementById('pkgs').innerHTML = pkgs.map(k=>`<div class="pkg${k.top?' top':''}"><b>${k.n}</b><em>${k.p}</em><ul>${k.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+// the plan, as in the deck
+const steps = [
+  {d:'I', w:'Dec 1 to 13', t:'The Need', s:'We start by listening: what our partner\'s community needs, in what sizes, for whom.', a:'2026-12-01', z:'2026-12-13'},
+  {d:'II', w:'Dec 7 to Jan 8', t:'The Krewe', s:'Founding donors and sponsors are established and engaged before the event.', a:'2026-12-07', z:'2027-01-10'},
+  {d:'III', w:'Jan 11 to Feb 5', t:'The Campaign', s:'Tickets, the story and the countdown go public.', v:1, a:'2027-01-11', z:'2027-02-05'},
+  {d:'IV', w:'Feb 6', t:'The Feast', s:'One night of celebration where we continue to fundraise.', v:1, f:1, a:'2027-02-06', z:'2027-02-07'},
+  {d:'V', w:'Feb 8 to 12', t:'The Shop', s:'Every dollar raised becomes a new item chosen during The Need.', a:'2027-02-08', z:'2027-02-12'},
+  {d:'VI', w:'Feb 13', t:'The Giving', s:'Boots on the ground: we hand out the items together.', v:1, a:'2027-02-13', z:'2027-02-18'},
+  {d:'VII', w:'Feb 19', t:'The Reveal', s:'The final impact: total raised, items given, the story on film.', v:1, a:'2027-02-19', z:'2027-12-31'}
+];
+const today=new Date(); const ymd=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+let nowIdx=steps.findIndex((x,i)=>ymd>=x.a && ymd<=x.z && !(steps[i+1]&&ymd>=steps[i+1].a));
+document.getElementById('steps').innerHTML = steps.map((x,i)=>`<li class="${x.f?'feast ':''}${i===nowIdx?'now':''}"><div class="d">${x.d} ${x.v?'<i>◆</i> ':''}${x.w}</div><b>${x.t.toUpperCase()}</b><p>${x.s}</p></li>`).join('');
+
+// tracker
+const strand=document.getElementById('strand');
+strand.innerHTML=Array.from({length:STRETCH/200},(_,i)=>`<i class="bead${i===GOAL/200-1?' mark':''}"></i>`).join('');
+const beads=[...strand.children];
+const fmt=n=>'$'+n.toLocaleString('en-US');
+const raisedEl=document.getElementById('raised');
+let filled=false;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!filled){filled=true;fill();}}),{threshold:.35});
+io.observe(strand);
+function fill(){
+  const n=Math.floor(RAISED/200); let i=0; const start=performance.now();
+  const tick=()=>{
+    if(i<n){const b=beads[i];b.classList.add('on');if(i%7===3)b.classList.add('p');else if(i%7===5)b.classList.add('e');i++;}
+    const k=Math.min(1,(performance.now()-start)/1200);
+    raisedEl.textContent=fmt(Math.round(RAISED*k/10)*10);
+    if(i<n||k<1)requestAnimationFrame(tick); else raisedEl.textContent=fmt(RAISED);
+  };tick();
+}
+
+// countdown
+const cd=['d','h','m','s'].map(k=>document.getElementById('cd-'+k));
+function count(){
+  const ms=Math.max(0,PARTY-Date.now());
+  const v=[Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60];
+  v.forEach((x,i)=>cd[i].textContent=i?String(x).padStart(2,'0'):x);
+}
+count(); setInterval(count,1000);
+
+// toast
+const toast=document.getElementById('toast'); let tt;
+function say(msg){toast.textContent=msg;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3600);}
+
+// the throw
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tc=document.getElementById('throw'), tx=tc.getContext('2d');
+let parts=[], running=false;
+function sizeThrow(){tc.width=innerWidth*devicePixelRatio;tc.height=innerHeight*devicePixelRatio;}
+sizeThrow(); addEventListener('resize',sizeThrow);
+const cols=['#c9962f','#e7c46a','#6d2e63','#1f6a50','#b07ad0'];
+function throwBeads(x,y){
+  if(reduce)return;
+  const d=devicePixelRatio;
+  for(let i=0;i<70;i++){
+    const a=-Math.PI/2+(Math.random()-.5)*1.9, sp=6+Math.random()*9;
+    parts.push({x:x*d,y:y*d,vx:Math.cos(a)*sp*d,vy:Math.sin(a)*sp*d,r:(3+Math.random()*4)*d,c:cols[i%cols.length],coin:Math.random()<.14,life:0});
+  }
+  if(!running){running=true;requestAnimationFrame(step);}
+}
+function step(){
+  tx.clearRect(0,0,tc.width,tc.height);
+  const d=devicePixelRatio;
+  parts.forEach(p=>{p.vy+=.35*d;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.life++;
+    tx.beginPath();
+    if(p.coin){tx.ellipse(p.x,p.y,p.r*1.6,p.r*1.6*Math.abs(Math.cos(p.life/6))+.1,0,0,7);tx.fillStyle='#d9a93f';}
+    else{tx.arc(p.x,p.y,p.r,0,7);const g=tx.createRadialGradient(p.x-p.r/3,p.y-p.r/3,0,p.x,p.y,p.r);g.addColorStop(0,'#fff8');g.addColorStop(.4,p.c);g.addColorStop(1,p.c);tx.fillStyle=g;}
+    tx.fill();});
+  parts=parts.filter(p=>p.y<tc.height+40);
+  if(parts.length)requestAnimationFrame(step);else{running=false;tx.clearRect(0,0,tc.width,tc.height);}
+}
+document.getElementById('tiers').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  const r=b.getBoundingClientRect(); throwBeads(r.left+r.width/2,r.top);
+  const t=tiers[+b.dataset.i];
+  if(TICKETS_URL)setTimeout(()=>{location.href=TICKETS_URL;},700);
+  else say(`${t.name} it is. Tickets open January 11, and you'll be the first to know.`);
+});
+
+
+// ===== opening scene =====
+const MARCH='krewe-march.mp4', SCRUB='krewe-scrub.mp4', ATELIER_LOOP='';  // ATELIER_LOOP: clip 5 when ready
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const land=()=>matchMedia('(min-aspect-ratio: 9/10)').matches;
+const $=id=>document.getElementById(id);
+const vm=$('vmarch'), vs=$('vscrub'), vl=$('vloop'), still=$('still'), at=$('atelier'), letter=$('letter'), glow=$('glow');
+const call=$('call'), cue=$('cue'), corners=$('corners'), storyx=$('storyx'), scene=$('scene');
+let marchDone=false;
+function finishMarch(){
+  if(marchDone)return; marchDone=true;
+  letter.classList.remove('go'); letter.classList.add('done');
+  vm.classList.remove('on'); glow.style.opacity=1;
+  call.classList.add('on'); cue.classList.add('on');
+}
+function startMarch(){
+  if(!land()||reduceMotion){ finishMarch(); return; }
+  glow.style.opacity=0;
+  vm.src=MARCH;
+  vm.addEventListener('timeupdate',()=>{ if(vm.currentTime>3.6 && !letter.classList.contains('go') && !marchDone) letter.classList.add('go'); });
+  vm.addEventListener('ended',finishMarch);
+  vm.addEventListener('error',finishMarch);
+  vm.play().catch(finishMarch);
+  setTimeout(()=>{ if(!marchDone && vm.paused) finishMarch(); },15000);
+}
+startMarch();
+if(land()){ vs.src=SCRUB; vs.load(); }
+// scroll drives the camera move from the street into the atelier
+let target=0, shown=-1, dur=14.08;
+vs.addEventListener('loadedmetadata',()=>{dur=vs.duration||dur;});
+const unlock=()=>{vs.play().then(()=>vs.pause()).catch(()=>{});removeEventListener('touchstart',unlock);};
+addEventListener('touchstart',unlock,{passive:true});
+function progress(){
+  const r=scene.getBoundingClientRect(), span=r.height-innerHeight;
+  return span>0?Math.min(1,Math.max(0,-r.top/span)):0;
+}
+const A=.06, B=.86;  // scroll range of the camera move
+function onScroll(){
+  if(!land())return;
+  const p=progress();
+  if(p>0.01 && !marchDone){ vm.pause(); finishMarch(); }
+  const k=Math.min(1,Math.max(0,(p-A)/(B-A)));
+  target=k*(dur-0.05);
+  const moving=p>A*0.6;
+  vs.classList.toggle('on',moving);
+  still.style.visibility=moving&&vs.readyState>1?'hidden':'visible';
+  letter.style.visibility=moving?'hidden':'visible';
+  glow.style.opacity=moving?0:1;
+  call.classList.toggle('on',marchDone && p<A*0.6);
+  cue.classList.toggle('on',marchDone && p<A*0.6);
+  corners.style.opacity=p<A*0.6||p>B?1:0;
+  const inRoom=p>=B;
+  at.classList.toggle('on',inRoom);
+  if(ATELIER_LOOP){ if(inRoom){ if(!vl.src)vl.src=ATELIER_LOOP; vl.play().then(()=>vl.classList.add('on')).catch(()=>{}); } else { vl.classList.remove('on'); vl.pause(); } }
+  storyx.classList.toggle('on',p>B+0.02);
+}
+function tick(){
+  if(land() && vs.readyState>0){
+    const t=shown<0?target:shown+(target-shown)*0.18;
+    if(Math.abs(t-shown)>0.01){ shown=t; try{ vs.currentTime=t; }catch(e){} }
+  }
+  requestAnimationFrame(tick);
+}
+addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll(); requestAnimationFrame(tick);
+// bead rail: page progress
+const rail=$('rail'); rail.innerHTML='<i></i>'.repeat(24); const rb=[...rail.children];
+function railUp(){const h=document.documentElement, p=h.scrollTop/(h.scrollHeight-innerHeight||1); const n=Math.round(p*rb.length); rb.forEach((b,i)=>b.classList.toggle('on',i<n));}
+addEventListener('scroll',railUp,{passive:true}); railUp();
+
+// dust in the late sun
+const dc=document.getElementById('dust'), dx=dc.getContext('2d');
+let motes=[];
+function sizeDust(){const r=dc.getBoundingClientRect();dc.width=r.width;dc.height=r.height;
+  motes=Array.from({length:Math.round(r.width*r.height/9000)},()=>({x:Math.random()*r.width,y:Math.random()*r.height,r:.6+Math.random()*1.6,v:.08+Math.random()*.25,o:Math.random()*6.28}));}
+const ro=new ResizeObserver(sizeDust); ro.observe(dc);
+function drift(t){
+  dx.clearRect(0,0,dc.width,dc.height);
+  motes.forEach(m=>{m.y-=m.v;m.x+=Math.sin(t/2400+m.o)*.25;if(m.y<-4){m.y=dc.height+4;m.x=Math.random()*dc.width;}
+    dx.beginPath();dx.arc(m.x,m.y,m.r,0,7);dx.fillStyle=`rgba(255,236,190,${.35+.3*Math.sin(t/900+m.o)})`;dx.fill();});
+  requestAnimationFrame(drift);
+}
+if(!reduce)requestAnimationFrame(drift);
+}
+</script>
+</body>
+</html>
