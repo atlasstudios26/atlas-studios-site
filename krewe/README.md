@@ -50,6 +50,9 @@ Screens close to square or wider get this scene. Phone shaped screens currently 
 | krewe-scrub2.mp4 | Turn to the doorway and the boy at the mirror (scroll controlled) |
 | fitting.jpg | Fitting room painting |
 | krewe-fitting-loop.mp4 | Fitting room loop (the boy at the mirror) |
+| krewe-scrub3-fwd.mp4, krewe-scrub3-rev.mp4 | Move 3, one scroll: turn to the French doors, out to the stairs, down into the courtyard (13.75 s, forward and reverse) |
+| garden.jpg | Courtyard painting from the foot of the stairs |
+| krewe-garden-loop.mp4 | Courtyard loop (fountain, candles, the three guests talking) |
 
 ## Changes made on the live site (keep these in future versions)
 
@@ -57,6 +60,9 @@ The live `index.html` at theatlasstudios.com/krewe has these edits on top of thi
 
 1. **One scroll per move.** The scene is one screen tall (`.scene{height:100vh}` on landscape), not a long scroll-scrubbed track. One small scroll (wheel, swipe, arrow key or the Scroll cue) plays the next move forward; one small scroll up plays it back. Stops: street, atelier (Story copy), fitting room (Cause copy). Past the fitting room the page scrolls normally, and it works every time you come back to the top. You can reverse mid-move from the same frame.
 2. **Faster clips for this:** `krewe-scrub-fwd.mp4` / `krewe-scrub-rev.mp4` (move 1 at 5 s) and `krewe-scrub2-fwd.mp4` / `krewe-scrub2-rev.mp4` (move 2 at 6 s), plus `<video id="vrev">` and `<video id="vrev2">` layers. The original `krewe-scrub.mp4` and `krewe-scrub2.mp4` stay as sources.
-3. **Save the Date block** (`.call`) sits just under "The Feast Before the Fast" on desktop, centered on the lettering, placed by `placeCall()` from the lettering's position.
+3. **Save the Date block** (`.call`) sits just above "The Feast Before the Fast" on desktop, placed by `placeCall()` from the lettering's position.
 4. **Bigger Story copy on desktop:** `.storyx` width `min(760px,40.5vw)`, h2 `clamp(32px,3.5vw,62px)` with `text-wrap:balance`, body `clamp(17px,1.5vw,25px)`, italic line `clamp(21px,1.95vw,32px)`, kicker `clamp(14px,1.15vw,18px)`.
 5. **Hosting:** the site serves the page at `/krewe` (no trailing slash), so `vercel.json` rewrites each of these file names from the site root to `/krewe/`. Any new file name needs adding there.
+6. **Move 3 and The Feast (added Dec 30, 2026).** A fourth stop, the courtyard, after the fitting room: one scroll plays `krewe-scrub3-fwd.mp4` (clips 8, 9, 10a and 10b joined and sped up), one scroll up plays `krewe-scrub3-rev.mp4`. The courtyard shows `garden.jpg` and loops `krewe-garden-loop.mp4`, with The Feast overlay (`#feastx`): the toast, the reveal and the beads, the time, venue and dress code, and a mini countdown plaque. `LAST=3` sets the final stop. Jumping down the page any other way lands in the courtyard.
+7. **Laptops skip repeated sections.** On landscape screens `#feast`, `#plan` and `#cause` are hidden (the scenes tell that part), so Join the Krewe comes right after the scene. Phones still show every section.
+8. **Dress code:** cocktail attire in krewe colors (plum, gold, emerald), in the Feast overlay, the Feast facts and the FAQ.

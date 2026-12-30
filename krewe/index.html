@@ -41,7 +41,7 @@ p{margin:0 0 14px;max-width:62ch}
 .art>img,.art>video,.art>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .art .w{display:none}
 .layer{opacity:0;transition:opacity .5s}.layer.on{opacity:1}
-#vscrub,#vrev,#vscrub2,#vrev2{transition:none}
+#vscrub,#vrev,#vscrub2,#vrev2,#vscrub3,#vrev3{transition:none}
 .glow{position:absolute;left:24.9%;top:31.6%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,130,.5),rgba(255,190,90,.14) 40%,transparent 70%);mix-blend-mode:screen;animation:flick 3.2s infinite;pointer-events:none}
 #letter{position:absolute;left:37.62%;top:32.944%;width:36.483%;height:35.282%;background:url(lettering-crop.webp) 0 0/100% 100% no-repeat;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat;display:none}
 #letter.go{animation:brush 2.6s cubic-bezier(.5,0,.3,1) forwards}
@@ -90,6 +90,17 @@ p{margin:0 0 14px;max-width:62ch}
  .causex .steps3{font:600 clamp(11px,.9vw,13px)/1.7 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#5a2a52}
  .causex .steps3 b{color:#b98a2c;font-weight:400;margin:0 6px}
  .storyx p.big{font:500 clamp(21px,1.95vw,32px)/1.4 "Cormorant Garamond",serif;font-style:italic;color:#5a2a52}
+ .feastx{top:max(84px,11vh);width:min(600px,36vw);isolation:isolate}
+ .feastx::before{content:"";position:absolute;inset:-70px -110px -60px -200px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 62% 58% at 38% 46%,rgba(249,234,240,.9) 0%,rgba(249,234,240,.74) 46%,rgba(249,234,240,0) 100%)}
+ .feastx h2{font:italic 600 clamp(30px,3.3vw,56px)/1.08 "Cormorant Garamond",serif;color:#3a1f33}
+ .feastx .beats{list-style:none;margin:0 0 14px;padding:0}
+ .feastx .beats li{display:grid;grid-template-columns:8.6em 1fr;align-items:baseline;gap:12px;font:400 clamp(15px,1.2vw,19px)/1.45 Montserrat,sans-serif;color:#3a1f33;margin:0 0 8px}
+ .feastx .beats b{font:600 clamp(10px,.8vw,12px) Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8a5f1c;white-space:nowrap}
+ .feastx .when{font:600 clamp(10px,.78vw,12px)/1.9 Montserrat,sans-serif;letter-spacing:.12em;white-space:nowrap;text-transform:uppercase;color:#5a2a52;margin:0 0 16px}
+ .feastx .when b{color:#b98a2c;font-weight:400;margin:0 6px}
+ .plaque.mini{padding:12px 20px;gap:0 16px;text-shadow:none}
+ .plaque.mini b{font-size:clamp(24px,2.3vw,36px)}
+ .plaque.mini span{font-size:10px}
 }
 @media (min-aspect-ratio:9/10) and (max-aspect-ratio:1672/941){.art{height:max(78vh,calc(100vw * 941 / 1672));width:auto;left:50%;transform:translateX(-50%);-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}}
 @media (min-aspect-ratio:1672/941){.stage{background-size:cover}.art{bottom:auto;top:50%;transform:translateY(-50%)}}
@@ -111,6 +122,10 @@ p{margin:0 0 14px;max-width:62ch}
     <video class="w layer" id="vrev2" muted playsinline preload="auto"></video>
     <img class="w layer" id="fitting" src="fitting.jpg" alt="Painting of a young boy in a new emerald coat with gold buttons smiling at himself in a gilded mirror, beside a king cake with candles reading 30 and a rack of new children's clothes">
     <video class="w layer" id="vfit" muted loop playsinline preload="none"></video>
+    <video class="w layer" id="vscrub3" muted playsinline preload="auto"></video>
+    <video class="w layer" id="vrev3" muted playsinline preload="auto"></video>
+    <img class="w layer" id="garden" src="garden.jpg" alt="Painting of a New Orleans courtyard at dusk seen from the foot of a beaded iron staircase, with a three tiered fountain, a candlelit feast table with a king cake, and three guests in gold, plum velvet and emerald walking toward the table">
+    <video class="w layer" id="vgarden" muted loop playsinline preload="none"></video>
     <video class="w layer on" id="vmarch" muted playsinline preload="auto" poster="march-poster.jpg"></video>
     <div id="letter" aria-hidden="true"></div>
     <i class="glow" id="glow"></i>
@@ -131,6 +146,21 @@ p{margin:0 0 14px;max-width:62ch}
       <p>Since 1997, Agape Youth &amp; Family Center has walked alongside families in northwest Atlanta through after school programs, school support and mentoring that can last from elementary school to graduation.</p>
       <p class="steps3">Tickets cover the night <b>◆</b> Net proceeds go to Agape <b>◆</b> Every dollar becomes new clothes</p>
     </div>
+    <div class="storyx feastx" id="feastx">
+      <p class="k">THE FEAST · SATURDAY, FEBRUARY 6</p>
+      <h2>Laissez les bons temps rouler.</h2>
+      <svg viewBox="0 0 420 14" preserveAspectRatio="none" aria-hidden="true"><path class="thread" d="M2 8 C 80 2, 160 13, 240 7 S 380 4, 418 8"/></svg>
+      <ul class="beats">
+        <li><b>The toast</b>to 30 years, Avery's and Agape's</li>
+        <li><b>The reveal</b>the total amount goes live bead by bead</li>
+        <li><b>The beads</b>a strand for every guest, custom sets with select tickets</li>
+      </ul>
+      <p class="when">8 PM to midnight <b>◆</b> Atlanta <b>◆</b> Venue revealed January 11<br>Cocktail attire in krewe colors: plum, gold, emerald</p>
+      <div class="plaque mini" role="timer" aria-live="off">
+        <b class="cd-d">0</b><b class="cd-h">00</b><b class="cd-m">00</b><b class="cd-s">00</b>
+        <span>DAYS</span><span>HOURS</span><span>MIN</span><span>SEC</span>
+      </div>
+    </div>
   <div class="veil"></div>
   <div class="corners" id="corners"><span class="cl"><i class="logo" aria-label="Atlas Creative Studios"></i>AN ATLAS CREATIVE<br>STUDIOS PRODUCTION</span><span>ATLANTA<br>02.06.27</span></div>
   <div class="call" id="call">
@@ -146,7 +176,7 @@ p{margin:0 0 14px;max-width:62ch}
 <main>
 <style>
 main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
-@media (min-aspect-ratio:9/10){.mobstory{display:none}}
+@media (min-aspect-ratio:9/10){.mobstory,#feast,#plan,#cause{display:none}}
 </style>
 
 <style>
@@ -190,7 +220,7 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
   <div class="facts">
     <div class="fact"><b>Saturday, Feb 6, 2027</b><span>8 PM to midnight</span></div>
     <div class="fact"><b>Atlanta</b><span>Venue announced with tickets</span></div>
-    <div class="fact"><b>Mardi Gras chic</b><span>Velvet, plum, gold and emerald</span></div>
+    <div class="fact"><b>Cocktail attire</b><span>In krewe colors: plum, gold, emerald</span></div>
   </div>
   <div class="plaque" role="timer" aria-live="off">
     <b id="cd-d">0</b><b id="cd-h">00</b><b id="cd-m">00</b><b id="cd-s">00</b>
@@ -319,7 +349,7 @@ details p{color:var(--soft)}
   <h2>Good to Know</h2>
   <p class="sub">Before you <em>suit up</em></p>
   <details><summary>Where is it?</summary><p>In Atlanta. The venue is announced when tickets open on January 11.</p></details>
-  <details><summary>What should I wear?</summary><p>Mardi Gras chic. Velvet, plum, gold and emerald, a little sparkle, and shoes you can dance in.</p></details>
+  <details><summary>What should I wear?</summary><p>Cocktail attire in krewe colors: plum, gold and emerald. Velvet and a little sparkle are welcome, and so are shoes you can dance in.</p></details>
   <details><summary>Where does the money go?</summary><p>Ticket sales cover the night's costs, and all net proceeds benefit Agape Youth &amp; Family Center. Avery keeps nothing.</p></details>
   <details><summary>Are tickets tax deductible?</summary><p>No. Tickets buy entry to a party. To make a tax deductible gift, give directly to Agape; the link is coming soon.</p></details>
   <details><summary>I can't make it. Can I still help?</summary><p>Yes. Choose The Gift, from $30, and your gift joins the strand.</p></details>
@@ -409,11 +439,11 @@ function fill(){
 }
 
 // countdown
-const cd=['d','h','m','s'].map(k=>document.getElementById('cd-'+k));
+const cd=['d','h','m','s'].map(k=>[document.getElementById('cd-'+k),...document.querySelectorAll('.cd-'+k)].filter(Boolean));
 function count(){
   const ms=Math.max(0,PARTY-Date.now());
   const v=[Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60];
-  v.forEach((x,i)=>cd[i].textContent=i?String(x).padStart(2,'0'):x);
+  v.forEach((x,i)=>cd[i].forEach(e=>e.textContent=i?String(x).padStart(2,'0'):x));
 }
 count(); setInterval(count,1000);
 
@@ -458,12 +488,13 @@ document.getElementById('tiers').addEventListener('click',e=>{
 
 
 // ===== opening scene =====
-const MARCH='krewe-march.mp4', SCRUB='krewe-scrub.mp4', ATELIER_LOOP='krewe-atelier-loop.mp4', SCRUB2='krewe-scrub2.mp4', FITTING_LOOP='krewe-fitting-loop.mp4';
+const MARCH='krewe-march.mp4', SCRUB='krewe-scrub.mp4', ATELIER_LOOP='krewe-atelier-loop.mp4', SCRUB2='krewe-scrub2.mp4', FITTING_LOOP='krewe-fitting-loop.mp4', GARDEN_LOOP='krewe-garden-loop.mp4';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const land=()=>matchMedia('(min-aspect-ratio: 9/10)').matches;
 const $=id=>document.getElementById(id);
 const vm=$('vmarch'), vs=$('vscrub'), vl=$('vloop'), still=$('still'), at=$('atelier'), letter=$('letter'), glow=$('glow');
 const vs2=$('vscrub2'), fit=$('fitting'), vf=$('vfit'), causex=$('causex');
+const vs3=$('vscrub3'), gdn=$('garden'), vg=$('vgarden'), feastx=$('feastx');
 const call=$('call'), cue=$('cue'), corners=$('corners'), storyx=$('storyx'), scene=$('scene');
 let marchDone=false;
 function finishMarch(){
@@ -483,17 +514,18 @@ function startMarch(){
   setTimeout(()=>{ if(!marchDone && vm.paused) finishMarch(); },15000);
 }
 startMarch();
-// two stops after the street: one small scroll per move, forward or back
-const FWD=['krewe-scrub-fwd.mp4','krewe-scrub2-fwd.mp4'], REV=['krewe-scrub-rev.mp4','krewe-scrub2-rev.mp4'];
-const F=[vs,vs2], R=[$('vrev'),$('vrev2')], stage=$('top'), ALLV=[...F,...R];
-let stop=0, mv=null, tok=0;   // stop: 0 street, 1 atelier, 2 fitting room; mv: {i,dir} while moving
-const D=[5,6];
+// three stops after the street: one small scroll per move, forward or back
+const FWD=['krewe-scrub-fwd.mp4','krewe-scrub2-fwd.mp4','krewe-scrub3-fwd.mp4'], REV=['krewe-scrub-rev.mp4','krewe-scrub2-rev.mp4','krewe-scrub3-rev.mp4'];
+const F=[vs,vs2,vs3], R=[$('vrev'),$('vrev2'),$('vrev3')], stage=$('top'), ALLV=[...F,...R];
+let stop=0, mv=null, tok=0;   // stop: 0 street, 1 atelier, 2 fitting room, 3 courtyard; mv: {i,dir} while moving
+const LAST=3;
+const D=[5,6,13.75];
 function loadMoves(){ if(land() && !F[0].src){ F.forEach((v,i)=>{v.src=FWD[i];v.load();}); R.forEach((v,i)=>{v.src=REV[i];v.load();}); } }
 loadMoves();
 F.forEach((v,i)=>v.addEventListener('loadedmetadata',()=>{D[i]=v.duration||D[i];}));
 function loopOn(v,src,on){ if(!src)return; if(on){ if(!v.src)v.src=src; v.play().then(()=>v.classList.add('on')).catch(()=>{}); } else { v.classList.remove('on'); v.pause(); } }
 function showVid(v){ ALLV.forEach(x=>x.classList.toggle('on',x===v)); }
-const atEnd=()=>!mv && stop===2;
+const atEnd=()=>!mv && stop===LAST;
 function ui(){
   const st=!mv&&stop===0;
   call.classList.toggle('on',marchDone&&st);
@@ -501,16 +533,18 @@ function ui(){
   corners.style.opacity=mv?0:1;
   storyx.classList.toggle('on',!mv&&stop===1);
   causex.classList.toggle('on',!mv&&stop===2);
+  feastx.classList.toggle('on',!mv&&stop===3);
   letter.style.visibility=st?'visible':'hidden';
   glow.style.opacity=st&&marchDone?1:0;
 }
 function arrive(s,keep){
   tok++; mv=null; stop=s; ALLV.forEach(v=>v.pause());
-  if(s===0){ showVid(null); at.classList.remove('on'); fit.classList.remove('on'); }
+  if(s===0){ showVid(null); at.classList.remove('on'); fit.classList.remove('on'); gdn.classList.remove('on'); }
   if(s>=1){ at.classList.add('on'); }
-  if(s===1){ fit.classList.remove('on'); showVid(keep&&keep!==F[1]&&keep!==R[1]?keep:null); }
-  if(s===2){ fit.classList.add('on'); if(!keep) showVid(null); }
-  loopOn(vl,ATELIER_LOOP,s===1); loopOn(vf,FITTING_LOOP,s===2);
+  if(s===1){ fit.classList.remove('on'); gdn.classList.remove('on'); showVid(keep&&keep!==F[1]&&keep!==R[1]?keep:null); }
+  if(s===2){ fit.classList.add('on'); gdn.classList.remove('on'); showVid(keep===F[1]?keep:null); }
+  if(s===3){ fit.classList.add('on'); gdn.classList.add('on'); showVid(null); }
+  loopOn(vl,ATELIER_LOOP,s===1); loopOn(vf,FITTING_LOOP,s===2); loopOn(vg,GARDEN_LOOP,s===3);
   ui();
 }
 function go(i,dir){
@@ -528,6 +562,8 @@ function go(i,dir){
     if(i===0 && dir<0){ at.classList.remove('on'); loopOn(vl,ATELIER_LOOP,false); }
     if(i===1 && dir<0){ fit.classList.remove('on'); loopOn(vf,FITTING_LOOP,false); }
     if(i===1 && dir>0){ loopOn(vl,ATELIER_LOOP,false); }
+    if(i===2 && dir<0){ gdn.classList.remove('on'); loopOn(vg,GARDEN_LOOP,false); }
+    if(i===2 && dir>0){ loopOn(vf,FITTING_LOOP,false); }
     v.play().catch(()=>{ if(my===tok) arrive(dir>0?i+1:i); });
   };
   if(v.readyState>=2 && Math.abs(v.currentTime-t)<0.04) start();
@@ -539,7 +575,7 @@ R.forEach((v,i)=>v.addEventListener('ended',()=>{ if(mv&&mv.i===i&&mv.dir<0) arr
 const atTop=()=>scrollY<=2;
 function ask(dir){
   if(mv){ if(dir!==mv.dir){ go(mv.i,dir); return true; } return false; }
-  if(dir>0 && stop<2){ go(stop,1); return true; }
+  if(dir>0 && stop<LAST){ go(stop,1); return true; }
   if(dir<0 && stop>0){ go(stop-1,-1); return true; }
   return false;
 }
@@ -571,14 +607,13 @@ addEventListener('touchmove',e=>{
   if(!tUsed && Math.abs(dy)>24){ tUsed=true; ask(dy>0?1:-1); }
 },{passive:false});
 cue.addEventListener('click',e=>{ if(land()){ e.preventDefault(); ask(1); } });
-// jumping down the page any other way (a link, the scrollbar) lands in the fitting room
-addEventListener('scroll',()=>{ if(land() && scrollY>2 && !atEnd()){ if(!marchDone){vm.pause();finishMarch();} arrive(2); } },{passive:true});
-// sit the call to action just under The Feast Before the Fast, centered on the lettering
+// jumping down the page any other way (a link, the scrollbar) lands in the courtyard
+addEventListener('scroll',()=>{ if(land() && scrollY>2 && !atEnd()){ if(!marchDone){vm.pause();finishMarch();} arrive(LAST); } },{passive:true});
+// sit the call to action just above The Feast Before the Fast
 function placeCall(){
-  if(!land()){ call.style.top=''; call.style.left=''; return; }
+  if(!land()){ call.style.top=''; return; }
   const s=stage.getBoundingClientRect(), l=letter.getBoundingClientRect();
-  call.style.left=(l.left-s.left+l.width/2-call.offsetWidth/2)+'px';
-  call.style.top=Math.min(l.bottom-s.top+Math.max(8,innerHeight*.012), s.height-call.offsetHeight-56)+'px';
+  call.style.top=Math.max(70, l.top-s.top-call.offsetHeight-Math.max(10,innerHeight*.02))+'px';
 }
 addEventListener('resize',()=>{ loadMoves(); placeCall(); ui(); });
 placeCall(); document.fonts&&document.fonts.ready.then(placeCall); addEventListener('load',placeCall);
