@@ -518,7 +518,7 @@ startMarch();
 const FWD=['krewe-scrub-fwd.mp4','krewe-scrub2-fwd.mp4','krewe-scrub3-fwd.mp4'], REV=['krewe-scrub-rev.mp4','krewe-scrub2-rev.mp4','krewe-scrub3-rev.mp4'];
 const F=[vs,vs2,vs3], R=[$('vrev'),$('vrev2'),$('vrev3')], stage=$('top'), ALLV=[...F,...R];
 let stop=0, mv=null, tok=0, early=null;
-const REVEAL=[5.1,7.6,7.9];   // seconds into each forward move when the next copy fades in, once the scene behind it has settled   // stop: 0 street, 1 atelier, 2 fitting room, 3 courtyard; mv: {i,dir} while moving
+const REVEAL=[5.1,7.1,12.0];   // seconds into each forward move when the next copy fades in, once the scene behind it has settled   // stop: 0 street, 1 atelier, 2 fitting room, 3 courtyard; mv: {i,dir} while moving
 const LAST=3;
 const D=[5,6,13.75];
 function loadMoves(){ if(land() && !F[0].src){ F.forEach((v,i)=>{v.src=FWD[i];v.load();}); R.forEach((v,i)=>{v.src=REV[i];v.load();}); } }
@@ -544,7 +544,7 @@ function arrive(s,keep){
   if(s>=1){ at.classList.add('on'); }
   if(s===1){ fit.classList.remove('on'); gdn.classList.remove('on'); showVid(keep&&keep!==F[1]&&keep!==R[1]?keep:null); }
   if(s===2){ fit.classList.add('on'); gdn.classList.remove('on'); showVid(keep===F[1]?keep:null); }
-  if(s===3){ fit.classList.add('on'); gdn.classList.add('on'); showVid(null); }
+  if(s===3){ fit.classList.add('on'); gdn.classList.add('on'); showVid(keep===F[2]?keep:null); }   // keep the walk showing under the courtyard painting while it fades in
   loopOn(vl,ATELIER_LOOP,s===1); loopOn(vf,FITTING_LOOP,s===2); loopOn(vg,GARDEN_LOOP,s===3);
   ui();
 }
