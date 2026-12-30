@@ -41,7 +41,6 @@ p{margin:0 0 14px;max-width:62ch}
 .art>img,.art>video,.art>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .art .w{display:none}
 .layer{opacity:0;transition:opacity .5s}.layer.on{opacity:1}
-#vscrub,#vrev{transition:none}
 .glow{position:absolute;left:24.9%;top:31.6%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,130,.5),rgba(255,190,90,.14) 40%,transparent 70%);mix-blend-mode:screen;animation:flick 3.2s infinite;pointer-events:none}
 #letter{position:absolute;left:37.62%;top:32.944%;width:36.483%;height:35.282%;background:url(lettering-crop.webp) 0 0/100% 100% no-repeat;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat;display:none}
 #letter.go{animation:brush 2.6s cubic-bezier(.5,0,.3,1) forwards}
@@ -67,7 +66,7 @@ p{margin:0 0 14px;max-width:62ch}
 @media (max-aspect-ratio:9/10) and (min-aspect-ratio:9/16){.art{top:50%;bottom:auto;transform:translateY(-50%);-webkit-mask:none;mask:none}}
 /* laptops and landscape: the full scroll scene */
 @media (min-aspect-ratio:9/10){
- .scene{height:100vh}
+ .scene{height:840vh}
  .stage{position:sticky;top:0;height:100vh;background:#e7afbb url(wide-ext.jpg) center bottom/100% auto no-repeat}
  .art{aspect-ratio:1672/941;-webkit-mask:none;mask:none}
  .art .t{display:none}.art .w{display:block}
@@ -75,16 +74,21 @@ p{margin:0 0 14px;max-width:62ch}
  .glow{left:26.3%;top:15%;width:16%}
  .call{left:calc(56% - 21vw);right:auto;width:42vw;top:clamp(36px,7vh,80px)}
  .tag{max-width:none;margin-bottom:14px}
- .storyx{display:block;position:absolute;left:clamp(24px,5.5vw,90px);top:max(96px,15vh);width:min(760px,40.5vw);z-index:6;color:#3a1f33;opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+ .storyx{display:block;position:absolute;left:clamp(24px,5.5vw,90px);top:max(110px,20vh);width:min(600px,42vw);z-index:6;color:#3a1f33;opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
  .storyx.on{opacity:1;transform:none}
- .storyx .k{font:500 clamp(14px,1.15vw,18px) "Cormorant Garamond",serif;letter-spacing:.4em;color:#6d3d5c;margin:0 0 14px}
- .storyx h2{font:700 clamp(32px,3.5vw,62px)/1.1 Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:#3a1f33;margin:0 0 6px;text-wrap:balance}
+ .storyx .k{font:500 clamp(12px,1vw,14px) "Cormorant Garamond",serif;letter-spacing:.4em;color:#6d3d5c;margin:0 0 14px}
+ .storyx h2{font:700 clamp(24px,2.6vw,38px)/1.15 Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:#3a1f33;margin:0 0 6px}
  .storyx svg{display:block;width:min(420px,80%);height:14px;margin:0 0 18px;overflow:visible}
  .storyx svg path{fill:none;stroke:#b98a2c;stroke-width:2;stroke-dasharray:6 7;stroke-dashoffset:0}
  .storyx .thread{stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 1.6s .3s ease-out;stroke:#b98a2c;stroke-width:1.4}
  .storyx.on .thread{stroke-dashoffset:0}
- .storyx p{font:400 clamp(17px,1.5vw,25px)/1.55 Montserrat,sans-serif;color:#3a1f33;margin:0 0 16px;max-width:34em}
- .storyx p.big{font:500 clamp(21px,1.95vw,32px)/1.4 "Cormorant Garamond",serif;font-style:italic;color:#5a2a52}
+ .storyx p{font:400 clamp(15px,1.25vw,19px)/1.6 Montserrat,sans-serif;color:#3a1f33;margin:0 0 14px;max-width:34em}
+ .causex{width:min(520px,35vw)}
+ .causex h2.big30{font:600 clamp(30px,3.6vw,54px)/1.05 "Cormorant Garamond",serif;letter-spacing:.06em;text-transform:uppercase;color:#3a1f33}
+ .causex h2.big30 span{display:block;color:#9a6a1f;font-style:italic;text-transform:none;letter-spacing:.01em}
+ .causex .steps3{font:600 clamp(11px,.9vw,13px)/1.7 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#5a2a52}
+ .causex .steps3 b{color:#b98a2c;font-weight:400;margin:0 6px}
+ .storyx p.big{font:500 clamp(17px,1.45vw,22px)/1.45 "Cormorant Garamond",serif;font-style:italic;color:#5a2a52}
 }
 @media (min-aspect-ratio:9/10) and (max-aspect-ratio:1672/941){.art{height:max(78vh,calc(100vw * 941 / 1672));width:auto;left:50%;transform:translateX(-50%);-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}}
 @media (min-aspect-ratio:1672/941){.stage{background-size:cover}.art{bottom:auto;top:50%;transform:translateY(-50%)}}
@@ -99,9 +103,11 @@ p{margin:0 0 14px;max-width:62ch}
     <img class="t" src="tall.jpg" alt="Painting of a French Quarter lamppost with street signs reading Rue Krewe and De 30 St., The Feast Before the Fast lettered on the wall">
     <img class="w" id="still" src="wide.jpg" alt="Painting of a New Orleans second line parade dancing down a French Quarter street past a lamppost with street signs reading Rue Krewe and De 30 St., The Feast Before the Fast lettered on the wall">
     <video class="w layer" id="vscrub" muted playsinline preload="auto"></video>
-    <video class="w layer" id="vrev" muted playsinline preload="auto"></video>
     <img class="w layer" id="atelier" src="atelier.jpg" alt="Painting of a tailor's atelier with a plum velvet suit on a dress form, a sewing machine and a gilded mirror, late sun streaming through shutters">
     <video class="w layer" id="vloop" muted loop playsinline preload="none"></video>
+    <video class="w layer" id="vscrub2" muted playsinline preload="auto"></video>
+    <img class="w layer" id="fitting" src="fitting.jpg" alt="Painting of a young boy in a new emerald coat with gold buttons smiling at himself in a gilded mirror, beside a king cake with candles reading 30 and a rack of new children's clothes">
+    <video class="w layer" id="vfit" muted loop playsinline preload="none"></video>
     <video class="w layer on" id="vmarch" muted playsinline preload="auto" poster="march-poster.jpg"></video>
     <div id="letter" aria-hidden="true"></div>
     <i class="glow" id="glow"></i>
@@ -114,6 +120,13 @@ p{margin:0 0 14px;max-width:62ch}
       <svg viewBox="0 0 420 14" preserveAspectRatio="none" aria-hidden="true"><path class="thread" d="M2 8 C 80 2, 160 13, 240 7 S 380 4, 418 8"/></svg>
       <p>For as long as I can remember, clothes have shaped my life: teaching myself to sew, celebrity styling, building my own clothing brand.</p>
       <p class="big">This year, I'm not asking for gifts. I'm asking you to help me gift new clothes to neighbors who need them.</p>
+    </div>
+    <div class="storyx causex" id="causex">
+      <p class="k">THE CAUSE</p>
+      <h2 class="big30">Avery turns 30.<span>So does Agape.</span></h2>
+      <svg viewBox="0 0 420 14" preserveAspectRatio="none" aria-hidden="true"><path class="thread" d="M2 8 C 80 2, 160 13, 240 7 S 380 4, 418 8"/></svg>
+      <p>Since 1997, Agape Youth &amp; Family Center has walked alongside families in northwest Atlanta through after school programs, school support and mentoring that can last from elementary school to graduation.</p>
+      <p class="steps3">Tickets cover the night <b>◆</b> Net proceeds go to Agape <b>◆</b> Every dollar becomes new clothes</p>
     </div>
   <div class="veil"></div>
   <div class="corners" id="corners"><span class="cl"><i class="logo" aria-label="Atlas Creative Studios"></i>AN ATLAS CREATIVE<br>STUDIOS PRODUCTION</span><span>ATLANTA<br>02.06.27</span></div>
@@ -442,11 +455,12 @@ document.getElementById('tiers').addEventListener('click',e=>{
 
 
 // ===== opening scene =====
-const MARCH='krewe-march.mp4', FWD='krewe-scrub-fwd.mp4', REV='krewe-scrub-rev.mp4', ATELIER_LOOP='';  // ATELIER_LOOP: clip 5 when ready
+const MARCH='krewe-march.mp4', SCRUB='krewe-scrub.mp4', ATELIER_LOOP='krewe-atelier-loop.mp4', SCRUB2='krewe-scrub2.mp4', FITTING_LOOP='krewe-fitting-loop.mp4';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const land=()=>matchMedia('(min-aspect-ratio: 9/10)').matches;
 const $=id=>document.getElementById(id);
 const vm=$('vmarch'), vs=$('vscrub'), vl=$('vloop'), still=$('still'), at=$('atelier'), letter=$('letter'), glow=$('glow');
+const vs2=$('vscrub2'), fit=$('fitting'), vf=$('vfit'), causex=$('causex');
 const call=$('call'), cue=$('cue'), corners=$('corners'), storyx=$('storyx'), scene=$('scene');
 let marchDone=false;
 function finishMarch(){
@@ -466,94 +480,50 @@ function startMarch(){
   setTimeout(()=>{ if(!marchDone && vm.paused) finishMarch(); },15000);
 }
 startMarch();
-// one small scroll plays the camera move into the atelier; one small scroll up plays it back
-const vf=vs, vr=$('vrev'), stage=$('top');
-let state='street', dur=5, tok=0;
-function loadMoves(){ if(land() && !vf.src){ vf.src=FWD; vr.src=REV; vf.load(); vr.load(); } }
-loadMoves();
-vf.addEventListener('loadedmetadata',()=>{dur=vf.duration||dur;});
-const moving=()=>state==='toRoom'||state==='toStreet';
-function showVid(v){ vf.classList.toggle('on',v===vf); vr.classList.toggle('on',v===vr); }
-function ui(){
-  const st=state==='street', room=state==='room';
-  call.classList.toggle('on',marchDone&&st);
-  cue.classList.toggle('on',marchDone&&st);
-  corners.style.opacity=st||room?1:0;
-  storyx.classList.toggle('on',room);
-  letter.style.visibility=st?'visible':'hidden';
-  glow.style.opacity=st&&marchDone?1:0;
-  if(ATELIER_LOOP){ if(room){ if(!vl.src)vl.src=ATELIER_LOOP; vl.play().then(()=>vl.classList.add('on')).catch(()=>{}); } else { vl.classList.remove('on'); vl.pause(); } }
+if(land()){ vs.src=SCRUB; vs.load(); vs2.src=SCRUB2; vs2.load(); }
+// scroll drives the camera move from the street into the atelier
+let target=0, shown=-1, dur=14.08, target2=0, shown2=-1, dur2=16.08;
+vs.addEventListener('loadedmetadata',()=>{dur=vs.duration||dur;});
+vs2.addEventListener('loadedmetadata',()=>{dur2=vs2.duration||dur2;});
+const unlock=()=>{[vs,vs2].forEach(v=>v.play().then(()=>v.pause()).catch(()=>{}));removeEventListener('touchstart',unlock);};
+addEventListener('touchstart',unlock,{passive:true});
+function progress(){
+  const r=scene.getBoundingClientRect(), span=r.height-innerHeight;
+  return span>0?Math.min(1,Math.max(0,-r.top/span)):0;
 }
-function arrive(s){
-  tok++; state=s; vf.pause(); vr.pause();
-  if(s==='room'){ at.classList.add('on'); }
-  else { at.classList.remove('on'); showVid(null); }
-  ui();
+// scroll map: street, camera into the atelier, story, turn into the fitting room, cause
+const A=.035, B=.40, C=.50, D=.88;
+const clamp=x=>Math.min(1,Math.max(0,x));
+function loopOn(v,src,on){ if(!src)return; if(on){ if(!v.src)v.src=src; v.play().then(()=>v.classList.add('on')).catch(()=>{}); } else { v.classList.remove('on'); v.pause(); } }
+function onScroll(){
+  if(!land())return;
+  const p=progress();
+  if(p>0.01 && !marchDone){ vm.pause(); finishMarch(); }
+  target=clamp((p-A)/(B-A))*(dur-0.05);
+  target2=clamp((p-C)/(D-C))*(dur2-0.05);
+  const moving=p>A*0.6;
+  vs.classList.toggle('on',moving && p<C+0.01);
+  still.style.visibility=moving&&vs.readyState>1?'hidden':'visible';
+  letter.style.visibility=moving?'hidden':'visible';
+  glow.style.opacity=moving?0:1;
+  call.classList.toggle('on',marchDone && p<A*0.6);
+  cue.classList.toggle('on',marchDone && p<A*0.6);
+  const inAtelier=p>=B && p<C, turning=p>=C && p<D, inFitting=p>=D;
+  corners.style.opacity=(p<A*0.6||inAtelier||inFitting)?1:0;
+  at.classList.toggle('on',p>=B && p<C+0.01);
+  loopOn(vl,ATELIER_LOOP,inAtelier);
+  storyx.classList.toggle('on',p>B+0.01 && p<C-0.01);
+  vs2.classList.toggle('on',p>=C);
+  fit.classList.toggle('on',inFitting);
+  loopOn(vf,FITTING_LOOP,inFitting);
+  causex.classList.toggle('on',p>D+0.01);
 }
-function go(dir){
-  if(!marchDone){ vm.pause(); finishMarch(); }
-  if(reduceMotion || !vf.src){ showVid(null); arrive(dir>0?'room':'street'); return; }
-  // where the camera is now, in forward time
-  const p = state==='toRoom' ? vf.currentTime : state==='toStreet' ? dur-vr.currentTime : (dir>0?0:dur);
-  const v = dir>0?vf:vr, other = dir>0?vr:vf, t = dir>0?p:dur-p;
-  other.pause();
-  state = dir>0?'toRoom':'toStreet'; ui();
-  const my=++tok;
-  const start=()=>{
-    if(my!==tok)return;
-    showVid(v);
-    if(dir<0) at.classList.remove('on');
-    v.play().catch(()=>{ if(my===tok){ showVid(null); arrive(dir>0?'room':'street'); } });
-  };
-  if(v.readyState>=2 && Math.abs(v.currentTime-t)<0.04) start();
-  else { v.addEventListener('seeked',start,{once:true}); v.currentTime=Math.min(Math.max(t,0),dur-0.02); }
+function seek(v,t,s){ if(v.readyState>0){ const n=s<0?t:s+(t-s)*0.18; if(Math.abs(n-s)>0.01){ try{v.currentTime=n;}catch(e){} return n; } } return s; }
+function tick(){
+  if(land()){ shown=seek(vs,target,shown); shown2=seek(vs2,target2,shown2); }
+  requestAnimationFrame(tick);
 }
-vf.addEventListener('ended',()=>{ if(state==='toRoom') arrive('room'); });
-vr.addEventListener('ended',()=>{ if(state==='toStreet') arrive('street'); });
-// input: wheel, keys and swipes, only while the page is at the very top
-const atTop=()=>scrollY<=2;
-function ask(dir){
-  if(dir>0 && (state==='street'||state==='toStreet')){ go(1); return true; }
-  if(dir<0 && (state==='room'||state==='toRoom')){ go(-1); return true; }
-  return false;
-}
-let lastWheel=0, gTop=false, gUsed=false, gHold=false;
-addEventListener('wheel',e=>{
-  if(!land()) return;
-  const now=performance.now(), fresh=now-lastWheel>220; lastWheel=now;
-  if(fresh){ gTop=atTop(); gUsed=false; gHold=false; }
-  if(!atTop() || Math.abs(e.deltaY)<1) return;
-  const dir=e.deltaY>0?1:-1;
-  if(state!=='room') gHold=true;            // keep a gesture that started the move from also scrolling the page
-  if(gHold || dir<0) e.preventDefault();
-  if(gTop && !gUsed && ask(dir)) gUsed=true;
-},{passive:false});
-addEventListener('keydown',e=>{
-  if(!land() || !atTop() || e.altKey||e.ctrlKey||e.metaKey) return;
-  if(/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName) && e.key===' ') return;
-  const dir={ArrowDown:1,PageDown:1,' ':1,ArrowUp:-1,PageUp:-1}[e.key]; if(!dir) return;
-  if(state!=='room' || dir<0){ e.preventDefault(); ask(dir); }
-});
-let ty=null, tUsed=false;
-addEventListener('touchstart',e=>{ ty=atTop()?e.touches[0].clientY:null; tUsed=false; },{passive:true});
-addEventListener('touchmove',e=>{
-  if(!land() || ty===null) return;
-  const dy=ty-e.touches[0].clientY;
-  if(state!=='room' && dy>0) e.preventDefault();
-  if(!tUsed && Math.abs(dy)>24){ tUsed=true; ask(dy>0?1:-1); }
-},{passive:false});
-cue.addEventListener('click',e=>{ if(land()){ e.preventDefault(); go(1); } });
-// jumping down the page any other way (a link, the scrollbar) lands in the atelier
-addEventListener('scroll',()=>{ if(land() && scrollY>2 && state!=='room'){ if(!marchDone){vm.pause();finishMarch();} showVid(null); arrive('room'); } },{passive:true});
-// sit the call to action just above The Feast Before the Fast
-function placeCall(){
-  if(!land()){ call.style.top=''; return; }
-  const s=stage.getBoundingClientRect(), l=letter.getBoundingClientRect();
-  call.style.top=Math.max(70, l.top-s.top-call.offsetHeight-Math.max(10,innerHeight*.02))+'px';
-}
-addEventListener('resize',()=>{ loadMoves(); placeCall(); ui(); });
-placeCall(); document.fonts&&document.fonts.ready.then(placeCall); addEventListener('load',placeCall);
-ui();
+addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll(); requestAnimationFrame(tick);
 // bead rail: page progress
 const rail=$('rail'); rail.innerHTML='<i></i>'.repeat(24); const rb=[...rail.children];
 function railUp(){const h=document.documentElement, p=h.scrollTop/(h.scrollHeight-innerHeight||1); const n=Math.round(p*rb.length); rb.forEach((b,i)=>b.classList.toggle('on',i<n));}
