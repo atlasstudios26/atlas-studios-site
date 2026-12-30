@@ -517,7 +517,8 @@ startMarch();
 // three stops after the street: one small scroll per move, forward or back
 const FWD=['krewe-scrub-fwd.mp4','krewe-scrub2-fwd.mp4','krewe-scrub3-fwd.mp4'], REV=['krewe-scrub-rev.mp4','krewe-scrub2-rev.mp4','krewe-scrub3-rev.mp4'];
 const F=[vs,vs2,vs3], R=[$('vrev'),$('vrev2'),$('vrev3')], stage=$('top'), ALLV=[...F,...R];
-let stop=0, mv=null, tok=0;   // stop: 0 street, 1 atelier, 2 fitting room, 3 courtyard; mv: {i,dir} while moving
+let stop=0, mv=null, tok=0, early=null;
+const REVEAL=[6.4,8.3,6.8];   // seconds into each forward move when the next copy fades in, once the scene behind it has settled   // stop: 0 street, 1 atelier, 2 fitting room, 3 courtyard; mv: {i,dir} while moving
 const LAST=3;
 const D=[5,6,13.75];
 function loadMoves(){ if(land() && !F[0].src){ F.forEach((v,i)=>{v.src=FWD[i];v.load();}); R.forEach((v,i)=>{v.src=REV[i];v.load();}); } }
@@ -531,14 +532,14 @@ function ui(){
   call.classList.toggle('on',marchDone&&st);
   cue.classList.toggle('on',marchDone&&st);
   corners.style.opacity=mv?0:1;
-  storyx.classList.toggle('on',!mv&&stop===1);
-  causex.classList.toggle('on',!mv&&stop===2);
-  feastx.classList.toggle('on',!mv&&stop===3);
+  storyx.classList.toggle('on',(!mv&&stop===1)||early===1);
+  causex.classList.toggle('on',(!mv&&stop===2)||early===2);
+  feastx.classList.toggle('on',(!mv&&stop===3)||early===3);
   letter.style.visibility=st?'visible':'hidden';
   glow.style.opacity=st&&marchDone?1:0;
 }
 function arrive(s,keep){
-  tok++; mv=null; stop=s; ALLV.forEach(v=>v.pause());
+  tok++; mv=null; early=null; stop=s; ALLV.forEach(v=>v.pause());
   if(s===0){ showVid(null); at.classList.remove('on'); fit.classList.remove('on'); gdn.classList.remove('on'); }
   if(s>=1){ at.classList.add('on'); }
   if(s===1){ fit.classList.remove('on'); gdn.classList.remove('on'); showVid(keep&&keep!==F[1]&&keep!==R[1]?keep:null); }
@@ -554,7 +555,7 @@ function go(i,dir){
   const p = mv&&mv.i===i ? (mv.dir>0 ? F[i].currentTime : d-R[i].currentTime) : (dir>0?0:d);
   const v = dir>0?F[i]:R[i], t = dir>0?p:d-p;
   ALLV.forEach(x=>{ if(x!==v) x.pause(); });
-  mv={i,dir}; ui();
+  mv={i,dir}; early=null; ui();
   const my=++tok;
   const start=()=>{
     if(my!==tok)return;
@@ -569,6 +570,7 @@ function go(i,dir){
   if(v.readyState>=2 && Math.abs(v.currentTime-t)<0.04) start();
   else { v.addEventListener('seeked',start,{once:true}); v.currentTime=Math.min(Math.max(t,0),d-0.02); }
 }
+F.forEach((v,i)=>v.addEventListener('timeupdate',()=>{ if(mv&&mv.i===i&&mv.dir>0&&early!==i+1&&v.currentTime>=REVEAL[i]){ early=i+1; ui(); } }));
 F.forEach((v,i)=>v.addEventListener('ended',()=>{ if(mv&&mv.i===i&&mv.dir>0) arrive(i+1,v); }));
 R.forEach((v,i)=>v.addEventListener('ended',()=>{ if(mv&&mv.i===i&&mv.dir<0) arrive(i,v); }));
 // input: wheel, keys and swipes, only while the page is at the very top
