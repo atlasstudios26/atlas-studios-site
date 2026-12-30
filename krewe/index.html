@@ -573,11 +573,12 @@ addEventListener('touchmove',e=>{
 cue.addEventListener('click',e=>{ if(land()){ e.preventDefault(); ask(1); } });
 // jumping down the page any other way (a link, the scrollbar) lands in the fitting room
 addEventListener('scroll',()=>{ if(land() && scrollY>2 && !atEnd()){ if(!marchDone){vm.pause();finishMarch();} arrive(2); } },{passive:true});
-// sit the call to action just above The Feast Before the Fast
+// sit the call to action just under The Feast Before the Fast, centered on the lettering
 function placeCall(){
-  if(!land()){ call.style.top=''; return; }
+  if(!land()){ call.style.top=''; call.style.left=''; return; }
   const s=stage.getBoundingClientRect(), l=letter.getBoundingClientRect();
-  call.style.top=Math.max(70, l.top-s.top-call.offsetHeight-Math.max(10,innerHeight*.02))+'px';
+  call.style.left=(l.left-s.left+l.width/2-call.offsetWidth/2)+'px';
+  call.style.top=Math.min(l.bottom-s.top+Math.max(8,innerHeight*.012), s.height-call.offsetHeight-56)+'px';
 }
 addEventListener('resize',()=>{ loadMoves(); placeCall(); ui(); });
 placeCall(); document.fonts&&document.fonts.ready.then(placeCall); addEventListener('load',placeCall);
