@@ -53,6 +53,9 @@ Screens close to square or wider get this scene. Phone shaped screens currently 
 | krewe-scrub3-fwd.mp4, krewe-scrub3-rev.mp4 | Move 3, one scroll: turn to the French doors, out to the stairs, down into the courtyard (about 15.4 s, forward and reverse, retimed from the original clips 8, 9, 10a and 10b) |
 | garden.jpg | Courtyard painting from the foot of the stairs |
 | krewe-garden-loop.mp4 | Courtyard loop (fountain, candles, the three guests talking) |
+| krewe-scrub4-fwd.mp4, krewe-scrub4-rev.mp4 | Move 4, one scroll: the guests lead us out, through the gate, to the signpost (about 11.1 s, forward and reverse, from clips 12a and 12b1 plus a built push through the arch) |
+| street.jpg | Street corner painting with the lamppost and five blank street signs |
+| krewe-street-loop.mp4 | Signpost loop (lamps flicker, beads sway) |
 
 ## Changes made on the live site (keep these in future versions)
 
@@ -69,3 +72,4 @@ The live `index.html` at theatlasstudios.com/krewe has these edits on top of thi
 9. **Copy appears early.** Each scene's copy fades in partway through its forward move, once the scene behind it settles, without waiting for the move to end: `REVEAL=[5.1,7.1,12.0]` seconds into moves 1, 2 and 3. Scrolling back hides it right away.
 10. **Smooth speed curves.** All three moves are retimed on a smoothed speed curve (no sudden speed changes), with near-still stretches shortened and anyone walking always at real speed.
 11. **Courtyard handoff.** On arriving in the courtyard, the walk video stays showing under `garden.jpg` while it fades in (as the fitting room already did), so the fitting room no longer flashes through before the loop.
+12. **Move 4 and the signpost (added Dec 30, 2026).** A fifth stop after the courtyard: one scroll plays `krewe-scrub4-fwd.mp4`, one scroll up plays `krewe-scrub4-rev.mp4`. The stop shows `street.jpg` and loops `krewe-street-loop.mp4`, with the same handoff as the courtyard (the walk stays under the painting while it fades in). The five blank signs carry live text (`#signsx`, buttons `.sl` positioned in percent of the painting): The Krewe $30, The Court $60, Royal Court $90, The Crown $120, The Gift from $30. Clicking a sign scrolls to that tier's card in Join the Krewe and flashes it. Heading overlay `#ticketx`: "Tickets open January 11 / Pick your street." The signs and heading fade in early at `REVEAL[3]=10.6` s. `LAST=4`, so jumping down the page lands at the signpost. If a tier name or price changes, change it in both the `tiers` list and the matching `.sl` button. `krewe-scrub4` is an even 1.5x speed up; it can be retimed on a smooth curve like the other moves.
