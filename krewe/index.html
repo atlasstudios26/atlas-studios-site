@@ -326,17 +326,9 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
 .note{font-size:13px;color:var(--soft);margin-top:26px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);background:#1d1018;color:#f3ece2;border:1px solid #47293f;border-radius:14px;padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .35s;z-index:20;max-width:min(92vw,420px);font-size:15px}
 .toast.on{transform:translate(-50%,0)}
+.toast:not(.on){visibility:hidden;transition:transform .35s,visibility 0s .35s}
 #throw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:19}
 .k2{font:700 13px Montserrat;letter-spacing:.22em;color:var(--gold);margin:0 0 8px}
-/* the tee: its own velvet panel, transparent mockup */
-#tee[hidden]{display:none}
-#tee .teeg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-#tee img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.35))}
-#tee .k2{color:var(--vgold)}
-#tee .teed{font:400 clamp(16px,1.35vw,19px)/1.6 Montserrat,sans-serif;color:#e3d6cc;margin:0 0 16px}
-#tee .teet{font:italic 500 clamp(21px,2.2vw,30px)/1.3 "Cormorant Garamond",serif;color:var(--ivory);margin:0}
-#tee + #tracker{border-top:1px solid rgba(217,173,85,.22)}
-@media(max-width:760px){#tee .teeg{grid-template-columns:1fr}}
 </style>
 <section id="tickets" class="plaster">
   <h2>Join the Krewe</h2>
@@ -375,12 +367,45 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
   </div>
 </section>
 
+<style>
+/* the tee: its own velvet panel, the shirts are the hero */
+#tee[hidden]{display:none}
+#tee{overflow:hidden}
+.teestage{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));align-items:start;margin:clamp(10px,2vw,26px) 0 clamp(28px,4vw,48px)}
+.teestage figure{margin:0;position:relative}
+.teestage img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.teestage .tf{grid-column:1/11;grid-row:1;margin-top:11%;z-index:2}
+.teestage .tb{grid-column:10/21;grid-row:1;z-index:1}
+.teestage figcaption{margin-top:6px;text-align:center;font:700 11px Montserrat,sans-serif;letter-spacing:.32em;color:var(--vgold)}
+.teeinfo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,3.4vw,48px);align-items:start;border-top:1px solid rgba(217,173,85,.25);padding-top:clamp(22px,3vw,34px)}
+#tee .k2{color:var(--vgold)}
+#tee .teed{font:400 clamp(16px,1.35vw,19px)/1.6 Montserrat,sans-serif;color:#e3d6cc;margin:0 0 14px}
+#tee .teet{font:italic 500 clamp(21px,2.1vw,28px)/1.3 "Cormorant Garamond",serif;color:var(--ivory);margin:0}
+.sizes ul{list-style:none;margin:4px 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sizes li{min-width:48px;height:40px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(217,173,85,.55);border-radius:999px;font:600 13px Montserrat,sans-serif;letter-spacing:.08em;color:var(--ivory)}
+.sizes p.szn{font-size:14px;line-height:1.55;color:#d8cbbf;margin:0}
+.teedet{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.teedet figure{margin:0}
+.teedet img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.teedet figcaption{margin-top:6px;font:600 10px Montserrat,sans-serif;letter-spacing:.24em;color:#cdbfb3}
+#tee + #tracker{border-top:1px solid rgba(217,173,85,.22)}
+@media(max-width:900px){
+ .teestage{display:flex;flex-direction:column;gap:22px;align-items:center}
+ .teestage .tf,.teestage .tb{width:min(100%,560px);margin:0}
+ .teeinfo{grid-template-columns:1fr}
+}
+</style>
 <section id="tee" class="velvet" hidden>
   <h2>The Tee</h2>
   <p class="sub">Made for <em>the night</em></p>
-  <div class="teeg">
-    <img id="teeimg" alt="The Krewe de 30 tee: the Atlas monogram on the front, and Krewe de 30 over a French Quarter street scene on the back">
+  <div class="teestage">
+    <figure class="tf"><img id="teefront" alt="Front of the Krewe de 30 tee: Atlas kneeling and holding up the Atlas Creative Studios monogram, in black line art with a plum, green and gold bead necklace" width="2560" height="2418" decoding="async"><figcaption>FRONT</figcaption></figure>
+    <figure class="tb"><img id="teeback" alt="Back of the Krewe de 30 tee: Krewe de 30 lettered in plum over a line art French Quarter street with a lamppost, a balcony and a second line parade, with the Agape logo below" width="2560" height="2418" decoding="async"><figcaption>BACK</figcaption></figure>
+  </div>
+  <div class="teeinfo">
     <div><p class="k2">THE KREWE DE 30 TEE</p><p class="teed">Atlas on the front, the Krewe's street on the back. A limited run made for the night.</p><p class="teet">Included with The Court and every tier above it.</p></div>
+    <div class="sizes"><p class="k2">SIZES</p><ul id="teesizes"></ul><p class="szn">Unisex fit. You pick your size when you buy your ticket; sizes are chosen at checkout.</p></div>
+    <div class="teedet" id="teedet"></div>
   </div>
 </section>
 
@@ -551,7 +576,10 @@ const TICKETS_URL = '';        // Ticket Tailor link, once tickets open
 const RAISED = 1000;           // dollars raised or committed so far (used until RAISED_SHEET_URL is set)
 const RAISED_SHEET_URL = '';   // live total: a Google Sheet published as CSV; the first number in it is the total
 const AGAPE_DONATE_URL = '';   // Agape's direct giving link
-const TEE_IMAGE = 'krewe-tee.webp';   // the tee mockup, front and back, transparent background
+const TEE_FRONT = 'krewe-tee-front.webp';   // the tee, front and back: same size transparent images (PNG masters: krewe-tee-front.png, krewe-tee-back.png)
+const TEE_BACK = 'krewe-tee-back.webp';
+const TEE_DETAILS = [{src:'krewe-tee-detail-front.jpg',cap:'FRONT, UP CLOSE'},{src:'krewe-tee-detail-back.jpg',cap:'BACK, UP CLOSE'}];   // optional close ups of the print
+const TEE_SIZES = ['S','M','L','XL','2XL','3XL'];   // the size chart line
 const FOUNDING = [];           // Founding Krewe names, e.g. ['Jane Smith','The Brown Family']
 const PARTNERS = [];           // partner logos, e.g. [{name:'Aguasol', logo:'partner-aguasol.png', url:'https://...'}]
 const GOAL = 5000, STRETCH = 10000;
@@ -626,7 +654,9 @@ if(AGAPE_DONATE_URL){ give.href=AGAPE_DONATE_URL; give.target='_blank'; give.rel
   document.getElementById('givenote').textContent='Direct, tax deductible gifts go straight to Agape Youth & Family Center. A direct gift does not include entry to the Feast.'; }
 else give.addEventListener('click',e=>{ e.preventDefault(); say('The direct giving link is coming soon.'); });
 // the tee
-if(TEE_IMAGE){ document.getElementById('teeimg').src=TEE_IMAGE; document.getElementById('tee').hidden=false; }
+if(TEE_FRONT){ document.getElementById('teefront').src=TEE_FRONT; document.getElementById('teeback').src=TEE_BACK; document.getElementById('tee').hidden=false;
+  document.getElementById('teesizes').innerHTML=TEE_SIZES.map(z=>`<li>${z}</li>`).join('');
+  document.getElementById('teedet').innerHTML=TEE_DETAILS.map(d=>`<figure><img src="${d.src}" alt="Close up of the Krewe de 30 tee print" loading="lazy" decoding="async"><figcaption>${d.cap}</figcaption></figure>`).join(''); }
 // the Founding Krewe
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.getElementById('fk').innerHTML=FOUNDING.map(n=>`<span>${esc(n)}</span>`).join('');

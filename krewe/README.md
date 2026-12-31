@@ -22,7 +22,9 @@ Put this whole folder on the site so it is served at **theatlasstudios.com/krewe
 | `ATELIER_LOOP` | The atelier loop video (clip 5), krewe-atelier-loop.mp4 |
 | `RAISED_SHEET_URL` | Live total. Publish a Google Sheet to the web as CSV and paste the link; the page reads the first number in it every minute and the strand fills to match. Leave empty to use `RAISED` |
 | `AGAPE_DONATE_URL` | Agape's direct giving link. Turns on the Give directly to Agape button |
-| `TEE_IMAGE` | The tee mockup file name, e.g. `krewe-tee.jpg`. Shows the tee under the ticket cards |
+| `TEE_FRONT`, `TEE_BACK` | The tee images, front and back (`krewe-tee-front.webp`, `krewe-tee-back.webp`). The Tee section shows once `TEE_FRONT` is set |
+| `TEE_DETAILS` | Optional close ups of the print, shown beside the size chart, e.g. `{src:'krewe-tee-detail-front.jpg', cap:'FRONT, UP CLOSE'}` |
+| `TEE_SIZES` | The size chart line, `['S','M','L','XL','2XL','3XL']`. Change it to match the shirt blank |
 | `FOUNDING` | Founding Krewe names, shown as beads with a count out of 30 |
 | `PARTNERS` | Partner logos for the thank you strip, e.g. `{name:'Aguasol', logo:'partner-aguasol.png', url:'https://...'}`. Hidden while empty |
 
@@ -63,7 +65,9 @@ Screens close to square or wider get this scene. Phone shaped screens currently 
 | krewe-masks-loop.mp4 | Mask wall loop (feathers and ribbon stir, lanterns flicker) |
 | krewe-scrub5-fwd.mp4, krewe-scrub5-rev.mp4 | Move 5, one scroll: Avery walks in wearing a gold half mask, turns and smirks (about 3.6 s) |
 | finale.jpg | Final pose painting, Avery beside the mask wall |
-| krewe-tee.webp | Tee mockup, front (Atlas) and back (the Krewe's street), cut out on a transparent background, shown in The Tee section |
+| krewe-tee-front.webp, krewe-tee-back.webp | The tee for the page: front (Atlas) and back (the Krewe's street), 2560 x 2418, transparent, same canvas and scale |
+| krewe-tee-front.png, krewe-tee-back.png | Masters of the same two images (transparent PNG, sRGB, about 3% margin, no shadow). Not loaded by the page; keep them for reuse |
+| krewe-tee-detail-front.jpg, krewe-tee-detail-back.jpg | Close ups of the front and back print, shown beside the size chart |
 | krewe-og.jpg | Link preview image (1200 x 630), used by `og:image` and `twitter:image` at https://theatlasstudios.com/krewe/krewe-og.jpg |
 
 ## Changes made on the live site (keep these in future versions)
@@ -98,3 +102,7 @@ The live `index.html` at theatlasstudios.com/krewe has these edits on top of thi
     - **Scroll hint at every scene**, not just the street.
     - **Videos load on demand**: arrival loads only the march and move 1 (about 6 MB, down from about 45 MB). Each stop loads the next move forward and the one back; starting a move preloads the one after it. `D` holds the real move lengths.
 22. **Entry by ticket only, and The Gift explained (Dec 31).** The Gift tier lists "Does not include entry to the Feast" and carries a `fine` line, "Not tax deductible. For a tax deductible gift, give directly to Agape in The Strand below.", shown on its card and in the mask panel (`#mkf`). "Entry is by ticket only" appears in the mask panel hint, the ticket note, Be First in Line, and a new FAQ, "Can I get in without a ticket?". The Give directly note says a direct gift does not include entry. No tier is marked most popular (Avery's call).
+23. **The Tee redesigned (Dec 31).**
+    - **The Tee** (`#tee`, velvet, still right after the ticket cards, so on laptops it follows Be First in Line). The shirts are now the hero: front and back at full content width (front on the left, back slightly larger on the right, labelled FRONT and BACK), built from new 2560 x 2418 transparent images made from the 300 dpi print files, so the art is sharp. On phones they stack vertically. Below them, three columns (one on phones): the unchanged copy ("THE KREWE DE 30 TEE", "Atlas on the front, the Krewe's street on the back. A limited run made for the night.", "Included with The Court and every tier above it."), a size chart line (S, M, L, XL, 2XL, 3XL, from `TEE_SIZES`) with "Unisex fit. You pick your size when you buy your ticket; sizes are chosen at checkout." (no size picker), and two close ups of the print. `TEE_IMAGE` and `krewe-tee.webp` are replaced by `TEE_FRONT`, `TEE_BACK`, `TEE_DETAILS` and `TEE_SIZES`; `krewe-tee.webp` is no longer used and can come out of the deploy and `vercel.json`. The old `#teeimg` id is gone (new: `#teefront`, `#teeback`, `#teesizes`, `#teedet`).
+    - **Fix:** the hidden notification pill (`.toast`) no longer peeks a few pixels above the bottom of the screen when it's empty.
+    - Nothing else changed: the scene engine, move timing, video files, Be First in Line, The Strand, The Plan, the tiers and the FAQ are as they were. No new prices.
