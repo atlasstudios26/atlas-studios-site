@@ -79,7 +79,8 @@ p{margin:0 0 14px;max-width:62ch}
 @keyframes veil{to{opacity:0}}
 @media (max-aspect-ratio:9/10) and (min-aspect-ratio:9/16){.art{top:50%;bottom:auto;transform:translateY(-50%);-webkit-mask:none;mask:none}}
 /* laptops and landscape: the full scroll scene */
-@media (min-aspect-ratio:9/10){
+@media (min-aspect-ratio:9/10) and (max-height:500px){.stage{min-height:620px;background:#e7afbb url(wide-ext.jpg) center/cover no-repeat}.art{aspect-ratio:1672/941;top:50%;bottom:auto;transform:translateY(-50%);-webkit-mask:none;mask:none}.art .t{display:none}.art #still{display:block}.glow{left:26.3%;top:15%;width:16%}.call{top:auto;bottom:14px}.cue{display:none}}
+@media (min-aspect-ratio:9/10) and (min-height:501px){
  .scene{height:100vh}
  .stage{position:sticky;top:0;height:100vh;background:#e7afbb url(wide-ext.jpg) center bottom/100% auto no-repeat}
  .art{aspect-ratio:1672/941;-webkit-mask:none;mask:none}
@@ -144,8 +145,8 @@ p{margin:0 0 14px;max-width:62ch}
  .tier.flash .sign{animation:flash 1.6s ease}
  @keyframes flash{0%,100%{box-shadow:inset 0 0 0 3px #141012,inset 0 0 0 5px #efe6da,0 10px 22px rgba(30,10,25,.25)}30%{box-shadow:inset 0 0 0 3px #141012,inset 0 0 0 5px #e0b45e,0 0 0 6px rgba(224,180,94,.6),0 10px 22px rgba(30,10,25,.25)}}
 }
-@media (min-aspect-ratio:9/10) and (max-aspect-ratio:1672/941){.art{height:max(78vh,calc(100vw * 941 / 1672));width:auto;left:50%;transform:translateX(-50%);-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}}
-@media (min-aspect-ratio:1672/941){.stage{background-size:cover}.art{bottom:auto;top:50%;transform:translateY(-50%)}}
+@media (min-aspect-ratio:9/10) and (max-aspect-ratio:1672/941) and (min-height:501px){.art{height:max(78vh,calc(100vw * 941 / 1672));width:auto;left:50%;transform:translateX(-50%);-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}}
+@media (min-aspect-ratio:1672/941) and (min-height:501px){.stage{background-size:cover}.art{bottom:auto;top:50%;transform:translateY(-50%)}}
 .rail{position:fixed;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;z-index:30;pointer-events:none}
 .rail i{width:7px;height:7px;border-radius:50%;background:rgba(120,90,110,.35);transition:background .3s,box-shadow .3s}
 .rail i.on{background:#d9ad55;box-shadow:0 0 6px rgba(240,190,90,.7)}
@@ -253,7 +254,7 @@ p{margin:0 0 14px;max-width:62ch}
 <main>
 <style>
 main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
-@media (min-aspect-ratio:9/10){.mobstory,#feast,#cause{display:none}}
+@media (min-aspect-ratio:9/10) and (min-height:501px){.mobstory,#feast,#cause{display:none}}
 </style>
 
 <style>
@@ -322,7 +323,7 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);background:#1d1018;color:#f3ece2;border:1px solid #47293f;border-radius:14px;padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .35s;z-index:20;max-width:min(92vw,420px);font-size:15px}
 .toast.on{transform:translate(-50%,0)}
 #throw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:19}
-.tee{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:28px;align-items:center;margin-top:44px}
+.tee{display:grid;grid-template-columns:minmax(0,660px) 1fr;gap:32px;align-items:center;margin-top:44px}
 .tee[hidden]{display:none}
 .tee img{width:100%;border-radius:14px;box-shadow:0 14px 30px rgba(40,15,30,.18)}
 .k2{font:700 13px Montserrat;letter-spacing:.22em;color:var(--gold);margin:0 0 8px}
@@ -506,7 +507,7 @@ const TICKETS_URL = '';        // Ticket Tailor link, once tickets open
 const RAISED = 1000;           // dollars raised or committed so far (used until RAISED_SHEET_URL is set)
 const RAISED_SHEET_URL = '';   // live total: a Google Sheet published as CSV; the first number in it is the total
 const AGAPE_DONATE_URL = '';   // Agape's direct giving link
-const TEE_IMAGE = '';          // the tee mockup, e.g. 'krewe-tee.jpg'
+const TEE_IMAGE = 'krewe-tee.jpg';   // the tee mockup, front and back
 const FOUNDING = [];           // Founding Krewe names, e.g. ['Jane Smith','The Brown Family']
 const PARTNERS = [];           // partner logos, e.g. [{name:'Aguasol', logo:'partner-aguasol.png', url:'https://...'}]
 const GOAL = 5000, STRETCH = 10000;
@@ -642,7 +643,7 @@ document.getElementById('tiers').addEventListener('click',e=>{
 // ===== opening scene =====
 const MARCH='krewe-march.mp4', SCRUB='krewe-scrub.mp4', ATELIER_LOOP='krewe-atelier-loop.mp4', SCRUB2='krewe-scrub2.mp4', FITTING_LOOP='krewe-fitting-loop.mp4', GARDEN_LOOP='krewe-garden-loop.mp4', MASKS_LOOP='krewe-masks-loop.mp4';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const land=()=>matchMedia('(min-aspect-ratio: 9/10)').matches;
+const land=()=>matchMedia('(min-aspect-ratio: 9/10) and (min-height: 501px)').matches;   // phones held sideways get the phone layout
 const $=id=>document.getElementById(id);
 const vm=$('vmarch'), vs=$('vscrub'), vl=$('vloop'), still=$('still'), at=$('atelier'), letter=$('letter'), glow=$('glow');
 const vs2=$('vscrub2'), fit=$('fitting'), vf=$('vfit'), causex=$('causex');
