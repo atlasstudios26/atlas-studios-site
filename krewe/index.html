@@ -135,8 +135,12 @@ p{margin:0 0 14px;max-width:62ch}
  .maskx li::before{content:"◆";position:absolute;left:0;color:#b98a2c;font-size:.7em;top:.35em}
  .maskx .lim2{font:600 12px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:#8a5f1c;margin:0 0 12px}
  .maskx .lim2:empty{display:none}
- #title2{display:block;position:absolute;left:41%;top:-.5%;width:27.5%;aspect-ratio:610/332;background:url(lettering-crop.webp) 0 0/100% 100% no-repeat;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat;z-index:4;pointer-events:none;opacity:0}
+ #title2{display:block;position:absolute;left:30%;top:2.2%;width:48%;text-align:center;z-index:4;pointer-events:none;opacity:0;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat}
  #title2.go{opacity:1;animation:brush 2.6s cubic-bezier(.5,0,.3,1) forwards}
+ #title2 .fn{font:400 7.4cqw/1 "Pinyon Script",cursive;color:#6b2c52;margin:0;letter-spacing:0;text-transform:none;-webkit-text-stroke:.035cqw #c9a04a;text-shadow:-.06cqw -.06cqw 0 rgba(255,244,234,.75),.09cqw .11cqw .08cqw rgba(58,20,40,.45)}
+ #title2 .fs{font:600 1.65cqw/1 "Cormorant Garamond",serif;letter-spacing:.2em;text-transform:uppercase;color:#6b2c52;margin:.5cqw 0 1.1cqw;max-width:none;text-shadow:-.05cqw -.05cqw 0 rgba(255,244,234,.7),.07cqw .09cqw .06cqw rgba(58,20,40,.4)}
+ #title2 .btn{min-height:0;height:2.7cqw;padding:0 1.9cqw;font-size:.92cqw;pointer-events:none}
+ #title2.go .btn{pointer-events:auto}
  .tier.flash .sign{animation:flash 1.6s ease}
  @keyframes flash{0%,100%{box-shadow:inset 0 0 0 3px #141012,inset 0 0 0 5px #efe6da,0 10px 22px rgba(30,10,25,.25)}30%{box-shadow:inset 0 0 0 3px #141012,inset 0 0 0 5px #e0b45e,0 0 0 6px rgba(224,180,94,.6),0 10px 22px rgba(30,10,25,.25)}}
 }
@@ -183,7 +187,7 @@ p{margin:0 0 14px;max-width:62ch}
     <video class="w layer" id="vscrub5" muted playsinline preload="auto"></video>
     <video class="w layer" id="vrev5" muted playsinline preload="auto"></video>
     <img class="w layer" id="finale" src="finale.jpg" alt="Painting of Avery Jordan in a plum velvet double breasted suit and a gold half mask, smirking beside the wall of Mardi Gras masks">
-    <div id="title2" aria-label="The Feast Before the Fast"></div>
+    <div id="title2"><p class="fn">Krewe de 30</p><p class="fs">Suit up so somebody else can</p><a class="btn" href="#tickets">Join the Krewe</a></div>
     <video class="w layer on" id="vmarch" muted playsinline preload="auto" poster="march-poster.jpg"></video>
     <div id="letter" aria-hidden="true"></div>
     <i class="glow" id="glow"></i>
