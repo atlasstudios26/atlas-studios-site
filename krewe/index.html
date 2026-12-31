@@ -323,23 +323,31 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);background:#1d1018;color:#f3ece2;border:1px solid #47293f;border-radius:14px;padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .35s;z-index:20;max-width:min(92vw,420px);font-size:15px}
 .toast.on{transform:translate(-50%,0)}
 #throw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:19}
-.tee{display:grid;grid-template-columns:minmax(0,660px) 1fr;gap:32px;align-items:center;margin-top:44px}
-.tee[hidden]{display:none}
-.tee img{width:100%;border-radius:14px;box-shadow:0 14px 30px rgba(40,15,30,.18)}
 .k2{font:700 13px Montserrat;letter-spacing:.22em;color:var(--gold);margin:0 0 8px}
-.teed{font:400 clamp(15px,1.3vw,18px)/1.55 Montserrat,sans-serif;color:var(--soft);margin:0 0 12px}
-.teet{font:500 clamp(20px,2.2vw,28px)/1.3 "Cormorant Garamond",serif;color:var(--plum)}
-@media(max-width:700px){.tee{grid-template-columns:1fr}}
+/* the tee: its own velvet panel, transparent mockup */
+#tee[hidden]{display:none}
+#tee .teeg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+#tee img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.35))}
+#tee .k2{color:var(--vgold)}
+#tee .teed{font:400 clamp(16px,1.35vw,19px)/1.6 Montserrat,sans-serif;color:#e3d6cc;margin:0 0 16px}
+#tee .teet{font:italic 500 clamp(21px,2.2vw,30px)/1.3 "Cormorant Garamond",serif;color:var(--ivory);margin:0}
+#tee + #tracker{border-top:1px solid rgba(217,173,85,.22)}
+@media(max-width:760px){#tee .teeg{grid-template-columns:1fr}}
 </style>
 <section id="tickets" class="plaster">
   <h2>Join the Krewe</h2>
   <p class="sub">Every ticket is <em>the gift</em></p>
   <div class="tiers" id="tiers"></div>
-  <div class="tee" id="tee" hidden>
-    <img id="teeimg" alt="The Krewe de 30 tee">
+  <p class="note">Tickets open January 11. Tickets are not tax deductible. Net proceeds benefit Agape Youth &amp; Family Center.</p>
+</section>
+
+<section id="tee" class="velvet" hidden>
+  <h2>The Tee</h2>
+  <p class="sub">Made for <em>the night</em></p>
+  <div class="teeg">
+    <img id="teeimg" alt="The Krewe de 30 tee: the Atlas monogram on the front, and Krewe de 30 over a French Quarter street scene on the back">
     <div><p class="k2">THE KREWE DE 30 TEE</p><p class="teed">Atlas on the front, the Krewe's street on the back. A limited run made for the night.</p><p class="teet">Included with The Court and every tier above it.</p></div>
   </div>
-  <p class="note">Tickets open January 11. Tickets are not tax deductible. Net proceeds benefit Agape Youth &amp; Family Center.</p>
 </section>
 
 <style>
@@ -507,7 +515,7 @@ const TICKETS_URL = '';        // Ticket Tailor link, once tickets open
 const RAISED = 1000;           // dollars raised or committed so far (used until RAISED_SHEET_URL is set)
 const RAISED_SHEET_URL = '';   // live total: a Google Sheet published as CSV; the first number in it is the total
 const AGAPE_DONATE_URL = '';   // Agape's direct giving link
-const TEE_IMAGE = 'krewe-tee.jpg';   // the tee mockup, front and back
+const TEE_IMAGE = 'krewe-tee.webp';   // the tee mockup, front and back, transparent background
 const FOUNDING = [];           // Founding Krewe names, e.g. ['Jane Smith','The Brown Family']
 const PARTNERS = [];           // partner logos, e.g. [{name:'Aguasol', logo:'partner-aguasol.png', url:'https://...'}]
 const GOAL = 5000, STRETCH = 10000;
