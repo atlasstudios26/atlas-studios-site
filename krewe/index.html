@@ -136,6 +136,8 @@ p{margin:0 0 14px;max-width:62ch}
  .maskx li::before{content:"◆";position:absolute;left:0;color:#b98a2c;font-size:.7em;top:.35em}
  .maskx .lim2{font:600 12px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:#8a5f1c;margin:0 0 12px}
  .maskx .lim2:empty{display:none}
+ .maskx .fine2{font:italic 500 clamp(13px,.95vw,15px)/1.5 Montserrat,sans-serif;color:#5a2a52;margin:0 0 12px;max-width:30em}
+ .maskx .fine2:empty{display:none}
  #title2{display:block;position:absolute;left:30%;top:2.2%;width:48%;text-align:center;z-index:4;pointer-events:none;opacity:0;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat}
  #title2.go{opacity:1;animation:brush 2.6s cubic-bezier(.5,0,.3,1) forwards}
  #title2 .fn{font:400 7.4cqw/1 "Pinyon Script",cursive;color:#6b2c52;margin:0;letter-spacing:0;text-transform:none;-webkit-text-stroke:.035cqw #c9a04a;text-shadow:-.06cqw -.06cqw 0 rgba(255,244,234,.75),.09cqw .11cqw .08cqw rgba(58,20,40,.45)}
@@ -230,13 +232,14 @@ p{margin:0 0 14px;max-width:62ch}
     <div id="mkdef">
       <p class="k">TICKETS OPEN JANUARY 11</p>
       <h2>Pick your mask.</h2>
-      <p class="hint">Hover over a mask to see what comes with it.</p>
+      <p class="hint">Entry is by ticket only. Hover over a mask to see what comes with it.</p>
     </div>
     <div id="mkinfo" hidden>
       <p class="k" id="mkk"></p>
       <h2 id="mkn"></h2>
       <ul id="mkp"></ul>
       <p class="lim2" id="mkl"></p>
+      <p class="fine2" id="mkf"></p>
       <a class="btn" id="mkb" href="#tickets">See this ticket</a>
     </div>
   </div>
@@ -319,6 +322,7 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
 .tier ul{margin:0;padding:0 0 0 18px;color:var(--soft);font-size:15px;flex:1}
 .tier li{margin-bottom:4px}
 .lim{font-size:13px;color:var(--plum);font-weight:600}
+.tier .fine{font-size:13px;line-height:1.5;color:var(--soft);margin:0;font-style:italic}
 .note{font-size:13px;color:var(--soft);margin-top:26px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);background:#1d1018;color:#f3ece2;border:1px solid #47293f;border-radius:14px;padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .35s;z-index:20;max-width:min(92vw,420px);font-size:15px}
 .toast.on{transform:translate(-50%,0)}
@@ -338,7 +342,7 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
   <h2>Join the Krewe</h2>
   <p class="sub">Every ticket is <em>the gift</em></p>
   <div class="tiers" id="tiers"></div>
-  <p class="note">Tickets open January 11. Tickets are not tax deductible. Net proceeds benefit Agape Youth &amp; Family Center.</p>
+  <p class="note">Entry is by ticket only: Krewe de 30 is a fundraiser, so every guest needs a ticket. Tickets open January 11. Tickets are not tax deductible. Net proceeds benefit Agape Youth &amp; Family Center.</p>
 </section>
 
 <style>
@@ -356,7 +360,7 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
 <section id="first" class="plaster">
   <h2>Be First in Line</h2>
   <p class="sub">Tickets open <em>January 11</em></p>
-  <p class="lede">Leave your email and we'll send you the ticket link the moment sales open.</p>
+  <p class="lede">Krewe de 30 is a fundraiser, so entry is by ticket only. Leave your email and we'll send you the ticket link the moment sales open.</p>
   <form class="firstf" id="firstform" novalidate>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input name="name" placeholder="Your name" autocomplete="name" aria-label="Your name">
@@ -406,7 +410,7 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
   <p class="note" style="color:#cdbfb3"><span class="live" id="live" hidden>LIVE</span>Gold beads light up as tickets and gifts come in. The same strand glows on screen the night of the Feast.</p>
   <div class="give">
     <a class="btn gold" id="give" href="#" aria-disabled="true">Give directly to Agape</a>
-    <p class="note" id="givenote" style="color:#cdbfb3;margin:0">Direct, tax deductible gifts go straight to Agape Youth &amp; Family Center. Link coming soon.</p>
+    <p class="note" id="givenote" style="color:#cdbfb3;margin:0">Direct, tax deductible gifts go straight to Agape Youth &amp; Family Center. A direct gift does not include entry to the Feast. Link coming soon.</p>
   </div>
 </section>
 
@@ -516,6 +520,7 @@ details p{color:var(--soft)}
   <details><summary>Can I bring a guest?</summary><p>Every guest needs their own ticket to enter, so plus ones aren't included. Send them this page so they can join the krewe. <a href="#" class="share" style="color:var(--plum)">Share it</a>.</p></details>
   <details><summary>Are tickets tax deductible?</summary><p>No. Tickets buy entry to a party. To make a tax deductible gift, use Give directly to Agape in The Strand section above.</p></details>
   <details><summary>I can't make it. Can I still help?</summary><p>Yes. Choose The Gift, from $30, or give directly to Agape, and your gift joins the strand.</p></details>
+  <details><summary>Can I get in without a ticket?</summary><p>No. Krewe de 30 is a fundraiser, so entry is by ticket only and every guest needs their own ticket. The Gift and direct gifts to Agape do not include entry.</p></details>
   <details><summary>Can I transfer my ticket?</summary><p>Yes, tickets can be passed to a friend. Tickets are not refundable.</p></details>
 </section>
 
@@ -557,13 +562,14 @@ const tiers = [
   {name:'The Court', price:'$60', perks:['Everything in The Krewe','The Krewe de 30 tee']},
   {name:'Royal Court', price:'$90', perks:['Everything in The Court','Priority entry','Reserved lounge'], lim:'Limited'},
   {name:'The Crown', price:'$120', perks:['Everything in Royal Court','Medallion beads','Portrait at the party','A thank you in the recap'], lim:'Limited'},
-  {name:'The Gift', price:'From $30', perks:["Can't make it? Give in honor of the night",'Your gift joins the strand']}
+  {name:'The Gift', price:'From $30', perks:["Can't make it? Give in honor of the night",'Your gift joins the strand','Does not include entry to the Feast'], fine:'Not tax deductible. For a tax deductible gift, give directly to Agape in The Strand below.'}
 ];
 document.getElementById('tiers').innerHTML = tiers.map((t,i)=>`
   <div class="tier">
     <div class="sign"><small>Rue</small><strong>${t.name}</strong><em>${t.price}</em></div>
     <ul>${t.perks.map(p=>`<li>${p}</li>`).join('')}</ul>
     ${t.lim?`<div class="lim">${t.lim}</div>`:''}
+    ${t.fine?`<p class="fine">${t.fine}</p>`:''}
     <button class="btn" data-i="${i}">${TICKETS_URL?(i===4?'Give':'Get this ticket'):'Opens January 11'}</button>
   </div>`).join('');
 
@@ -617,7 +623,7 @@ pullTotal(); setInterval(pullTotal,60000);
 // give directly to Agape
 const give=document.getElementById('give');
 if(AGAPE_DONATE_URL){ give.href=AGAPE_DONATE_URL; give.target='_blank'; give.rel='noopener'; give.removeAttribute('aria-disabled');
-  document.getElementById('givenote').textContent='Direct, tax deductible gifts go straight to Agape Youth & Family Center.'; }
+  document.getElementById('givenote').textContent='Direct, tax deductible gifts go straight to Agape Youth & Family Center. A direct gift does not include entry to the Feast.'; }
 else give.addEventListener('click',e=>{ e.preventDefault(); say('The direct giving link is coming soon.'); });
 // the tee
 if(TEE_IMAGE){ document.getElementById('teeimg').src=TEE_IMAGE; document.getElementById('tee').hidden=false; }
@@ -748,7 +754,7 @@ function showTier(i){
   if(i<0){ mkinfo.hidden=true; mkdef.hidden=false; return; }
   const t=tiers[i]; mkdef.hidden=true; mkinfo.hidden=false;
   $('mkk').textContent=t.price.toUpperCase(); $('mkn').textContent=t.name;
-  $('mkp').innerHTML=t.perks.map(p=>`<li>${p}</li>`).join(''); $('mkl').textContent=t.lim||'';
+  $('mkp').innerHTML=t.perks.map(p=>`<li>${p}</li>`).join(''); $('mkl').textContent=t.lim||''; $('mkf').textContent=t.fine||'';
   const b=$('mkb'); b.textContent=TICKETS_URL?(i===4?'Give':'Get this ticket'):'Get first access'; b.dataset.i=i;
 }
 function jumpTier(i){ const t=document.querySelectorAll('#tiers .tier')[i];
