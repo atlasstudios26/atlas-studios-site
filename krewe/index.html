@@ -188,7 +188,7 @@ p{margin:0 0 14px;max-width:62ch}
     <video class="w layer" id="vscrub5" muted playsinline preload="auto"></video>
     <video class="w layer" id="vrev5" muted playsinline preload="auto"></video>
     <img class="w layer" id="finale" src="finale.jpg" alt="Painting of Avery Jordan in a plum velvet double breasted suit and a gold half mask, smirking beside the wall of Mardi Gras masks">
-    <div id="title2"><p class="fn">Krewe de 30</p><p class="fs">Suit up so somebody else can</p><a class="btn" href="#tickets">Join the Krewe</a></div>
+    <div id="title2"><p class="fn">Krewe de 30</p><p class="fs">Suit up so somebody else can</p><a class="btn" id="join2" href="#tickets">Join the Krewe</a></div>
     <video class="w layer on" id="vmarch" muted playsinline preload="auto" poster="march-poster.jpg"></video>
     <div id="letter" aria-hidden="true"></div>
     <i class="glow" id="glow"></i>
@@ -244,7 +244,7 @@ p{margin:0 0 14px;max-width:62ch}
     <p class="std">SAVE THE DATE</p>
     <h1 class="ttl">Krewe de 30</h1>
     <p class="tag">SUIT UP SO SOMEBODY ELSE CAN</p>
-    <a class="btn" href="#tickets">Join the Krewe</a>
+    <a class="btn" id="join1" href="#tickets">Join the Krewe</a>
   </div>
   <a class="cue" id="cue" href="#feast"><span>SCROLL</span><i></i></a>
 </header>
@@ -254,7 +254,7 @@ p{margin:0 0 14px;max-width:62ch}
 <main>
 <style>
 main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
-@media (min-aspect-ratio:9/10) and (min-height:501px){.mobstory,#feast,#cause{display:none}}
+@media (min-aspect-ratio:9/10) and (min-height:501px){.mobstory,#feast,#cause,#tickets{display:none}}
 </style>
 
 <style>
@@ -693,7 +693,8 @@ function showTier(i){
   $('mkp').innerHTML=t.perks.map(p=>`<li>${p}</li>`).join(''); $('mkl').textContent=t.lim||'';
   const b=$('mkb'); b.textContent=TICKETS_URL?(i===4?'Give':'Get this ticket'):'See this ticket'; b.dataset.i=i;
 }
-function jumpTier(i){ const t=document.querySelectorAll('#tiers .tier')[i]; if(!t) return;
+function jumpTier(i){ const t=document.querySelectorAll('#tiers .tier')[i];
+  if(!t||!t.offsetParent){ say(`${tiers[i].name} it is. Tickets open January 11, and you'll be the first to know.`); return; }   // laptops: the mask wall is the ticket picker
   t.scrollIntoView({behavior:'smooth',block:'center'}); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }
 let mkSel=-1;
 mkset.addEventListener('pointerover',e=>{ const b=e.target.closest('.mk'); if(b&&e.pointerType==='mouse') showTier(+b.dataset.i); });
@@ -805,6 +806,9 @@ addEventListener('touchmove',e=>{
   if(!tUsed && Math.abs(dy)>24){ tUsed=true; ask(dy>0?1:-1); }
 },{passive:false});
 cue.addEventListener('click',e=>{ if(land()){ e.preventDefault(); ask(1); } });
+// Join the Krewe on laptops: go to the mask wall to pick a tier (the ticket cards only show on phones)
+$('join1').addEventListener('click',e=>{ if(!land()) return; e.preventDefault(); if(!marchDone){vm.pause();finishMarch();} arrive(4); });
+$('join2').addEventListener('click',e=>{ if(!land()) return; e.preventDefault(); if(!mv&&stop===5) go(4,-1); else arrive(4); });
 // jumping down the page any other way (a link, the scrollbar) lands on the finale
 addEventListener('scroll',()=>{ if(land() && scrollY>2 && !atEnd()){ if(!marchDone){vm.pause();finishMarch();} arrive(LAST); } },{passive:true});
 // sit the call to action just under The Feast Before the Fast, centered on the lettering
