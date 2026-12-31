@@ -3,6 +3,6 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/krewe", "destination": "/krewe/index.html" },
-    { "source": "/:file(krewe-march\\.mp4|krewe-scrub\\.mp4|krewe-scrub-fwd\\.mp4|krewe-scrub-rev\\.mp4|krewe-scrub2\\.mp4|krewe-scrub2-fwd\\.mp4|krewe-scrub2-rev\\.mp4|krewe-atelier-loop\\.mp4|krewe-fitting-loop\\.mp4|fitting\\.jpg|garden\\.jpg|krewe-tee\\.webp|street\\.jpg|masks\\.jpg|krewe-og\\.jpg|finale\\.jpg|krewe-masks-loop\\.mp4|krewe-scrub5-fwd\\.mp4|krewe-scrub5-rev\\.mp4|krewe-street-loop\\.mp4|krewe-scrub4-fwd\\.mp4|krewe-scrub4-rev\\.mp4|krewe-garden-loop\\.mp4|krewe-scrub3-fwd\\.mp4|krewe-scrub3-rev\\.mp4|march-poster\\.jpg|wide\\.jpg|wide-ext\\.jpg|tall\\.jpg|tall-ext\\.jpg|lettering-crop\\.webp|atelier\\.jpg|wall\\.jpg|velvet\\.jpg|logo\\.png)", "destination": "/krewe/:file" }
+    { "source": "/:file(krewe-march\\.mp4|krewe-scrub\\.mp4|krewe-scrub-fwd\\.mp4|krewe-scrub-rev\\.mp4|krewe-scrub2\\.mp4|krewe-scrub2-fwd\\.mp4|krewe-scrub2-rev\\.mp4|krewe-atelier-loop\\.mp4|krewe-fitting-loop\\.mp4|fitting\\.jpg|garden\\.jpg|krewe-tee\\.webp|krewe-de-30\\.ics|street\\.jpg|masks\\.jpg|krewe-og\\.jpg|finale\\.jpg|krewe-masks-loop\\.mp4|krewe-scrub5-fwd\\.mp4|krewe-scrub5-rev\\.mp4|krewe-street-loop\\.mp4|krewe-scrub4-fwd\\.mp4|krewe-scrub4-rev\\.mp4|krewe-garden-loop\\.mp4|krewe-scrub3-fwd\\.mp4|krewe-scrub3-rev\\.mp4|march-poster\\.jpg|wide\\.jpg|wide-ext\\.jpg|tall\\.jpg|tall-ext\\.jpg|lettering-crop\\.webp|atelier\\.jpg|wall\\.jpg|velvet\\.jpg|logo\\.png)", "destination": "/krewe/:file" }
   ]
 }

@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Atlas Creative Studios//Krewe de 30//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:krewe-de-30-2027@theatlasstudios.com
+DTSTAMP:20261231T180000Z
+DTSTART:20270207T010000Z
+DTEND:20270207T050000Z
+SUMMARY:Krewe de 30 · The Feast Before the Fast
+LOCATION:Atlanta (venue announced January 11)
+DESCRIPTION:Avery turns 30. So does Agape. Cocktail attire in krewe colors: plum\, gold\, emerald. Net proceeds benefit Agape Youth & Family Center. Tickets and details: https://theatlasstudios.com/krewe
+URL:https://theatlasstudios.com/krewe
+END:VEVENT
+END:VCALENDAR

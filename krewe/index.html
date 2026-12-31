@@ -341,6 +341,36 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
   <p class="note">Tickets open January 11. Tickets are not tax deductible. Net proceeds benefit Agape Youth &amp; Family Center.</p>
 </section>
 
+<style>
+#first[hidden]{display:none}
+#first p.lede{font-size:17px;color:var(--soft);margin:0 0 22px}
+.firstf{display:flex;flex-wrap:wrap;gap:12px;align-items:center;max-width:760px}
+.firstf input{flex:1 1 200px;min-height:50px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:light-dark(rgba(255,255,255,.7),rgba(0,0,0,.25));color:var(--ink);font:500 15px Montserrat,sans-serif}
+.firstf input:focus{outline:2px solid var(--gold);outline-offset:2px}
+.firstf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fstatus{min-height:1.6em;margin:12px 0 0;font-size:15px;color:var(--plum);font-weight:600}
+.saveit{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:26px}
+.btn.ghost{background:transparent;color:var(--plum);box-shadow:inset 0 0 0 1.5px var(--plum)}
+.saveit a.tl{font:600 14px Montserrat,sans-serif;color:var(--plum);letter-spacing:.04em}
+</style>
+<section id="first" class="plaster">
+  <h2>Be First in Line</h2>
+  <p class="sub">Tickets open <em>January 11</em></p>
+  <p class="lede">Leave your email and we'll send you the ticket link the moment sales open.</p>
+  <form class="firstf" id="firstform" novalidate>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input name="name" placeholder="Your name" autocomplete="name" aria-label="Your name">
+    <input type="email" name="email" required placeholder="Your email" autocomplete="email" aria-label="Your email">
+    <button class="btn" type="submit">Get first access</button>
+  </form>
+  <p class="fstatus" id="fstatus" aria-live="polite"></p>
+  <div class="saveit">
+    <a class="btn ghost" href="krewe-de-30.ics" download>Add to calendar</a>
+    <a class="tl" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Krewe%20de%2030%20%C2%B7%20The%20Feast%20Before%20the%20Fast&amp;dates=20270207T010000Z/20270207T050000Z&amp;details=Avery%20turns%2030.%20So%20does%20Agape.%20Tickets%20and%20details%3A%20https%3A%2F%2Ftheatlasstudios.com%2Fkrewe&amp;location=Atlanta%20(venue%20announced%20January%2011)" target="_blank" rel="noopener">or Google Calendar</a>
+    <button class="btn ghost share" type="button">Share with your krewe</button>
+  </div>
+</section>
+
 <section id="tee" class="velvet" hidden>
   <h2>The Tee</h2>
   <p class="sub">Made for <em>the night</em></p>
@@ -483,7 +513,7 @@ details p{color:var(--soft)}
   <details><summary>Where does the money go?</summary><p>Ticket sales cover the night's costs, and all net proceeds benefit Agape Youth &amp; Family Center. Avery keeps nothing.</p></details>
   <details><summary>Is there food and drink?</summary><p>Yes. Food and drinks will be available to purchase at the Feast.</p></details>
   <details><summary>Where do I park?</summary><p>Parking details will be shared once the venue is announced.</p></details>
-  <details><summary>Can I bring a guest?</summary><p>Every guest needs their own ticket to enter, so plus ones aren't included. Send them this page so they can join the krewe.</p></details>
+  <details><summary>Can I bring a guest?</summary><p>Every guest needs their own ticket to enter, so plus ones aren't included. Send them this page so they can join the krewe. <a href="#" class="share" style="color:var(--plum)">Share it</a>.</p></details>
   <details><summary>Are tickets tax deductible?</summary><p>No. Tickets buy entry to a party. To make a tax deductible gift, use Give directly to Agape in The Strand section above.</p></details>
   <details><summary>I can't make it. Can I still help?</summary><p>Yes. Choose The Gift, from $30, or give directly to Agape, and your gift joins the strand.</p></details>
   <details><summary>Can I transfer my ticket?</summary><p>Yes, tickets can be passed to a friend. Tickets are not refundable.</p></details>
@@ -502,6 +532,7 @@ footer a{color:#d8cbbf}
   <p style="font-style:italic;font-weight:600;color:var(--vgold)">SUIT UP SO SOMEBODY ELSE CAN</p>
   <p>AN ATLAS CREATIVE STUDIOS PRODUCTION</p>
   <p style="letter-spacing:.06em"><a href="https://theatlasstudios.com">theatlasstudios.com</a></p>
+  <p style="margin-top:18px"><button class="btn gold share" type="button">Share with your krewe</button></p>
 </footer>
 </main>
 
@@ -612,6 +643,33 @@ count(); setInterval(count,1000);
 const toast=document.getElementById('toast'); let tt;
 function say(msg){toast.textContent=msg;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3600);}
 
+// first access: saves the email to the Atlas list and emails Avery a copy (the same setup as the main site's Get on the list)
+const LIST_URL='https://soxugpgcopfrsddbdyrj.supabase.co', LIST_KEY='sb_publishable_sHBEvTtINn2CS-Ur5HY3qw_9_AiO2_l', NOTIFY_KEY='6acd182d-d2c8-47f4-8356-9053835bff40';
+const first=document.getElementById('first');
+if(TICKETS_URL) first.hidden=true;   // once tickets are on sale, the ticket buttons do the job
+function toFirst(){ if(!first.hidden) setTimeout(()=>first.scrollIntoView({behavior:'smooth',block:'center'}),400); }
+document.getElementById('firstform').addEventListener('submit',async e=>{
+  e.preventDefault(); const f=e.currentTarget, st=document.getElementById('fstatus'), btn=f.querySelector('button');
+  const data=Object.fromEntries(new FormData(f).entries()); if(data.website) return;
+  const email=(data.email||'').trim(), name=(data.name||'').trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ st.textContent='Please enter a valid email.'; return; }
+  btn.disabled=true; st.textContent='Saving your spot...';
+  let ok=false, dup=false;
+  try{ const r=await fetch(LIST_URL+'/rest/v1/subscribers',{method:'POST',headers:{apikey:LIST_KEY,Authorization:'Bearer '+LIST_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({email})});
+    ok=r.ok; dup=r.status===409; }catch(err){}
+  try{ await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+    body:JSON.stringify({access_key:NOTIFY_KEY,subject:'Krewe de 30 first access: '+(name||email),from_name:'Krewe de 30 page',name,email,replyto:email,list:'Krewe de 30 first access'})}); ok=true; }catch(err){}
+  btn.disabled=false;
+  if(ok||dup){ f.reset(); st.textContent=dup?"You're already on the list. See you January 11.":"You're on the list. The ticket link comes to you first on January 11."; }
+  else st.textContent='Something went wrong. Please try again.';
+});
+// share with your krewe
+document.addEventListener('click',async e=>{ const b=e.target.closest('.share'); if(!b) return; e.preventDefault();
+  const data={title:'Krewe de 30 · The Feast Before the Fast',text:'Avery turns 30. So does Agape. Join the Krewe on February 6 in Atlanta.',url:'https://theatlasstudios.com/krewe'};
+  try{ if(navigator.share){ await navigator.share(data); return; } }catch(err){ if(err&&err.name==='AbortError') return; }
+  try{ await navigator.clipboard.writeText(data.url); say('Link copied. Send it to your krewe.'); }catch(err){ say(data.url); }
+});
+
 // the throw
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tc=document.getElementById('throw'), tx=tc.getContext('2d');
@@ -644,7 +702,7 @@ document.getElementById('tiers').addEventListener('click',e=>{
   const r=b.getBoundingClientRect(); throwBeads(r.left+r.width/2,r.top);
   const t=tiers[+b.dataset.i];
   if(TICKETS_URL)setTimeout(()=>{location.href=TICKETS_URL;},700);
-  else say(`${t.name} it is. Tickets open January 11, and you'll be the first to know.`);
+  else { say(`${t.name} it is. Tickets open January 11. Get first access below.`); toFirst(); }
 });
 
 
@@ -691,10 +749,10 @@ function showTier(i){
   const t=tiers[i]; mkdef.hidden=true; mkinfo.hidden=false;
   $('mkk').textContent=t.price.toUpperCase(); $('mkn').textContent=t.name;
   $('mkp').innerHTML=t.perks.map(p=>`<li>${p}</li>`).join(''); $('mkl').textContent=t.lim||'';
-  const b=$('mkb'); b.textContent=TICKETS_URL?(i===4?'Give':'Get this ticket'):'See this ticket'; b.dataset.i=i;
+  const b=$('mkb'); b.textContent=TICKETS_URL?(i===4?'Give':'Get this ticket'):'Get first access'; b.dataset.i=i;
 }
 function jumpTier(i){ const t=document.querySelectorAll('#tiers .tier')[i];
-  if(!t||!t.offsetParent){ say(`${tiers[i].name} it is. Tickets open January 11, and you'll be the first to know.`); return; }   // laptops: the mask wall is the ticket picker
+  if(!t||!t.offsetParent){ say(`${tiers[i].name} it is. Tickets open January 11. Get first access below.`); toFirst(); return; }   // laptops: the mask wall is the ticket picker
   t.scrollIntoView({behavior:'smooth',block:'center'}); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }
 let mkSel=-1;
 mkset.addEventListener('pointerover',e=>{ const b=e.target.closest('.mk'); if(b&&e.pointerType==='mouse') showTier(+b.dataset.i); });
@@ -704,17 +762,21 @@ mkset.addEventListener('click',e=>{ const b=e.target.closest('.mk'); if(!b) retu
 mkset.addEventListener('focusin',e=>{ const b=e.target.closest('.mk'); if(b) showTier(+b.dataset.i); });
 $('mkb').addEventListener('click',e=>{ e.preventDefault(); const i=+e.currentTarget.dataset.i;
   if(TICKETS_URL){ location.href=TICKETS_URL; } else jumpTier(i); });
-const D=[5,6,13.75,12.42,4.33];
-function loadMoves(){ if(land() && !F[0].src){ F.forEach((v,i)=>{v.src=FWD[i];v.load();}); R.forEach((v,i)=>{v.src=REV[i];v.load();}); } }
+const D=[6.75,9.54,15.38,13.17,3.58];
+// load each move only when it's about to be needed: the next move forward and the one back
+function want(v,src){ if(!v.getAttribute('src')){ v.src=src; v.load(); } }
+function prep(s){ if(!land()) return; if(s<F.length) want(F[s],FWD[s]); if(s>0) want(R[s-1],REV[s-1]); }
+function loadMoves(){ if(land()) prep(stop); }
 loadMoves();
 F.forEach((v,i)=>v.addEventListener('loadedmetadata',()=>{D[i]=v.duration||D[i];}));
+R.forEach((v,i)=>v.addEventListener('loadedmetadata',()=>{D[i]=v.duration||D[i];}));
 function loopOn(v,src,on){ if(!src)return; if(on){ if(!v.src)v.src=src; v.play().then(()=>v.classList.add('on')).catch(()=>{}); } else { v.classList.remove('on'); v.pause(); } }
 function showVid(v){ ALLV.forEach(x=>x.classList.toggle('on',x===v)); }
 const atEnd=()=>!mv && stop===LAST;
 function ui(){
   const st=!mv&&stop===0;
   call.classList.toggle('on',marchDone&&st);
-  cue.classList.toggle('on',marchDone&&st);
+  cue.classList.toggle('on',marchDone&&!mv&&stop<LAST);   // a scroll hint at every scene, not just the first
   corners.style.opacity=mv?0:1;
   storyx.classList.toggle('on',(!mv&&stop===1)||early===1);
   causex.classList.toggle('on',(!mv&&stop===2)||early===2);
@@ -737,14 +799,15 @@ function arrive(s,keep){
   if(s===4){ fit.classList.add('on'); gdn.classList.add('on'); msk.classList.add('on'); showVid(keep===F[3]||keep===R[4]?keep:null); }
   if(s===5){ fit.classList.add('on'); gdn.classList.add('on'); msk.classList.add('on'); fin.classList.add('on'); showVid(keep===F[4]?keep:null); }   // keep the walk showing under the courtyard painting while it fades in
   loopOn(vl,ATELIER_LOOP,s===1); loopOn(vf,FITTING_LOOP,s===2); loopOn(vg,GARDEN_LOOP,s===3); loopOn(vmk,MASKS_LOOP,s===4);
-  ui();
+  prep(s); ui();
 }
 function go(i,dir){
   if(!marchDone){ vm.pause(); finishMarch(); }
-  if(reduceMotion || !F[0].src){ arrive(dir>0?i+1:i); return; }
+  if(reduceMotion || !land()){ arrive(dir>0?i+1:i); return; }
   const d=D[i], fresh=!mv;
   const p = mv&&mv.i===i ? (mv.dir>0 ? F[i].currentTime : d-R[i].currentTime) : (dir>0?0:d);
   const v = dir>0?F[i]:R[i], t = dir>0?p:d-p;
+  want(v,dir>0?FWD[i]:REV[i]); prep(dir>0?i+1:i);   // start loading what comes after this move
   ALLV.forEach(x=>{ if(x!==v) x.pause(); });
   mv={i,dir}; early=null; ui();
   const my=++tok;
@@ -764,8 +827,10 @@ function go(i,dir){
     if(i===4 && dir>0){ loopOn(vmk,MASKS_LOOP,false); }
     v.play().catch(()=>{ if(my===tok) arrive(dir>0?i+1:i); });
   };
-  if(v.readyState>=2 && Math.abs(v.currentTime-t)<0.04) start();
-  else { v.addEventListener('seeked',start,{once:true}); v.currentTime=Math.min(Math.max(t,0),d-0.02); }
+  const seekStart=()=>{ if(my!==tok) return;
+    if(v.readyState>=2 && Math.abs(v.currentTime-t)<0.04) start();
+    else { v.addEventListener('seeked',start,{once:true}); v.currentTime=Math.min(Math.max(t,0),(v.duration||d)-0.02); } };
+  if(v.readyState>=1) seekStart(); else v.addEventListener('loadedmetadata',seekStart,{once:true});
 }
 F.forEach((v,i)=>v.addEventListener('timeupdate',()=>{ if(mv&&mv.i===i&&mv.dir>0&&early!==i+1&&v.currentTime>=REVEAL[i]){ early=i+1; ui(); } }));
 F.forEach((v,i)=>v.addEventListener('ended',()=>{ if(mv&&mv.i===i&&mv.dir>0) arrive(i+1,v); }));
