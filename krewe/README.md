@@ -20,6 +20,11 @@ Put this whole folder on the site so it is served at **theatlasstudios.com/krewe
 | `RAISED` | Dollars raised or committed, shown on the bead tracker |
 | `GOAL`, `STRETCH` | 5000 and 10000 |
 | `ATELIER_LOOP` | The atelier loop video (clip 5), krewe-atelier-loop.mp4 |
+| `RAISED_SHEET_URL` | Live total. Publish a Google Sheet to the web as CSV and paste the link; the page reads the first number in it every minute and the strand fills to match. Leave empty to use `RAISED` |
+| `AGAPE_DONATE_URL` | Agape's direct giving link. Turns on the Give directly to Agape button |
+| `TEE_IMAGE` | The tee mockup file name, e.g. `krewe-tee.jpg`. Shows the tee under the ticket cards |
+| `FOUNDING` | Founding Krewe names, shown as beads with a count out of 30 |
+| `PARTNERS` | Partner logos for the thank you strip, e.g. `{name:'Aguasol', logo:'partner-aguasol.png', url:'https://...'}`. Hidden while empty |
 
 ## How the opening works
 
@@ -58,6 +63,7 @@ Screens close to square or wider get this scene. Phone shaped screens currently 
 | krewe-masks-loop.mp4 | Mask wall loop (feathers and ribbon stir, lanterns flicker) |
 | krewe-scrub5-fwd.mp4, krewe-scrub5-rev.mp4 | Move 5, one scroll: Avery walks in wearing a gold half mask, turns and smirks (about 3.6 s) |
 | finale.jpg | Final pose painting, Avery beside the mask wall |
+| krewe-og.jpg | Link preview image (1200 x 630), used by `og:image` and `twitter:image` at https://theatlasstudios.com/krewe/krewe-og.jpg |
 
 ## Changes made on the live site (keep these in future versions)
 
@@ -77,3 +83,4 @@ The live `index.html` at theatlasstudios.com/krewe has these edits on top of thi
 12. **Moves 4 and 5, the mask wall and the finale (added Dec 31, 2026).** Two stops after the courtyard. Stop 4, the mask wall: `masks.jpg` with `krewe-masks-loop.mp4`, the tier names and prices printed on the brass plaques as live text (`.pq`), and a clickable area over each mask (`.mk`). Hovering a mask (or tapping it on touch) fills the panel on the left wall (`#maskx`) with that tier's price, name, perks and a button; a second tap, or the button, scrolls to that tier's card in Join the Krewe and flashes it. The panel reads the same `tiers` list as the cards, so a perk change shows in both, but a new name or price must also be changed in the two `.pq` and `aria-label` spots. Stop 5, the finale: `finale.jpg` after `krewe-scrub5-fwd.mp4`, and "The Feast Before the Fast" (`#title2`, the same `lettering-crop.webp` and brush mask as the opening) brushes onto the wall above the masks. `LAST=5`, so jumping down the page lands on the finale. `REVEAL[3]=10.1`, `REVEAL[4]=3.2`. Both moves keep the handoff: the move stays under the painting while it fades in, going forward and back. Nothing in moves 1 to 3 or the courtyard changed.
 13. **Mask wall fixes (Dec 31).** Hidden copy overlays no longer catch the mouse (`.storyx:not(.on){pointer-events:none}`), so hovering works on every mask, The Krewe and The Court included. Plaque text is larger and bolder (`.pq b` 0.78cqw, `.pq em` 0.56cqw bold) and the panel text is larger. The panel fades in at `REVEAL[3]=9.8` s; the plaque names appear when the camera settles on the wall and stay on through the finale walk-in and the finale (clicks only work at the mask wall). The courtyard copy now fades in at `REVEAL[2]=10.0` s.
 14. **Fluidity pass (Dec 31).** Near-still tails trimmed: the settle into the atelier (move 1, now 6.8 s), the boy at the mirror (move 2, now 9.5 s) and the last beat of the finale walk-in (move 5, now 3.6 s). Move 4's ending was a quick dissolve between two framings that didn't line up (it ghosted and lurched); it's replaced by a real eased zoom from the wide view that lands exactly on `masks.jpg`, starting at the camera's incoming speed. The guests leaving play a little slower (motion-interpolated) so they walk closer to natural pace. Loops fade in over 1 s (the mask loop is slightly softer than its painting). A move that starts from a scene mid-loop dissolves in over 0.35 s so the loop's pose doesn't pop. The mask panel sits 96 px higher with a larger price.
+15. **Page sections (Dec 31).** Link preview tags (`og:image`, `twitter:card` and a page description) pointing to `krewe-og.jpg`. The Plan now shows on laptops too, right after The Strand. The Strand has a live total (`RAISED_SHEET_URL`, refreshed every minute, with a LIVE dot when connected) and a Give directly to Agape button (`AGAPE_DONATE_URL`; shows "link coming soon" until set). New sections: the tee under the ticket cards (`TEE_IMAGE`, hidden until set), The Founding Krewe after The Plan (`FOUNDING`), and a partner thank you strip at the top of Partner with Us (`PARTNERS`, hidden until set). New FAQ answers: food and drinks for purchase, parking with the venue, no plus ones.

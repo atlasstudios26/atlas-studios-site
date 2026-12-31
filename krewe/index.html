@@ -4,9 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Krewe de 30</title>
-<meta name="claude:search" content="Event website for Krewe de 30, a Mardi Gras themed 30th birthday benefit on February 6, 2027 in Atlanta. Visitors read the story, choose a ticket tier shown as New Orleans street signs, watch a glowing bead strand fundraising tracker, follow a seven step plan on a strand of beads and see sponsorship options. Warm impasto oil painting of a French Quarter lamppost paired with dark plum velvet sections, gold accents and wide spaced serif titles, like an editorial event poster.">
+<meta name="claude:search" content="Event website for Krewe de 30, a Mardi Gras themed 30th birthday benefit on February 6, 2027 in Atlanta. Visitors scroll through painted scenes from a parade to a tailor's atelier, a fitting room and a courtyard, pick a ticket tier from a wall of Mardi Gras masks, watch a live bead strand fundraising tracker, follow a seven step plan on a strand of beads and see sponsorship options. Warm impasto oil painting of a French Quarter lamppost paired with dark plum velvet sections, gold accents and wide spaced serif titles, like an editorial event poster.">
 <meta property="og:title" content="Krewe de 30 · The Feast Before the Fast">
 <meta property="og:description" content="Saturday, February 6, 2027 · Atlanta. Suit up so somebody else can.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://theatlasstudios.com/krewe">
+<meta property="og:image" content="https://theatlasstudios.com/krewe/krewe-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Painting of a New Orleans second line parade passing a lamppost, with The Feast Before the Fast lettered on the wall">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Krewe de 30 · The Feast Before the Fast">
+<meta name="twitter:description" content="Saturday, February 6, 2027 · Atlanta. Suit up so somebody else can.">
+<meta name="twitter:image" content="https://theatlasstudios.com/krewe/krewe-og.jpg">
+<meta name="description" content="Krewe de 30: The Feast Before the Fast. A Mardi Gras benefit for Agape Youth & Family Center on Saturday, February 6, 2027 in Atlanta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -236,7 +247,7 @@ p{margin:0 0 14px;max-width:62ch}
 <main>
 <style>
 main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
-@media (min-aspect-ratio:9/10){.mobstory,#feast,#plan,#cause{display:none}}
+@media (min-aspect-ratio:9/10){.mobstory,#feast,#cause{display:none}}
 </style>
 
 <style>
@@ -305,11 +316,21 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);background:#1d1018;color:#f3ece2;border:1px solid #47293f;border-radius:14px;padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .35s;z-index:20;max-width:min(92vw,420px);font-size:15px}
 .toast.on{transform:translate(-50%,0)}
 #throw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:19}
+.tee{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:28px;align-items:center;margin-top:44px}
+.tee[hidden]{display:none}
+.tee img{width:100%;border-radius:14px;box-shadow:0 14px 30px rgba(40,15,30,.18)}
+.k2{font:700 13px Montserrat;letter-spacing:.22em;color:var(--gold);margin:0 0 8px}
+.teet{font:500 clamp(20px,2.2vw,28px)/1.3 "Cormorant Garamond",serif;color:var(--plum)}
+@media(max-width:700px){.tee{grid-template-columns:1fr}}
 </style>
 <section id="tickets" class="plaster">
   <h2>Join the Krewe</h2>
   <p class="sub">Every ticket is <em>the gift</em></p>
   <div class="tiers" id="tiers"></div>
+  <div class="tee" id="tee" hidden>
+    <img id="teeimg" alt="The Krewe de 30 tee">
+    <div><p class="k2">THE KREWE DE 30 TEE</p><p class="teet">Included with The Court and every tier above it.</p></div>
+  </div>
   <p class="note">Tickets open January 11. Tickets are not tax deductible. Net proceeds benefit Agape Youth &amp; Family Center.</p>
 </section>
 
@@ -324,6 +345,11 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
 .bead.mark{outline:2px solid var(--vgold);outline-offset:3px}
 @media(max-width:600px){.bead{width:calc((100% - 24*6px)/25)}}
 .legend{display:flex;justify-content:space-between;font:500 12px Montserrat;letter-spacing:.14em;color:#cdbfb3}
+.live{display:inline-flex;align-items:center;gap:6px;margin-right:10px;font:700 11px Montserrat;letter-spacing:.18em;color:#e0b45e}
+.live[hidden]{display:none}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#e0b45e;box-shadow:0 0 8px #e0b45e;animation:flick 2s infinite}
+.give{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:22px}
+.give .btn[aria-disabled=true]{opacity:.55;cursor:default}
 </style>
 <section id="tracker" class="velvet">
   <h2>The Strand</h2>
@@ -331,8 +357,13 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
   <div class="raised"><b id="raised">$0</b><span id="of">OF $10,000</span></div>
   <div class="strand" id="strand" aria-hidden="true"></div>
   <div class="legend"><span>$0</span><span>$5,000 GOAL</span><span>$10,000 STRETCH</span></div>
-  <p class="note" style="color:#cdbfb3">Gold beads light up as tickets and gifts come in. The same strand glows on screen the night of the Feast. Shown: commitments so far.</p>
+  <p class="note" style="color:#cdbfb3"><span class="live" id="live" hidden>LIVE</span>Gold beads light up as tickets and gifts come in. The same strand glows on screen the night of the Feast.</p>
+  <div class="give">
+    <a class="btn gold" id="give" href="#" aria-disabled="true">Give directly to Agape</a>
+    <p class="note" id="givenote" style="color:#cdbfb3;margin:0">Direct, tax deductible gifts go straight to Agape Youth &amp; Family Center. Link coming soon.</p>
+  </div>
 </section>
+
 
 <style>
 .plan{position:relative;margin-top:38px}
@@ -365,6 +396,20 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
   <div class="plan"><ol id="steps"></ol></div>
   <div class="visrow"><p class="vis">◆ SPONSOR VISIBILITY</p><i class="logo" aria-hidden="true"></i></div>
 </section>
+<style>
+.fk{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 22px}
+.fk span{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:light-dark(rgba(255,255,255,.55),rgba(0,0,0,.25));border:1px solid var(--line);font:600 15px Montserrat;color:var(--plum)}
+.fk span::before{content:"";width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#d9ad55 45%,#8a5e17)}
+.fkc{font:700 13px Montserrat;letter-spacing:.2em;color:var(--gold);margin:0 0 6px}
+</style>
+<section id="founding" class="plaster">
+  <h2>The Founding Krewe</h2>
+  <p class="sub">The first thirty <em>beads</em> on the strand</p>
+  <p class="fkc" id="fkc"></p>
+  <div class="fk" id="fk"></div>
+  <p id="fke">Thirty friends, $100 each, before the doors open. Be one of the first.</p>
+  <a class="btn" href="mailto:averyjordanj@gmail.com?subject=Join%20the%20Founding%20Krewe">Join the Founding Krewe</a>
+</section>
 
 <style>
 .cause{display:grid;gap:30px 56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
@@ -387,8 +432,17 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
 .pkg b{display:block;font:600 26px/1.1 "Cormorant Garamond",serif;color:var(--plum)}
 .pkg em{display:block;font:600 14px Montserrat;font-style:normal;color:var(--gold);letter-spacing:.1em;margin:4px 0 12px}
 .pkg ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}
+.thanks{margin-bottom:56px}.thanks[hidden]{display:none}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:28px 44px;margin-top:14px}
+.logos a,.logos span{display:flex;align-items:center;height:64px}
+.logos img{max-height:64px;max-width:180px;object-fit:contain}
+.logos span b{font:600 22px "Cormorant Garamond",serif;color:var(--plum)}
 </style>
 <section id="partners" class="plaster">
+  <div class="thanks" id="thanks" hidden>
+    <p class="k2">THANK YOU TO OUR PARTNERS</p>
+    <div class="logos" id="logos"></div>
+  </div>
   <h2>Partner with Us</h2>
   <p class="sub">Put your brand <em>in the room</em></p>
   <div class="pkgs" id="pkgs"></div>
@@ -411,8 +465,11 @@ details p{color:var(--soft)}
   <details><summary>Where is it?</summary><p>In Atlanta. The venue is announced when tickets open on January 11.</p></details>
   <details><summary>What should I wear?</summary><p>Cocktail attire in krewe colors: plum, gold and emerald. Velvet and a little sparkle are welcome, and so are shoes you can dance in.</p></details>
   <details><summary>Where does the money go?</summary><p>Ticket sales cover the night's costs, and all net proceeds benefit Agape Youth &amp; Family Center. Avery keeps nothing.</p></details>
-  <details><summary>Are tickets tax deductible?</summary><p>No. Tickets buy entry to a party. To make a tax deductible gift, give directly to Agape; the link is coming soon.</p></details>
-  <details><summary>I can't make it. Can I still help?</summary><p>Yes. Choose The Gift, from $30, and your gift joins the strand.</p></details>
+  <details><summary>Is there food and drink?</summary><p>Yes. Food and drinks will be available to purchase at the Feast.</p></details>
+  <details><summary>Where do I park?</summary><p>Parking details will be shared once the venue is announced.</p></details>
+  <details><summary>Can I bring a guest?</summary><p>Every guest needs their own ticket to enter, so plus ones aren't included. Send them this page so they can join the krewe.</p></details>
+  <details><summary>Are tickets tax deductible?</summary><p>No. Tickets buy entry to a party. To make a tax deductible gift, use Give directly to Agape in The Strand section above.</p></details>
+  <details><summary>I can't make it. Can I still help?</summary><p>Yes. Choose The Gift, from $30, or give directly to Agape, and your gift joins the strand.</p></details>
   <details><summary>Can I transfer my ticket?</summary><p>Yes, tickets can be passed to a friend. Tickets are not refundable.</p></details>
 </section>
 
@@ -439,7 +496,12 @@ footer a{color:#d8cbbf}
 {
 // ===== Settings to update =====
 const TICKETS_URL = '';        // Ticket Tailor link, once tickets open
-const RAISED = 1000;           // dollars raised or committed so far
+const RAISED = 1000;           // dollars raised or committed so far (used until RAISED_SHEET_URL is set)
+const RAISED_SHEET_URL = '';   // live total: a Google Sheet published as CSV; the first number in it is the total
+const AGAPE_DONATE_URL = '';   // Agape's direct giving link
+const TEE_IMAGE = '';          // the tee mockup, e.g. 'krewe-tee.jpg'
+const FOUNDING = [];           // Founding Krewe names, e.g. ['Jane Smith','The Brown Family']
+const PARTNERS = [];           // partner logos, e.g. [{name:'Aguasol', logo:'partner-aguasol.png', url:'https://...'}]
 const GOAL = 5000, STRETCH = 10000;
 const PARTY = new Date('2027-02-06T20:00:00-05:00');
 
@@ -485,18 +547,41 @@ strand.innerHTML=Array.from({length:STRETCH/200},(_,i)=>`<i class="bead${i===GOA
 const beads=[...strand.children];
 const fmt=n=>'$'+n.toLocaleString('en-US');
 const raisedEl=document.getElementById('raised');
-let filled=false;
+let filled=false, total=RAISED, shown=0;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!filled){filled=true;fill();}}),{threshold:.35});
 io.observe(strand);
-function fill(){
-  const n=Math.floor(RAISED/200); let i=0; const start=performance.now();
-  const tick=()=>{
-    if(i<n){const b=beads[i];b.classList.add('on');if(i%7===3)b.classList.add('p');else if(i%7===5)b.classList.add('e');i++;}
-    const k=Math.min(1,(performance.now()-start)/1200);
-    raisedEl.textContent=fmt(Math.round(RAISED*k/10)*10);
-    if(i<n||k<1)requestAnimationFrame(tick); else raisedEl.textContent=fmt(RAISED);
-  };tick();
+function paintBeads(amount){ const n=Math.min(beads.length,Math.floor(amount/200));
+  beads.forEach((b,i)=>{ const on=i<n; b.classList.toggle('on',on); b.classList.toggle('p',on&&i%7===3); b.classList.toggle('e',on&&i%7===5); }); }
+function fill(){   // counts up from what is showing to the current total
+  const from=shown, to=total, start=performance.now();
+  const tick=()=>{ const k=Math.min(1,(performance.now()-start)/1200), e=1-Math.pow(1-k,3), v=from+(to-from)*e;
+    paintBeads(v); raisedEl.textContent=fmt(Math.round(v/10)*10);
+    if(k<1)requestAnimationFrame(tick); else { shown=to; raisedEl.textContent=fmt(to); } };
+  tick();
 }
+async function pullTotal(){
+  if(!RAISED_SHEET_URL) return;
+  try{ const r=await fetch(RAISED_SHEET_URL+(RAISED_SHEET_URL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});
+    const m=(await r.text()).replace(/[$,"]/g,'').match(/\d+(\.\d+)?/); if(!m) return;
+    const v=Math.round(parseFloat(m[0])); document.getElementById('live').hidden=false;
+    if(v!==total){ total=v; if(filled) fill(); } }catch(e){}
+}
+pullTotal(); setInterval(pullTotal,60000);
+// give directly to Agape
+const give=document.getElementById('give');
+if(AGAPE_DONATE_URL){ give.href=AGAPE_DONATE_URL; give.target='_blank'; give.rel='noopener'; give.removeAttribute('aria-disabled');
+  document.getElementById('givenote').textContent='Direct, tax deductible gifts go straight to Agape Youth & Family Center.'; }
+else give.addEventListener('click',e=>{ e.preventDefault(); say('The direct giving link is coming soon.'); });
+// the tee
+if(TEE_IMAGE){ document.getElementById('teeimg').src=TEE_IMAGE; document.getElementById('tee').hidden=false; }
+// the Founding Krewe
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('fk').innerHTML=FOUNDING.map(n=>`<span>${esc(n)}</span>`).join('');
+document.getElementById('fkc').textContent=`${Math.min(FOUNDING.length,30)} OF 30 FOUNDING MEMBERS`;
+if(FOUNDING.length) document.getElementById('fke').textContent=FOUNDING.length>=30?'The Founding Krewe is complete. Thank you.':`${30-FOUNDING.length} spots left at $100 each. Be part of the first strand.`;
+// partner logos
+if(PARTNERS.length){ document.getElementById('logos').innerHTML=PARTNERS.map(p=>{ const inner=p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}">`:`<b>${esc(p.name)}</b>`;
+  return p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a>`:`<span>${inner}</span>`; }).join(''); document.getElementById('thanks').hidden=false; }
 
 // countdown
 const cd=['d','h','m','s'].map(k=>[document.getElementById('cd-'+k),...document.querySelectorAll('.cd-'+k)].filter(Boolean));
