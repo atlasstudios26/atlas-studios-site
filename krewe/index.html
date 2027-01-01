@@ -1191,5 +1191,10 @@ function drift(t){
 if(!reduce)requestAnimationFrame(drift);
 }
 </script>
+<script>
+// size check: open /krewe?size to show the window and screen numbers (for troubleshooting layout)
+if(/[?&]size\b/.test(location.search)){const d=document.createElement('div');d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99999;background:#fff;color:#000;font:16px/1.6 monospace;padding:18px 22px;border:3px solid #5a2a52;border-radius:10px;white-space:pre';
+const f=()=>{const r=screen.availLeft||0,over=Math.max(0,(window.screenX+outerWidth)-(r+screen.availWidth)),under=Math.max(0,(window.screenY+outerHeight)-((screen.availTop||0)+screen.availHeight));d.textContent=`page area   ${innerWidth} x ${innerHeight}\nwindow      ${outerWidth} x ${outerHeight} at ${screenX}, ${screenY}\nscreen      ${screen.availWidth} x ${screen.availHeight}\nzoom/ratio  ${devicePixelRatio}\noff right   ${over}px\noff bottom  ${under}px\n${navigator.userAgent.match(/(Chrome|Safari|Firefox|Edg)\/[\d.]+/g)?.join(' ')||''}`};f();addEventListener('resize',f);setInterval(f,1000);document.body.appendChild(d)}
+</script>
 </body>
 </html>
