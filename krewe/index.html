@@ -376,26 +376,27 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
 /* the tee: its own velvet panel, the shirts are the hero */
 #tee[hidden]{display:none}
 #tee{overflow:hidden}
-.teestage{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));align-items:start;margin:clamp(10px,2vw,26px) 0 clamp(28px,4vw,48px)}
+.teestage{position:relative;left:50%;translate:-50% 0;width:min(1640px,calc(100vw - 48px),calc((100vh - 230px) * 1.9));display:grid;grid-template-columns:repeat(20,minmax(0,1fr));align-items:start;margin:clamp(10px,2vw,26px) 0 clamp(28px,4vw,48px)}
 .teestage figure{margin:0;position:relative}
 .teestage img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
 .teestage .tf{grid-column:1/11;grid-row:1;margin-top:11%;z-index:2}
 .teestage .tb{grid-column:10/21;grid-row:1;z-index:1}
 .teestage figcaption{margin-top:6px;text-align:center;font:700 11px Montserrat,sans-serif;letter-spacing:.32em;color:var(--vgold)}
-.teeinfo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,3.4vw,48px);align-items:start;border-top:1px solid rgba(217,173,85,.25);padding-top:clamp(22px,3vw,34px)}
+.teeinfo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(22px,3.4vw,48px);align-items:start;border-top:1px solid rgba(217,173,85,.25);padding-top:clamp(22px,3vw,34px)}
 #tee .k2{color:var(--vgold)}
 #tee .teed{font:400 clamp(16px,1.35vw,19px)/1.6 Montserrat,sans-serif;color:#e3d6cc;margin:0 0 14px}
 #tee .teet{font:italic 500 clamp(21px,2.1vw,28px)/1.3 "Cormorant Garamond",serif;color:var(--ivory);margin:0}
 .sizes ul{list-style:none;margin:4px 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .sizes li{min-width:48px;height:40px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(217,173,85,.55);border-radius:999px;font:600 13px Montserrat,sans-serif;letter-spacing:.08em;color:var(--ivory)}
 .sizes p.szn{font-size:14px;line-height:1.55;color:#d8cbbf;margin:0}
+.teedet:empty{display:none}
 .teedet{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .teedet figure{margin:0}
 .teedet img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;box-shadow:0 10px 22px rgba(0,0,0,.35)}
 .teedet figcaption{margin-top:6px;font:600 10px Montserrat,sans-serif;letter-spacing:.24em;color:#cdbfb3}
 #tee + #tracker{border-top:1px solid rgba(217,173,85,.22)}
 @media(max-width:900px){
- .teestage{display:flex;flex-direction:column;gap:22px;align-items:center}
+ .teestage{left:auto;translate:none;width:auto;display:flex;flex-direction:column;gap:22px;align-items:center}
  .teestage .tf,.teestage .tb{width:min(100%,560px);margin:0}
  .teeinfo{grid-template-columns:1fr}
 }
@@ -438,6 +439,22 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
 .plqcard[hidden]{display:none}
 .legend{display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font:500 12px Montserrat;letter-spacing:.14em;color:#cdbfb3}
 .legend span.hit{color:var(--vgold)}
+.livek{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:700 12px Montserrat,sans-serif;letter-spacing:.28em;color:var(--vgold)}
+.livek i{width:9px;height:9px;border-radius:50%;background:#7fe39a;box-shadow:0 0 0 0 rgba(127,227,154,.7);animation:livep 2s infinite}
+@keyframes livep{70%{box-shadow:0 0 0 9px rgba(127,227,154,0)}100%{box-shadow:0 0 0 0 rgba(127,227,154,0)}}
+@media (prefers-reduced-motion:reduce){.livek i{animation:none}}
+.livel{font:400 15px/1.55 Montserrat,sans-serif;color:#e3d6cc;margin:6px 0 4px;max-width:34em}
+/* laptops: the balcony fills the section beside the text, one screen tall */
+@media (min-aspect-ratio:9/10) and (min-height:501px) and (min-width:1000px){
+ #tracker{display:grid;grid-template-columns:minmax(300px,1fr) auto;grid-template-rows:1fr 1fr;column-gap:clamp(28px,3.2vw,60px);min-height:100vh;padding:0 0 0 max(28px,calc((100vw - 1500px) / 2 + 28px));overflow:hidden}
+ #tracker .stxt1{grid-column:1;grid-row:1;align-self:end;padding-bottom:18px}
+ #tracker .stxt2{grid-column:1;grid-row:2;align-self:start;padding-top:18px;border-top:1px solid rgba(217,173,85,.25)}
+ #tracker .balcwrap{grid-column:2;grid-row:1/3;align-self:center;margin:0;border-radius:0;box-shadow:-24px 0 48px rgba(0,0,0,.45);width:min(calc(100vh * 1.5),calc(100vw - 380px - 6vw),1700px)}
+ #tracker .legend{flex-direction:column;gap:6px}
+ #tracker .note{margin:14px 0 0}
+ #tracker .give{margin-top:18px}
+ #tracker .raised b{font-size:clamp(40px,3.6vw,60px)}
+}
 .swipe{display:none;font:600 10px Montserrat;letter-spacing:.24em;color:#cdbfb3;margin:0 0 6px}
 .live{display:inline-flex;align-items:center;gap:6px;margin-right:10px;font:700 11px Montserrat;letter-spacing:.18em;color:#e0b45e}
 .live[hidden]{display:none}
@@ -454,10 +471,14 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
 }
 </style>
 <section id="tracker" class="velvet">
+  <div class="stxt1">
+  <p class="livek"><i></i>LIVE FUNDRAISING TRACKER</p>
   <h2>The Strand</h2>
   <p class="sub">Every bead is <em>$100</em> for Agape</p>
   <div class="raised"><b id="raised">$0</b><span id="of">OF $5,000 GOAL</span></div>
+  <p class="livel">This strand updates live as tickets and gifts come in. Watch it fill.</p>
   <p class="swipe" aria-hidden="true">SWIPE ALONG THE BALCONY</p>
+  </div>
   <div class="balcwrap" id="balcwrap">
     <div class="balc" id="balc">
       <img src="krewe-balcony.jpg" alt="Painting of a cream French Quarter house with purple shutter doors and a black iron balcony, a strand of plum, emerald and gold beads draped along the railing with a gold Krewe de 30 medallion at its center, and a brass Agape plaque on the wall" width="1536" height="1024" loading="lazy" decoding="async">
@@ -469,11 +490,13 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
       <div class="plqcard" id="plqcard" hidden><b>AGAPE · EST. 1997</b>This house belongs to Agape Youth &amp; Family Center. Every bead lights their next 30 years.</div>
     </div>
   </div>
+  <div class="stxt2">
   <div class="legend"><span id="lg0">$0</span><span id="lg1">$5,000 GOAL · THE LANTERNS LIGHT</span><span id="lg2">$10,000 STRETCH · THE WHOLE STREET LIGHTS UP</span></div>
   <p class="note" style="color:#cdbfb3"><span class="live" id="live" hidden>LIVE</span>A bead lights up for every $100 in tickets and gifts. The gold beads at each end belong to the Founding Krewe. The same balcony glows on screen the night of the Feast.</p>
   <div class="give">
     <a class="btn gold" id="give" href="#" aria-disabled="true">Give directly to Agape</a>
     <p class="note" id="givenote" style="color:#cdbfb3;margin:0">Direct, tax deductible gifts go straight to Agape Youth &amp; Family Center. A direct gift does not include entry to the Feast. Link coming soon.</p>
+  </div>
   </div>
 </section>
 
@@ -496,7 +519,8 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
 .tg.sel{color:#8a5f1c}
 .tg .here{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:.4cqw;padding:.25cqw .8cqw;border-radius:99px;background:#5a2a52;color:#f3e4b8;font:700 .8cqw/1.4 Montserrat,sans-serif;letter-spacing:.2em;text-shadow:none}
 .tg.now .here{display:block}
-.ptitle{position:absolute;left:3%;top:3.5%;margin:0;font:400 clamp(44px,5.6vw,92px)/1 "Pinyon Script",cursive;color:#5a2a52;letter-spacing:0;text-transform:none;text-shadow:0 0 18px rgba(255,240,230,.9),0 0 4px rgba(255,240,230,.9);pointer-events:none}
+.ptitle{position:absolute;left:3%;top:3.5%;margin:0;font:400 clamp(48px,6vw,100px)/1 "Pinyon Script",cursive;color:#6b2c52;letter-spacing:0;text-transform:none;-webkit-text-stroke:.045em #6b2c52;paint-order:stroke fill;text-shadow:0 0 .02em #e9b44c,.02em .03em 0 #e9b44c,-.015em -.01em 0 #f6cf7a,0 0 .18em rgba(255,170,80,.75),0 0 .5em rgba(255,200,140,.55);pointer-events:none}
+.ptitle span{display:block;margin:.1em 0 0 .9em;font:600 .2em/1 "Cormorant Garamond",serif;letter-spacing:.24em;color:#6b2c52;-webkit-text-stroke:0;text-shadow:0 0 6px rgba(255,235,220,.95),0 0 2px rgba(255,235,220,.95)}
 .pbox{position:absolute;right:3%;top:4%;width:min(440px,36%);padding:18px 22px 20px;border-radius:14px;background:rgba(249,236,232,.9);color:#3a1f33;box-shadow:0 14px 34px rgba(40,10,30,.28);border:1px solid rgba(185,138,44,.45)}
 .pbox .d{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:600 12px Montserrat,sans-serif;letter-spacing:.12em;color:#8a5f1c;margin:0 0 6px}
 .pbox .st{font:700 10px Montserrat,sans-serif;letter-spacing:.2em;padding:3px 10px;border-radius:99px;background:#5a2a52;color:#f3e4b8}
@@ -535,6 +559,7 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
  .linewrap::-webkit-scrollbar{display:none}
  .line{width:300%}
  .ptitle{font-size:40px;left:16px;top:10px}
+ .ptitle span{font-size:11px}
  .pbox{left:12px;right:12px;top:auto;bottom:12px;width:auto;padding:14px 16px}
 }
 </style>
@@ -546,7 +571,7 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
       <video id="ploop" muted playsinline preload="none"></video>
       <video id="pmove" muted playsinline preload="none"></video>
     </div>
-    <p class="ptitle" aria-hidden="true">The Plan</p>
+    <p class="ptitle" aria-hidden="true">The Plan<span>THE TIMELINE</span></p>
     <div class="pbox" id="pcard" aria-live="polite"></div>
     <div class="prail" id="prail" aria-label="The seven steps of the plan"></div>
     <a class="cue" id="pcue" href="#plan"><span>SCROLL</span><i></i></a>
@@ -562,7 +587,7 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
         <div id="labels"></div>
       </div>
     </div>
-    <p class="ptitle" aria-hidden="true">The Plan</p>
+    <p class="ptitle" aria-hidden="true">The Plan<span>THE TIMELINE</span></p>
     <div class="pbox" id="plancard" aria-live="polite"></div>
   </div>
   <div class="visrow"><p class="vis">◆ SPONSOR VISIBILITY</p><i class="logo" aria-hidden="true"></i></div>
@@ -673,7 +698,7 @@ const RAISED_SHEET_URL = '';   // live total: a Google Sheet published as CSV; t
 const AGAPE_DONATE_URL = '';   // Agape's direct giving link
 const TEE_FRONT = 'krewe-tee-front.webp';   // the tee, front and back: same size transparent images (PNG masters: krewe-tee-front.png, krewe-tee-back.png)
 const TEE_BACK = 'krewe-tee-back.webp';
-const TEE_DETAILS = [{src:'krewe-tee-detail-front.jpg',cap:'FRONT, UP CLOSE'},{src:'krewe-tee-detail-back.jpg',cap:'BACK, UP CLOSE'}];   // optional close ups of the print
+const TEE_DETAILS = [];   // optional close ups of the print
 const TEE_SIZES = ['S','M','L','XL','2XL','3XL'];   // the size chart line
 const FOUNDING = [];           // Founding Krewe names, e.g. ['Jane Smith','The Brown Family']
 const PARTNERS = [];           // partner logos, e.g. [{name:'Aguasol', logo:'partner-aguasol.png', url:'https://...'}]
