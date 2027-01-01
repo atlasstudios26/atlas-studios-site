@@ -145,10 +145,11 @@ p{margin:0 0 14px;max-width:62ch}
  .maskx .lim2:empty{display:none}
  .maskx .fine2{font:italic 500 clamp(13px,calc(var(--vw,1vw) * .95),15px)/1.5 Montserrat,sans-serif;color:#5a2a52;margin:0 0 12px;max-width:30em}
  .maskx .fine2:empty{display:none}
- #title2{display:block;position:absolute;left:30%;top:2.2%;width:48%;text-align:center;z-index:4;pointer-events:none;opacity:0;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat}
+ #title2{display:block;position:absolute;left:30%;top:5.6%;width:48%;text-align:center;z-index:4;pointer-events:none;opacity:0;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat}
  #title2.go{opacity:1;animation:brush 2.6s cubic-bezier(.5,0,.3,1) forwards}
- #title2 .fn{font:400 7.4cqw/1 "Pinyon Script",cursive;color:#6b2c52;margin:0;letter-spacing:0;text-transform:none;-webkit-text-stroke:.035cqw #c9a04a;text-shadow:-.06cqw -.06cqw 0 rgba(255,244,234,.75),.09cqw .11cqw .08cqw rgba(58,20,40,.45)}
- #title2 .fs{font:600 1.65cqw/1 "Cormorant Garamond",serif;letter-spacing:.2em;text-transform:uppercase;color:#6b2c52;margin:.5cqw 0 1.1cqw;max-width:none;text-shadow:-.05cqw -.05cqw 0 rgba(255,244,234,.7),.07cqw .09cqw .06cqw rgba(58,20,40,.4)}
+ #title2::before{content:"";position:absolute;left:-8%;right:-8%;top:-14%;bottom:-6%;background:radial-gradient(closest-side,rgba(255,238,228,.82),rgba(255,238,228,.5) 55%,transparent);z-index:-1}
+ #title2 .fn{font:400 7.2cqw/1 "Pinyon Script",cursive;color:#5e2248;margin:0;letter-spacing:0;text-transform:none;-webkit-text-stroke:.16cqw #5e2248;paint-order:stroke fill;text-shadow:.05cqw .07cqw 0 #d9a943,-.04cqw -.03cqw 0 #f6d488,0 0 .7cqw rgba(255,244,234,.95),.12cqw .16cqw .2cqw rgba(58,20,40,.35)}
+ #title2 .fs{font:700 1.75cqw/1 "Cormorant Garamond",serif;letter-spacing:.2em;text-transform:uppercase;color:#6b2c52;margin:.7cqw 0 1.1cqw;max-width:none;text-shadow:0 0 .5cqw rgba(255,244,234,.95),0 0 .2cqw rgba(255,244,234,.95)}
  #title2 .btn{min-height:0;height:2.7cqw;padding:0 1.9cqw;font-size:.92cqw;pointer-events:none}
  #title2.go .btn{pointer-events:auto}
  .tier.flash .sign{animation:flash 1.6s ease}
@@ -523,7 +524,7 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
 .tg .here{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:.4cqw;padding:.25cqw .8cqw;border-radius:99px;background:#5a2a52;color:#f3e4b8;font:700 .8cqw/1.4 Montserrat,sans-serif;letter-spacing:.2em;text-shadow:none}
 .tg.now .here{display:block}
 .ptitle{position:absolute;left:3%;top:3.5%;margin:0;font:400 clamp(48px,calc(var(--vw,1vw) * 6),100px)/1 "Pinyon Script",cursive;color:#6b2c52;letter-spacing:0;text-transform:none;-webkit-text-stroke:.045em #6b2c52;paint-order:stroke fill;text-shadow:0 0 .02em #e9b44c,.02em .03em 0 #e9b44c,-.015em -.01em 0 #f6cf7a,0 0 .18em rgba(255,170,80,.75),0 0 .5em rgba(255,200,140,.55);pointer-events:none}
-.ptitle span{display:block;margin:.1em 0 0 .9em;font:600 .2em/1 "Cormorant Garamond",serif;letter-spacing:.24em;color:#6b2c52;-webkit-text-stroke:0;text-shadow:0 0 6px rgba(255,235,220,.95),0 0 2px rgba(255,235,220,.95)}
+.ptitle span{display:block;width:max-content;margin:.16em 0 0 .8em;padding:.32em .8em .28em;border-radius:99px;background:rgba(255,242,236,.78);box-shadow:0 0 0 1px rgba(185,138,44,.55),0 6px 16px rgba(60,20,40,.18);font:700 .19em/1 "Cormorant Garamond",serif;letter-spacing:.3em;color:#5e2248;-webkit-text-stroke:0;text-shadow:none}
 .pbox{position:absolute;right:3%;top:4%;width:min(440px,36%);padding:18px 22px 20px;border-radius:14px;background:rgba(249,236,232,.9);color:#3a1f33;box-shadow:0 14px 34px rgba(40,10,30,.28);border:1px solid rgba(185,138,44,.45)}
 .pbox .d{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:600 12px Montserrat,sans-serif;letter-spacing:.12em;color:#8a5f1c;margin:0 0 6px}
 .pbox .st{font:700 10px Montserrat,sans-serif;letter-spacing:.2em;padding:3px 10px;border-radius:99px;background:#5a2a52;color:#f3e4b8}
@@ -562,7 +563,7 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
  .linewrap::-webkit-scrollbar{display:none}
  .line{width:300%}
  .ptitle{font-size:40px;left:16px;top:10px}
- .ptitle span{font-size:11px}
+ .ptitle span{font-size:12px;display:block;width:max-content}
  .pbox{left:12px;right:12px;top:auto;bottom:12px;width:auto;padding:14px 16px}
 }
 </style>
@@ -738,7 +739,7 @@ const steps = [
   {d:'III', w:'Jan 11 to Feb 5', t:'The Campaign', s:'Tickets, the story and the countdown go public.', v:1, a:'2027-01-11', z:'2027-02-05'},
   {d:'IV', w:'Feb 6', t:'The Feast', s:'One night of celebration where we continue to fundraise.', v:1, f:1, a:'2027-02-06', z:'2027-02-07'},
   {d:'V', w:'Feb 8 to 12', t:'The Shop', s:'Every dollar raised becomes a new item chosen during The Need.', a:'2027-02-08', z:'2027-02-12'},
-  {d:'VI', w:'Feb 13', t:'The Giving', s:'Boots on the ground: we hand out the items together.', v:1, a:'2027-02-13', z:'2027-02-18'},
+  {d:'VI', w:'Feb 13', t:'The Giving', s:'The Krewe and Agape hand out every item in person, straight to the kids and families who asked for them.', v:1, a:'2027-02-13', z:'2027-02-18'},
   {d:'VII', w:'Feb 19', t:'The Reveal', s:'The final impact: total raised, items given, the story on film.', v:1, a:'2027-02-19', z:'2027-12-31'}
 ];
 const today=new Date(); const ymd=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
