@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Krewe de 30</title>
-<meta name="claude:search" content="Event website for Krewe de 30, a Mardi Gras themed 30th birthday benefit on February 6, 2027 in Atlanta. Visitors scroll through painted scenes from a parade to a tailor's atelier, a fitting room and a courtyard, pick a ticket tier from a wall of Mardi Gras masks, watch a live bead strand fundraising tracker, follow a seven step plan on a strand of beads and see sponsorship options. Warm impasto oil painting of a French Quarter lamppost paired with dark plum velvet sections, gold accents and wide spaced serif titles, like an editorial event poster.">
+<meta name="claude:search" content="Event website for Krewe de 30, a Mardi Gras themed 30th birthday benefit on February 6, 2027 in Atlanta. Visitors scroll through painted scenes from a parade to a tailor's atelier, a fitting room and a courtyard, pick a ticket tier from a wall of Mardi Gras masks, watch a live fundraising tracker where painted beads light up along a French Quarter balcony, follow the plan as a second line parade forms and see sponsorship options. Warm impasto oil painting of a French Quarter lamppost paired with dark plum velvet sections, gold accents and wide spaced serif titles, like an editorial event poster.">
 <meta property="og:title" content="Krewe de 30 · The Feast Before the Fast">
 <meta property="og:description" content="Saturday, February 6, 2027 · Atlanta. Suit up so somebody else can.">
 <meta property="og:type" content="website">
@@ -72,6 +72,10 @@ p{margin:0 0 14px;max-width:62ch}
 .tag{font:italic 600 13px/1.5 Montserrat,sans-serif;letter-spacing:.3em;color:#4a2140;margin:0 auto 18px;max-width:30ch}
 .cue{position:absolute;left:0;right:0;margin:auto;width:max-content;bottom:16px;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 10px Montserrat;letter-spacing:.3em;color:#fff8ee;text-shadow:0 1px 6px rgba(40,10,30,.6);text-decoration:none;z-index:6;opacity:0;transition:opacity 1s}
 .cue.on{opacity:1}
+.skip{position:absolute;right:clamp(16px,2.4vw,36px);bottom:16px;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,248,238,.6);background:rgba(58,31,51,.35);color:#fff8ee;font:600 10px Montserrat,sans-serif;letter-spacing:.24em;cursor:pointer;z-index:7;opacity:0;pointer-events:none;transition:opacity .6s;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.skip.on{opacity:1;pointer-events:auto}
+.skip:hover{background:rgba(58,31,51,.6)}
+.skip svg{width:10px;height:10px}
 .cue i{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#d9ad55 45%,#8a5e17);animation:bob 1.6s infinite}
 .storyx{display:none}
 @keyframes flick{0%,100%{opacity:.85}22%{opacity:1}40%{opacity:.72}63%{opacity:.95}80%{opacity:.78}}
@@ -250,6 +254,7 @@ p{margin:0 0 14px;max-width:62ch}
     <a class="btn" id="join1" href="#tickets">Join the Krewe</a>
   </div>
   <a class="cue" id="cue" href="#feast"><span>SCROLL</span><i></i></a>
+  <button class="skip" id="skip" type="button" aria-label="Skip the scenes and go to the event details">SKIP THE SCENES <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
 </header>
 </div>
 <div class="rail" id="rail" aria-hidden="true"></div>
@@ -410,29 +415,62 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
 </section>
 
 <style>
+/* the strand: the flyer's balcony, fifty painted beads at $100 each */
 .raised{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:8px}
 .raised b{font:700 clamp(30px,5vw,44px)/1 Montserrat,sans-serif;letter-spacing:.04em;color:var(--ivory)}
 .raised span{font:700 clamp(18px,2.6vw,24px) Montserrat;letter-spacing:.06em;color:#cdbfb3}
-.strand{display:flex;flex-wrap:wrap;gap:6px;padding:22px 0 10px}
-.bead{width:calc((100% - 49*6px)/50);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),transparent 45%),var(--c,#3a2533);box-shadow:inset 0 -2px 3px rgba(0,0,0,.4);transition:background .3s,box-shadow .3s}
-.bead.on{--c:#d9ad55;box-shadow:0 0 10px rgba(240,190,90,.65),inset 0 -2px 3px rgba(0,0,0,.25)}
-.bead.on.p{--c:#7d3672}.bead.on.e{--c:#1f6a50}
-.bead.mark{outline:2px solid var(--vgold);outline-offset:3px}
-@media(max-width:600px){.bead{width:calc((100% - 24*6px)/25)}}
-.legend{display:flex;justify-content:space-between;font:500 12px Montserrat;letter-spacing:.14em;color:#cdbfb3}
+.balcwrap{margin:22px 0 14px;border-radius:14px;overflow:hidden;box-shadow:0 22px 48px rgba(0,0,0,.5)}
+.balc{position:relative;aspect-ratio:1536/1024;container-type:inline-size}
+.balc>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.balc .bl1,.balc .bl2{opacity:0;transition:opacity 1.8s ease}
+.balc.goal .bl1,.balc.stretch .bl2{opacity:1}
+.bd{position:absolute;width:1.7%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:url(krewe-beads.webp) 0 0/800% 400% no-repeat;filter:saturate(.55) brightness(.62) drop-shadow(.14cqw .2cqw .14cqw rgba(40,15,30,.5));transition:filter .7s}
+.bd.on{filter:drop-shadow(0 0 .45cqw var(--g)) drop-shadow(0 0 .12cqw var(--g)) drop-shadow(.14cqw .2cqw .14cqw rgba(40,15,30,.35))}
+.medal{position:absolute;left:56.25%;top:47.27%;width:5.99%;aspect-ratio:240/277;filter:drop-shadow(.2cqw .35cqw .25cqw rgba(40,15,30,.5))}
+.medal i{position:absolute;inset:0;background:url(krewe-medallion.webp) 0 0/200% 100% no-repeat}
+.medal i+i{background-position:100% 0;opacity:0;transition:opacity 1.6s}
+.balc.goal .medal{filter:drop-shadow(0 0 1.4cqw rgba(255,200,90,.75)) drop-shadow(.2cqw .35cqw .25cqw rgba(40,15,30,.4))}
+.balc.goal .medal i+i{opacity:1}
+.plq{position:absolute;left:58.98%;top:31.93%;width:7.4%;height:7.6%;transform:translate(-50%,-50%);border:0;border-radius:50%;background:none;cursor:pointer;padding:0}
+.plq:hover,.plq:focus-visible,.plq[aria-expanded=true]{background:radial-gradient(ellipse,rgba(255,220,150,.35),transparent 70%);outline:none}
+.plqcard{position:absolute;left:58.98%;top:37.5%;transform:translateX(-50%);width:max-content;max-width:min(300px,70%);background:rgba(29,16,24,.92);color:var(--ivory);border:1px solid rgba(217,173,85,.5);border-radius:12px;padding:12px 16px;text-align:center;font:500 14px/1.5 Montserrat,sans-serif;box-shadow:0 10px 24px rgba(0,0,0,.4);z-index:3}
+.plqcard b{display:block;font:700 11px Montserrat;letter-spacing:.2em;color:var(--vgold);margin-bottom:4px}
+.plqcard[hidden]{display:none}
+.legend{display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font:500 12px Montserrat;letter-spacing:.14em;color:#cdbfb3}
+.legend span.hit{color:var(--vgold)}
+.swipe{display:none;font:600 10px Montserrat;letter-spacing:.24em;color:#cdbfb3;margin:0 0 6px}
 .live{display:inline-flex;align-items:center;gap:6px;margin-right:10px;font:700 11px Montserrat;letter-spacing:.18em;color:#e0b45e}
 .live[hidden]{display:none}
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#e0b45e;box-shadow:0 0 8px #e0b45e;animation:flick 2s infinite}
 .give{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:22px}
 .give .btn[aria-disabled=true]{opacity:.55;cursor:default}
+@media(max-width:700px){
+ .balcwrap{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+ .balcwrap::-webkit-scrollbar{display:none}
+ .balc{width:240%}
+ .swipe{display:block}
+ .plqcard{font-size:13px}
+ .legend{flex-direction:column;gap:4px}
+}
 </style>
 <section id="tracker" class="velvet">
   <h2>The Strand</h2>
-  <p class="sub">Every bead is <em>$200</em> for Agape</p>
-  <div class="raised"><b id="raised">$0</b><span id="of">OF $10,000</span></div>
-  <div class="strand" id="strand" aria-hidden="true"></div>
-  <div class="legend"><span>$0</span><span>$5,000 GOAL</span><span>$10,000 STRETCH</span></div>
-  <p class="note" style="color:#cdbfb3"><span class="live" id="live" hidden>LIVE</span>Gold beads light up as tickets and gifts come in. The same strand glows on screen the night of the Feast.</p>
+  <p class="sub">Every bead is <em>$100</em> for Agape</p>
+  <div class="raised"><b id="raised">$0</b><span id="of">OF $5,000 GOAL</span></div>
+  <p class="swipe" aria-hidden="true">SWIPE ALONG THE BALCONY</p>
+  <div class="balcwrap" id="balcwrap">
+    <div class="balc" id="balc">
+      <img src="krewe-balcony.jpg" alt="Painting of a cream French Quarter house with purple shutter doors and a black iron balcony, a strand of plum, emerald and gold beads draped along the railing with a gold Krewe de 30 medallion at its center, and a brass Agape plaque on the wall" width="1536" height="1024" loading="lazy" decoding="async">
+      <img class="bl1" src="krewe-balcony-lanterns.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+      <img class="bl2" src="krewe-balcony-street.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+      <div id="beads" aria-hidden="true"><i class="bd" style="left:31.64%;top:48.89%"></i><i class="bd" style="left:32.43%;top:51.15%"></i><i class="bd" style="left:33.33%;top:53.38%"></i><i class="bd" style="left:34.37%;top:55.52%"></i><i class="bd" style="left:35.56%;top:57.35%"></i><i class="bd" style="left:37.03%;top:58.75%"></i><i class="bd" style="left:38.72%;top:59.16%"></i><i class="bd" style="left:40.37%;top:58.32%"></i><i class="bd" style="left:41.73%;top:56.7%"></i><i class="bd" style="left:42.84%;top:54.76%"></i><i class="bd" style="left:43.81%;top:52.62%"></i><i class="bd" style="left:44.68%;top:50.36%"></i><i class="bd" style="left:45.47%;top:48.0%"></i><i class="bd" style="left:46.19%;top:49.64%"></i><i class="bd" style="left:47.01%;top:52.0%"></i><i class="bd" style="left:47.9%;top:54.17%"></i><i class="bd" style="left:48.97%;top:56.26%"></i><i class="bd" style="left:50.23%;top:58.01%"></i><i class="bd" style="left:51.81%;top:59.09%"></i><i class="bd" style="left:53.52%;top:58.87%"></i><i class="bd" style="left:55.0%;top:57.53%"></i><i class="bd" style="left:56.2%;top:55.64%"></i><i class="bd" style="left:57.19%;top:53.55%"></i><i class="bd" style="left:58.08%;top:51.25%"></i><i class="bd" style="left:58.87%;top:48.89%"></i><i class="bd" style="left:59.59%;top:48.78%"></i><i class="bd" style="left:60.34%;top:51.06%"></i><i class="bd" style="left:61.2%;top:53.3%"></i><i class="bd" style="left:62.19%;top:55.45%"></i><i class="bd" style="left:63.36%;top:57.35%"></i><i class="bd" style="left:64.8%;top:58.77%"></i><i class="bd" style="left:66.51%;top:59.13%"></i><i class="bd" style="left:68.09%;top:58.19%"></i><i class="bd" style="left:69.42%;top:56.43%"></i><i class="bd" style="left:70.48%;top:54.4%"></i><i class="bd" style="left:71.41%;top:52.18%"></i><i class="bd" style="left:72.23%;top:49.85%"></i><i class="bd" style="left:72.95%;top:47.77%"></i><i class="bd" style="left:73.72%;top:50.16%"></i><i class="bd" style="left:74.57%;top:52.45%"></i><i class="bd" style="left:75.48%;top:54.55%"></i><i class="bd" style="left:76.6%;top:56.59%"></i><i class="bd" style="left:77.93%;top:58.26%"></i><i class="bd" style="left:79.51%;top:59.14%"></i><i class="bd" style="left:81.23%;top:58.77%"></i><i class="bd" style="left:82.7%;top:57.35%"></i><i class="bd" style="left:83.9%;top:55.45%"></i><i class="bd" style="left:84.88%;top:53.38%"></i><i class="bd" style="left:85.76%;top:51.15%"></i><i class="bd" style="left:86.56%;top:48.78%"></i></div>
+      <i class="medal" aria-hidden="true"><i></i><i></i></i>
+      <button class="plq" id="plq" type="button" aria-expanded="false" aria-controls="plqcard" aria-label="The brass plaque: Agape Youth and Family Center, established 1997"></button>
+      <div class="plqcard" id="plqcard" hidden><b>AGAPE · EST. 1997</b>This house belongs to Agape Youth &amp; Family Center. Every bead lights their next 30 years.</div>
+    </div>
+  </div>
+  <div class="legend"><span id="lg0">$0</span><span id="lg1">$5,000 GOAL · THE LANTERNS LIGHT</span><span id="lg2">$10,000 STRETCH · THE WHOLE STREET LIGHTS UP</span></div>
+  <p class="note" style="color:#cdbfb3"><span class="live" id="live" hidden>LIVE</span>A bead lights up for every $100 in tickets and gifts. The gold beads at each end belong to the Founding Krewe. The same balcony glows on screen the night of the Feast.</p>
   <div class="give">
     <a class="btn gold" id="give" href="#" aria-disabled="true">Give directly to Agape</a>
     <p class="note" id="givenote" style="color:#cdbfb3;margin:0">Direct, tax deductible gifts go straight to Agape Youth &amp; Family Center. A direct gift does not include entry to the Feast. Link coming soon.</p>
@@ -441,45 +479,102 @@ main section{padding:clamp(60px,9vw,104px) max(20px,calc((100vw - 1180px) / 2))}
 
 
 <style>
-.plan{position:relative;margin-top:38px}
-.plan ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;position:relative}
-.plan ol::before{content:"";position:absolute;left:0;right:0;top:22px;height:8px;background:radial-gradient(circle,#b98a2c 2.4px,transparent 3px) 0 0/10px 8px,radial-gradient(circle,#6d2e63 2.4px,transparent 3px) 5px 0/20px 8px}
-.plan li{position:relative;text-align:center;padding-top:62px}
-.plan li::before{content:"";position:absolute;left:50%;top:8px;width:36px;height:36px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#d9ad55 38%,#8a5e17 100%);box-shadow:0 0 18px rgba(240,190,90,.55)}
-.plan li.feast::before{width:48px;height:48px;top:2px}
-.plan .d{font:500 13px Montserrat;color:var(--vgold);letter-spacing:.06em}
-.plan .d i{font-style:normal}
-.plan b{display:block;font:700 15px/1.2 Montserrat;letter-spacing:.04em;margin:4px 0 6px;color:var(--ivory)}
-.plan li.feast b{color:var(--vgold);font-size:18px}
-.plan p{font-size:13px;line-height:1.45;color:#d8cbbf;margin:0 auto}
-.plan li.now::after{content:"WE ARE HERE";position:absolute;left:50%;top:-22px;transform:translateX(-50%);font:600 10px Montserrat;letter-spacing:.2em;color:var(--vgold);white-space:nowrap}
+/* the plan: the second line, front to back. The tuba at the front is step I; tap or hover a marcher and the box on the painting shows that step */
+#plan{padding-bottom:clamp(40px,6vw,72px)}
+.linestage{position:relative;margin:0 calc(-1 * max(20px,calc((100vw - 1180px) / 2)))}
+.linewrap{overflow:hidden}
+.line{position:relative;aspect-ratio:1536/1024;container-type:inline-size}
+.line>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.line .gh{position:absolute;inset:auto;display:block;opacity:0;transition:opacity 1s;pointer-events:none}
+.line .gh.fut{opacity:1}
+.line .spot{position:absolute;width:20%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,130,.55),rgba(255,190,90,.16) 45%,transparent 70%);mix-blend-mode:screen;pointer-events:none;animation:flick 3.2s infinite}
+.line .spot[hidden]{display:none}
+.mr{position:absolute;border:0;padding:0;background:none;cursor:pointer;border-radius:2cqw}
+.mr:focus-visible{outline:3px solid var(--vgold);outline-offset:-3px}
+.tg{position:absolute;top:79%;transform:translateX(-50%);text-align:center;pointer-events:none;white-space:nowrap;font:600 1.5cqw/1.2 "Cormorant Garamond",serif;letter-spacing:.2em;color:#5a2a52;text-shadow:0 0 .6cqw rgba(249,234,240,.95),0 0 .2cqw rgba(249,234,240,.95)}
+.tg.fut{opacity:.55}
+.tg.sel{color:#8a5f1c}
+.tg .here{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:.4cqw;padding:.25cqw .8cqw;border-radius:99px;background:#5a2a52;color:#f3e4b8;font:700 .8cqw/1.4 Montserrat,sans-serif;letter-spacing:.2em;text-shadow:none}
+.tg.now .here{display:block}
+.ptitle{position:absolute;left:3%;top:3.5%;margin:0;font:400 clamp(44px,5.6vw,92px)/1 "Pinyon Script",cursive;color:#5a2a52;letter-spacing:0;text-transform:none;text-shadow:0 0 18px rgba(255,240,230,.9),0 0 4px rgba(255,240,230,.9);pointer-events:none}
+.pbox{position:absolute;right:3%;top:4%;width:min(440px,36%);padding:18px 22px 20px;border-radius:14px;background:rgba(249,236,232,.9);color:#3a1f33;box-shadow:0 14px 34px rgba(40,10,30,.28);border:1px solid rgba(185,138,44,.45)}
+.pbox .d{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:600 12px Montserrat,sans-serif;letter-spacing:.12em;color:#8a5f1c;margin:0 0 6px}
+.pbox .st{font:700 10px Montserrat,sans-serif;letter-spacing:.2em;padding:3px 10px;border-radius:99px;background:#5a2a52;color:#f3e4b8}
+.pbox .st.done{background:rgba(90,42,82,.14);color:#5a2a52}
+.pbox .st.next{background:transparent;color:#5a2a52;box-shadow:inset 0 0 0 1px rgba(90,42,82,.4)}
+.pbox b{display:block;font:600 clamp(24px,2.4vw,32px)/1.15 "Cormorant Garamond",serif;letter-spacing:.06em;text-transform:uppercase;color:#3a1f33;margin:0 0 6px}
+.pbox p{margin:0;font:400 clamp(14px,1.15vw,16px)/1.55 Montserrat,sans-serif;color:#3a1f33}
+.pbox .v{display:block;margin-top:8px;font:600 11px Montserrat;letter-spacing:.14em;color:#8a5f1c}
+.pbox .v:empty{display:none}
 .vis{font:500 12px Montserrat;letter-spacing:.14em;color:var(--vgold);margin:0}
 .visrow{display:flex;justify-content:space-between;align-items:end;margin-top:26px}.visrow .logo{width:64px;color:rgba(243,236,226,.35)}
-@media(max-width:900px){
- .plan ol{grid-template-columns:minmax(0,1fr);gap:0}
- .plan ol::before{left:17px;right:auto;top:0;bottom:0;width:8px;height:auto;background:radial-gradient(circle,#b98a2c 2.4px,transparent 3px) 0 0/8px 10px,radial-gradient(circle,#6d2e63 2.4px,transparent 3px) 0 5px/8px 20px}
- .plan li{text-align:left;padding:6px 0 22px 58px}
- .plan li::before{left:21px;top:6px}
- .plan li.feast::before{top:0}
- .plan p{margin:0}
- .plan li.now::after{left:auto;right:0;top:10px;transform:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* laptops: the animated parade. One scroll moves the line forward one marcher */
+.pvid{display:none}
+.pbox{transition:opacity .45s,transform .45s}
+.pbox.fade{opacity:0;transform:translateY(8px)}
+.pbox .btn{margin-top:14px}
+@media (min-aspect-ratio:9/10) and (min-height:501px){
+ main section#plan{padding:0}
+ #plan .linestage,#plan .visrow{display:none}
+ #plan .pvid{display:block;position:relative;height:100vh;overflow:hidden;background:#d9b3bd}
+ .art3{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh * 16 / 9));aspect-ratio:16/9;transform:translate(-50%,-50%)}
+ .art3>img,.art3>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+ .art3>video{opacity:0;transition:opacity .4s}
+ .art3>video.on{opacity:1}
+ .pvid .ptitle{left:3.2%;top:4%;z-index:4}
+ .pvid .pbox{z-index:5;top:clamp(20px,4vh,44px);right:3%}
+ .prail{position:absolute;left:3.2%;bottom:24px;display:flex;gap:10px;z-index:6}
+ .prail button{width:36px;height:36px;border-radius:50%;border:0;padding:0;cursor:pointer;font:700 11px/1 "Cormorant Garamond",serif;color:#5a2a52;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),rgba(243,222,228,.75) 60%);box-shadow:0 3px 8px rgba(40,10,30,.28);transition:transform .25s}
+ .prail button.past{color:#3a2408;background:radial-gradient(circle at 35% 30%,#fff3c4,#d9ad55 45%,#8a5e17)}
+ .prail button.on{transform:scale(1.15);outline:2px solid #5a2a52;outline-offset:3px}
+ .prail button:focus-visible{outline:3px solid var(--vgold);outline-offset:3px}
+}
+@media(max-width:700px){
+ .linewrap{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+ .linewrap::-webkit-scrollbar{display:none}
+ .line{width:300%}
+ .ptitle{font-size:40px;left:16px;top:10px}
+ .pbox{left:12px;right:12px;top:auto;bottom:12px;width:auto;padding:14px 16px}
 }
 </style>
 <section id="plan" class="velvet" style="padding-top:0">
-  <h2>The Plan</h2>
-  <p class="sub">From need to <em>impact</em></p>
-  <div class="plan"><ol id="steps"></ol></div>
+  <h2 class="sr">The Plan</h2>
+  <div class="pvid" id="pvid">
+    <div class="art3">
+      <img id="pstill" src="krewe-parade-1.webp" alt="Painting of a New Orleans second line dancing down a French Quarter street, led by a tuba player" width="1600" height="900" loading="lazy" decoding="async">
+      <video id="ploop" muted playsinline preload="none"></video>
+      <video id="pmove" muted playsinline preload="none"></video>
+    </div>
+    <p class="ptitle" aria-hidden="true">The Plan</p>
+    <div class="pbox" id="pcard" aria-live="polite"></div>
+    <div class="prail" id="prail" aria-label="The seven steps of the plan"></div>
+    <a class="cue" id="pcue" href="#plan"><span>SCROLL</span><i></i></a>
+    <button class="skip" id="pskip" type="button" aria-label="Skip the parade and go to the next section">SKIP THE PARADE <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  </div>
+  <div class="linestage">
+    <div class="linewrap" id="linewrap">
+      <div class="line" id="line">
+        <img src="krewe-line.jpg" alt="Painting of a second line parade dancing down a French Quarter street, seen from the side, led by a tuba player, followed by a dancer with a gold parasol, a trombone player, a bass drummer with a cymbal, a trumpet player, a dancer with an emerald parasol and a dancer with a plum parasol" width="1536" height="1024" loading="lazy" decoding="async">
+        
+        <i class="spot" id="spot" hidden></i>
+        <button class="mr" type="button" data-i="6" style="left:0.0%;top:32.031%;width:16.927%;height:47.07%" aria-label="VII, The Reveal"></button><button class="mr" type="button" data-i="5" style="left:14.648%;top:32.91%;width:16.797%;height:46.094%" aria-label="VI, The Giving"></button><button class="mr" type="button" data-i="4" style="left:29.102%;top:34.082%;width:13.021%;height:47.559%" aria-label="V, The Shop"></button><button class="mr" type="button" data-i="3" style="left:39.909%;top:28.125%;width:18.685%;height:51.66%" aria-label="IV, The Feast"></button><button class="mr" type="button" data-i="2" style="left:56.641%;top:34.082%;width:17.383%;height:45.312%" aria-label="III, The Campaign"></button><button class="mr" type="button" data-i="1" style="left:69.01%;top:30.273%;width:16.602%;height:49.023%" aria-label="II, The Krewe"></button><button class="mr" type="button" data-i="0" style="left:83.984%;top:30.469%;width:16.016%;height:48.633%" aria-label="I, The Need"></button>
+        <div id="labels"></div>
+      </div>
+    </div>
+    <p class="ptitle" aria-hidden="true">The Plan</p>
+    <div class="pbox" id="plancard" aria-live="polite"></div>
+  </div>
   <div class="visrow"><p class="vis">◆ SPONSOR VISIBILITY</p><i class="logo" aria-hidden="true"></i></div>
 </section>
 <style>
 .fk{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 22px}
-.fk span{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:light-dark(rgba(255,255,255,.55),rgba(0,0,0,.25));border:1px solid var(--line);font:600 15px Montserrat;color:var(--plum)}
-.fk span::before{content:"";width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#d9ad55 45%,#8a5e17)}
+.fk span{display:inline-flex;align-items:center;min-height:40px;padding:8px 18px;border-radius:6px;background:linear-gradient(145deg,#ecca7d,#b4842f 45%,#e2bb68 70%,#9c6d22);color:#3a2408;font:700 15px/1.2 "Cormorant Garamond",serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.2),0 6px 14px rgba(60,30,0,.2);text-shadow:0 1px 0 rgba(255,240,200,.5)}
 .fkc{font:700 13px Montserrat;letter-spacing:.2em;color:var(--gold);margin:0 0 6px}
 </style>
 <section id="founding" class="plaster">
   <h2>The Founding Krewe</h2>
-  <p class="sub">The first thirty <em>beads</em> on the strand</p>
+  <p class="sub">The first thirty names, <em>engraved</em></p>
   <p class="fkc" id="fkc"></p>
   <div class="fk" id="fk"></div>
   <p id="fke">Thirty friends, $100 each, before the doors open. Be one of the first.</p>
@@ -620,26 +715,68 @@ const steps = [
 ];
 const today=new Date(); const ymd=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
 let nowIdx=steps.findIndex((x,i)=>ymd>=x.a && ymd<=x.z && !(steps[i+1]&&ymd>=steps[i+1].a));
-document.getElementById('steps').innerHTML = steps.map((x,i)=>`<li class="${x.f?'feast ':''}${i===nowIdx?'now':''}"><div class="d">${x.d} ${x.v?'<i>◆</i> ':''}${x.w}</div><b>${x.t.toUpperCase()}</b><p>${x.s}</p></li>`).join('');
+if(nowIdx<0) nowIdx = ymd<steps[0].a ? -1 : steps.length;   // before the first step nobody has joined; after the last, the whole line dances
+// the second line, front to back: step I is the tuba at the front (the right), step VII the plum parasol at the back (the left)
+// steps that have passed dance in full color, the current one stands in the light, future ones are faded until their dates
+const FIG_X=[8.46,23.05,35.61,49.25,65.33,77.31,91.99];   // the center of each marcher in the painting, left to right, % of its width
+const FIG=i=>6-i;                                         // step i is marcher FIG(i), counted from the left
+const line=document.getElementById('line'), spot=document.getElementById('spot'), pcard=document.getElementById('plancard');
+document.getElementById('labels').innerHTML=steps.map((x,i)=>`<div class="tg${i===nowIdx?' now':''}" style="left:${FIG_X[FIG(i)]}%"><span class="here">WE ARE HERE</span>${x.d}</div>`).join('');
+const mrs=[...line.querySelectorAll('.mr')];
+if(nowIdx>=0&&nowIdx<steps.length){ const b=mrs[FIG(nowIdx)]; spot.style.left=FIG_X[FIG(nowIdx)]+'%'; spot.style.top=(parseFloat(b.style.top)+parseFloat(b.style.height)/2)+'%'; spot.hidden=false; }
+function pickStep(i){
+  const x=steps[i], st=i<nowIdx?['DONE','done']:i===nowIdx?['HAPPENING NOW','']:['COMING UP','next'];
+  pcard.innerHTML=`<p class="d">${x.d} · ${x.w}<span class="st ${st[1]}">${st[0]}</span></p><b>${x.t}</b><p>${x.s}</p><span class="v">${x.v?'◆ SPONSOR VISIBILITY':''}</span>`;
+  line.querySelectorAll('.tg').forEach((l,k)=>l.classList.toggle('sel',k===i));
+}
+mrs.forEach(b=>{ b.addEventListener('click',()=>pickStep(+b.dataset.i)); b.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') pickStep(+b.dataset.i); }); });
+const curStep=Math.max(0,Math.min(steps.length-1,nowIdx));
+pickStep(curStep);
+function centerOn(wrap,pct){ if(wrap.scrollWidth>wrap.clientWidth+4) wrap.scrollLeft=wrap.scrollWidth*pct/100-wrap.clientWidth/2; }
+const lwrap=document.getElementById('linewrap');
+const centerLine=()=>centerOn(lwrap,FIG_X[FIG(curStep)]);
 
-// tracker
-const strand=document.getElementById('strand');
-strand.innerHTML=Array.from({length:STRETCH/200},(_,i)=>`<i class="bead${i===GOAL/200-1?' mark':''}"></i>`).join('');
-const beads=[...strand.children];
+// tracker: fifty painted beads along the balcony, $100 each. They light from both ends toward the medallion.
+// The first ten to light (five at each end) are the Founding Krewe's solid gold. $5,000 lights the lanterns, $10,000 the whole street.
+const BEAD=100, NB=GOAL/BEAD;
+const balc=document.getElementById('balc'), bds=[...document.querySelectorAll('#beads .bd')];
+const ORDER=[]; for(let k=0;k<NB/2;k++) ORDER.push(k,NB-1-k);   // the order the beads light in
+const GLOW=['#d08ae0','#7fe39a','#ffd36a','#ffb347'];   // plum, emerald, gold, founding gold
+const beadRow=ORDER.map((j,i)=>i<10?3:j%3);   // colour row in the sprite, by lighting order
+const rowOf=j=>beadRow[ORDER.indexOf(j)];
+bds.forEach((b,j)=>{ const r=rowOf(j); b.style.setProperty('--g',GLOW[r]); b.dataset.r=r; b.dataset.c=j%4; });
+function spriteAt(b,lit){ const c=+b.dataset.c+(lit?4:0), r=+b.dataset.r; b.style.backgroundPosition=`${c/7*100}% ${r/3*100}%`; }
+bds.forEach(b=>spriteAt(b,false));
 const fmt=n=>'$'+n.toLocaleString('en-US');
-const raisedEl=document.getElementById('raised');
+const raisedEl=document.getElementById('raised'), ofEl=document.getElementById('of');
 let filled=false, total=RAISED, shown=0;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!filled){filled=true;fill();}}),{threshold:.35});
-io.observe(strand);
-function paintBeads(amount){ const n=Math.min(beads.length,Math.floor(amount/200));
-  beads.forEach((b,i)=>{ const on=i<n; b.classList.toggle('on',on); b.classList.toggle('p',on&&i%7===3); b.classList.toggle('e',on&&i%7===5); }); }
+io.observe(balc);
+function paintBeads(amount){
+  const n=Math.min(NB,Math.floor(amount/BEAD)), lit=new Set(ORDER.slice(0,n));
+  bds.forEach((b,j)=>{ const on=lit.has(j); if(b.classList.contains('on')!==on){ b.classList.toggle('on',on); spriteAt(b,on); } });
+  balc.classList.toggle('goal',amount>=GOAL); balc.classList.toggle('stretch',amount>=STRETCH);
+}
+function label(amount){
+  ofEl.textContent = amount>=STRETCH ? 'STRETCH GOAL REACHED' : amount>=GOAL ? 'OF $10,000 STRETCH GOAL' : 'OF $5,000 GOAL';
+  document.getElementById('lg1').classList.toggle('hit',amount>=GOAL); document.getElementById('lg2').classList.toggle('hit',amount>=STRETCH);
+}
 function fill(){   // counts up from what is showing to the current total
   const from=shown, to=total, start=performance.now();
-  const tick=()=>{ const k=Math.min(1,(performance.now()-start)/1200), e=1-Math.pow(1-k,3), v=from+(to-from)*e;
+  const tick=()=>{ const k=Math.min(1,(performance.now()-start)/1600), e=1-Math.pow(1-k,3), v=from+(to-from)*e;
     paintBeads(v); raisedEl.textContent=fmt(Math.round(v/10)*10);
-    if(k<1)requestAnimationFrame(tick); else { shown=to; raisedEl.textContent=fmt(to); } };
+    if(k<1)requestAnimationFrame(tick); else { shown=to; raisedEl.textContent=fmt(to); label(to); } };
   tick();
 }
+label(total);
+// the brass plaque: tap for Agape
+const plq=document.getElementById('plq'), plqcard=document.getElementById('plqcard');
+plq.addEventListener('click',e=>{ e.stopPropagation(); const open=plqcard.hidden; plqcard.hidden=!open; plq.setAttribute('aria-expanded',open); });
+document.addEventListener('click',e=>{ if(!plqcard.hidden && !plqcard.contains(e.target)){ plqcard.hidden=true; plq.setAttribute('aria-expanded','false'); } });
+// phones: the balcony and the parade pan sideways, starting on the medallion and on the current marcher
+const bwrap=document.getElementById('balcwrap');
+function centerAll(){ centerOn(bwrap,59.24); centerLine(); }
+addEventListener('load',centerAll); centerAll();
 async function pullTotal(){
   if(!RAISED_SHEET_URL) return;
   try{ const r=await fetch(RAISED_SHEET_URL+(RAISED_SHEET_URL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});
@@ -752,13 +889,13 @@ const vs2=$('vscrub2'), fit=$('fitting'), vf=$('vfit'), causex=$('causex');
 const vs3=$('vscrub3'), gdn=$('garden'), vg=$('vgarden'), feastx=$('feastx');
 const vs4=$('vscrub4'), msk=$('masks'), vmk=$('vmasks'), mkset=$('mkset'), maskx=$('maskx');
 const vs5=$('vscrub5'), fin=$('finale'), title2=$('title2');
-const call=$('call'), cue=$('cue'), corners=$('corners'), storyx=$('storyx'), scene=$('scene');
+const skipBtn=$('skip'), call=$('call'), cue=$('cue'), corners=$('corners'), storyx=$('storyx'), scene=$('scene');
 let marchDone=false;
 function finishMarch(){
   if(marchDone)return; marchDone=true;
   letter.classList.remove('go'); letter.classList.add('done');
   vm.classList.remove('on'); glow.style.opacity=1;
-  call.classList.add('on'); cue.classList.add('on');
+  call.classList.add('on'); cue.classList.add('on'); skipBtn.classList.add('on');
 }
 function startMarch(){
   if(!land()||reduceMotion){ finishMarch(); return; }
@@ -814,6 +951,7 @@ function ui(){
   call.classList.toggle('on',marchDone&&st);
   cue.classList.toggle('on',marchDone&&!mv&&stop<LAST);   // a scroll hint at every scene, not just the first
   corners.style.opacity=mv?0:1;
+  skipBtn.classList.toggle('on',marchDone&&!(!mv&&stop===LAST));   // skip: on at every scene until the last, on phones and laptops
   storyx.classList.toggle('on',(!mv&&stop===1)||early===1);
   causex.classList.toggle('on',(!mv&&stop===2)||early===2);
   feastx.classList.toggle('on',(!mv&&stop===3)||early===3);
@@ -907,6 +1045,10 @@ addEventListener('touchmove',e=>{
   if(!tUsed && Math.abs(dy)>24){ tUsed=true; ask(dy>0?1:-1); }
 },{passive:false});
 cue.addEventListener('click',e=>{ if(land()){ e.preventDefault(); ask(1); } });
+// skip the scenes: straight to the first section below, for returning visitors (laptops land the scene on its last stop first)
+skipBtn.addEventListener('click',()=>{ if(!marchDone){ vm.pause(); finishMarch(); } if(land()) arrive(LAST);
+  const next=[...document.querySelectorAll('main section')].find(x=>x.offsetParent&&!x.hidden);
+  if(next) requestAnimationFrame(()=>next.scrollIntoView({behavior:'smooth',block:'start'})); });
 // Join the Krewe on laptops: go to the mask wall to pick a tier (the ticket cards only show on phones)
 $('join1').addEventListener('click',e=>{ if(!land()) return; e.preventDefault(); if(!marchDone){vm.pause();finishMarch();} arrive(4); });
 $('join2').addEventListener('click',e=>{ if(!land()) return; e.preventDefault(); if(!mv&&stop===5) go(4,-1); else arrive(4); });
@@ -922,6 +1064,88 @@ function placeCall(){
 addEventListener('resize',()=>{ loadMoves(); placeCall(); ui(); });
 placeCall(); document.fonts&&document.fonts.ready.then(placeCall); addEventListener('load',placeCall);
 ui();
+// ===== the plan on laptops: the second line, one scroll per marcher =====
+// stop k (0 to 6) puts step k's marcher at center left. Move i goes from stop i-1 to stop i; back i is the same move played in reverse.
+// Every clip starts and ends on its stop's painting, so handoffs line up. The finale plays once, then her beckon loops.
+{
+  const pv=$('pvid'), pst=$('pstill'), vL=$('ploop'), vM=$('pmove'), card=$('pcard'), prail=$('prail'), pcue=$('pcue'), pskip=$('pskip'), psec=$('plan');
+  const LOOP=k=>k===6?'krewe-parade-beckon.mp4':`krewe-parade-loop${k+1}.mp4`;
+  const MOVE=(i,d)=>d>0?`krewe-parade-move${i}.mp4`:`krewe-parade-back${i}.mp4`;
+  const STILL=k=>`krewe-parade-${k+1}.webp`;
+  let ps=0, busy=false, started=false, skipUntil=0;
+  prail.innerHTML=steps.map((x,i)=>`<button type="button" data-i="${i}" aria-label="${x.d}, ${x.t}">${x.d}</button>`).join('');
+  const rb=[...prail.children];
+  function show(k){
+    const x=steps[k], st=k<nowIdx?['DONE','done']:k===nowIdx?['HAPPENING NOW','']:['COMING UP','next'];
+    card.innerHTML=`<p class="d">${x.d} · ${x.w}<span class="st ${st[1]}">${st[0]}</span></p><b>${x.t}</b><p>${x.s}</p><span class="v">${x.v?'◆ SPONSOR VISIBILITY':''}</span>`+(k===6?'<a class="btn" id="pjoin" href="#tickets">Join the Krewe</a>':'');
+    card.classList.remove('fade');
+    rb.forEach((b,i)=>{ b.classList.toggle('on',i===k); b.classList.toggle('past',i<k); });
+    pcue.classList.toggle('on',k<6); pskip.classList.add('on');
+  }
+  const pre={}; function preload(src){ if(pre[src]) return; const v=document.createElement('video'); v.muted=true; v.preload='auto'; v.src=src; pre[src]=v; }
+  function preNext(){ if(ps<6){ preload(MOVE(ps+1,1)); preload(ps+1===6?'krewe-parade-finale.mp4':LOOP(ps+1)); } if(ps>0){ preload(MOVE(ps,-1)); preload(LOOP(ps-1)); } }
+  function hideMove(){ vM.style.transition='none'; vM.classList.remove('on'); void vM.offsetWidth; vM.style.transition=''; vM.pause(); }
+  function arriveP(k,dir){
+    ps=k; pst.src=STILL(k); show(k); preNext();
+    if(reduceMotion){ hideMove(); vL.classList.remove('on'); busy=false; return; }
+    const intro=k===6&&dir>0;
+    vL.onended=intro?()=>{ vL.onended=null; vL.loop=true; vL.src=LOOP(6); vL.play().catch(()=>{}); }:null;
+    vL.loop=!intro; vL.src=intro?'krewe-parade-finale.mp4':LOOP(k);
+    vL.play().then(()=>{ vL.classList.add('on'); hideMove(); busy=false; }).catch(()=>{ hideMove(); busy=false; });
+  }
+  function go(dir){
+    if(busy) return false;
+    const to=ps+dir; if(to<0||to>6) return false;
+    busy=true;
+    if(reduceMotion){ arriveP(to,dir); return true; }
+    card.classList.add('fade');
+    const mi=dir>0?to:ps; let swapped=false;
+    vM.ontimeupdate=()=>{ if(!swapped && vM.duration && vM.currentTime>vM.duration*0.6){ swapped=true; show(to); card.classList.add('fade'); requestAnimationFrame(()=>card.classList.remove('fade')); } };
+    vM.onended=()=>arriveP(to,dir);
+    vM.src=MOVE(mi,dir);
+    vM.play().then(()=>{ vM.classList.add('on'); setTimeout(()=>vL.pause(),420); }).catch(()=>arriveP(to,dir));   // the move dissolves in over the loop in 0.4 s, so a scroll mid dance never pops
+    return true;
+  }
+  function jump(k){ if(busy||k===ps) return; if(Math.abs(k-ps)===1){ go(k>ps?1:-1); return; } busy=true; vL.classList.remove('on'); hideMove(); arriveP(k,0); }
+  rb.forEach(b=>b.addEventListener('click',()=>jump(+b.dataset.i)));
+  card.addEventListener('click',e=>{ const j=e.target.closest('#pjoin'); if(!j||!land()) return; e.preventDefault(); scrollTo(0,0); if(!marchDone){ vm.pause(); finishMarch(); } arrive(4); });
+  pskip.addEventListener('click',()=>{ skipUntil=performance.now()+1600; const n=$('founding'); (n&&n.offsetParent?n:psec.nextElementSibling).scrollIntoView({behavior:'smooth',block:'start'}); });
+  const top=()=>psec.getBoundingClientRect().top;
+  pcue.addEventListener('click',e=>{ if(!land()) return; e.preventDefault(); if(Math.abs(top())>4) scrollBy(0,top()); else go(1); });
+  // start and pause with visibility
+  new IntersectionObserver(es=>es.forEach(e=>{ if(!land()) return;
+    if(e.isIntersecting){ if(!started){ started=true; arriveP(ps,0); } else if(!busy && !reduceMotion) vL.play().catch(()=>{}); }
+    else { vL.pause(); } }),{threshold:.35}).observe(pv);
+  // input: while the section fills the screen, one gesture moves the line one marcher; at either end the page scrolls on
+  const engaged=()=>land() && Math.abs(top())<=4 && performance.now()>skipUntil;
+  let lastW=0, used=false;
+  addEventListener('wheel',e=>{
+    if(!land() || performance.now()<skipUntil || Math.abs(e.deltaY)<1) return;
+    const now=performance.now(), fresh=now-lastW>220; lastW=now; if(fresh) used=false;
+    const t=top(), dir=e.deltaY>0?1:-1;
+    if(Math.abs(t)<=4){
+      if(used){ e.preventDefault(); return; }                       // a gesture that moved the line never also scrolls the page
+      if((dir>0&&ps<6)||(dir<0&&ps>0)){ e.preventDefault(); if(go(dir)||busy) used=true; }
+    } else if(dir>0 && t>4 && t<innerHeight*0.45 && ps<6){ e.preventDefault(); scrollBy(0,t); used=true; }
+      else if(dir<0 && t<-4 && t>-innerHeight*0.45 && ps>0){ e.preventDefault(); scrollBy(0,t); used=true; }
+  },{passive:false});
+  let lastTop=null;
+  addEventListener('scroll',()=>{ if(!land()){ lastTop=null; return; } const t=top();
+    if(lastTop!==null && performance.now()>skipUntil){
+      if(lastTop>4 && t<-4 && ps<6 && t>-innerHeight) scrollBy(0,t);          // flew past going down: settle on the parade
+      else if(lastTop<-4 && t>4 && ps>0 && t<innerHeight) scrollBy(0,t);     // flew past going up
+    }
+    lastTop=top(); },{passive:true});
+  addEventListener('keydown',e=>{ if(!engaged()||e.altKey||e.ctrlKey||e.metaKey) return;
+    if(/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName) && e.key===' ') return;
+    const dir={ArrowDown:1,PageDown:1,' ':1,ArrowUp:-1,PageUp:-1}[e.key]; if(!dir) return;
+    if((dir>0&&ps<6)||(dir<0&&ps>0)){ e.preventDefault(); go(dir); } });
+  let ty2=null, tu2=false;
+  addEventListener('touchstart',e=>{ ty2=engaged()?e.touches[0].clientY:null; tu2=false; },{passive:true});
+  addEventListener('touchmove',e=>{ if(ty2===null) return; const dy=ty2-e.touches[0].clientY, dir=dy>0?1:-1;
+    if((dir>0&&ps<6)||(dir<0&&ps>0)){ e.preventDefault(); if(!tu2&&Math.abs(dy)>24){ tu2=true; go(dir); } } },{passive:false});
+  show(0);
+}
 // bead rail: page progress
 const rail=$('rail'); rail.innerHTML='<i></i>'.repeat(24); const rb=[...rail.children];
 function railUp(){const h=document.documentElement, p=h.scrollTop/(h.scrollHeight-innerHeight||1); const n=Math.round(p*rb.length); rb.forEach((b,i)=>b.classList.toggle('on',i<n));}

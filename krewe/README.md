@@ -17,15 +17,15 @@ Put this whole folder on the site so it is served at **theatlasstudios.com/krewe
 | Setting | What it does |
 | --- | --- |
 | `TICKETS_URL` | Paste the Ticket Tailor link to switch the ticket buttons on |
-| `RAISED` | Dollars raised or committed, shown on the bead tracker |
-| `GOAL`, `STRETCH` | 5000 and 10000 |
+| `RAISED` | Dollars raised or committed, shown on the balcony tracker: one bead per $100, 50 beads to the $5,000 goal |
+| `GOAL`, `STRETCH` | 5000 and 10000. At the goal the strand is full, the medallion glows and the wall lanterns light; at the stretch goal the gas lamps down the street light |
 | `ATELIER_LOOP` | The atelier loop video (clip 5), krewe-atelier-loop.mp4 |
 | `RAISED_SHEET_URL` | Live total. Publish a Google Sheet to the web as CSV and paste the link; the page reads the first number in it every minute and the strand fills to match. Leave empty to use `RAISED` |
 | `AGAPE_DONATE_URL` | Agape's direct giving link. Turns on the Give directly to Agape button |
 | `TEE_FRONT`, `TEE_BACK` | The tee images, front and back (`krewe-tee-front.webp`, `krewe-tee-back.webp`). The Tee section shows once `TEE_FRONT` is set |
 | `TEE_DETAILS` | Optional close ups of the print, shown beside the size chart, e.g. `{src:'krewe-tee-detail-front.jpg', cap:'FRONT, UP CLOSE'}` |
 | `TEE_SIZES` | The size chart line, `['S','M','L','XL','2XL','3XL']`. Change it to match the shirt blank |
-| `FOUNDING` | Founding Krewe names, shown as beads with a count out of 30 |
+| `FOUNDING` | Founding Krewe names, shown as engraved brass plaques with a count out of 30 |
 | `PARTNERS` | Partner logos for the thank you strip, e.g. `{name:'Aguasol', logo:'partner-aguasol.png', url:'https://...'}`. Hidden while empty |
 
 ## How the opening works
@@ -68,6 +68,17 @@ Screens close to square or wider get this scene. Phone shaped screens currently 
 | krewe-tee-front.webp, krewe-tee-back.webp | The tee for the page: front (Atlas) and back (the Krewe's street), 2560 x 2418, transparent, same canvas and scale |
 | krewe-tee-front.png, krewe-tee-back.png | Masters of the same two images (transparent PNG, sRGB, about 3% margin, no shadow). Not loaded by the page; keep them for reuse |
 | krewe-tee-detail-front.jpg, krewe-tee-detail-back.jpg | Close ups of the front and back print, shown beside the size chart |
+| krewe-balcony.jpg | The Strand: the flyer's balcony (Agape plaque engraved), the tracker's base painting |
+| krewe-balcony-lanterns.webp | The wall lanterns lit, an overlay shown at the $5,000 goal |
+| krewe-balcony-street.webp | The street's gas lamps lit, an overlay shown at the $10,000 stretch goal |
+| krewe-beads.webp | The painted beads, a sprite of 8 columns (4 unlit, 4 lit) by 4 rows (plum, emerald, gold, Founding gold) |
+| krewe-medallion.webp | The Krewe de 30 medallion, unlit and lit side by side |
+| krewe-line.jpg | The Plan: the second line painting, seven marchers |
+| krewe-parade-1.webp to krewe-parade-7.webp | The Plan on laptops: the seven stop paintings, one per marcher (1600 x 900) |
+| krewe-parade-loop1.mp4 to krewe-parade-loop6.mp4 | The dancing loop at each stop, I to VI. Each starts and ends on its stop painting |
+| krewe-parade-move1.mp4 to krewe-parade-move6.mp4 | One scroll forward: the line dances forward one marcher (move N goes from stop N to stop N+1) |
+| krewe-parade-back1.mp4 to krewe-parade-back6.mp4 | The same moves in reverse, for scrolling back up |
+| krewe-parade-finale.mp4, krewe-parade-beckon.mp4 | Stop VII: the plum parasol dancer spins to face the viewer and waves them in (plays once), then her beckon loops |
 | krewe-og.jpg | Link preview image (1200 x 630), used by `og:image` and `twitter:image` at https://theatlasstudios.com/krewe/krewe-og.jpg |
 
 ## Changes made on the live site (keep these in future versions)
@@ -106,3 +117,11 @@ The live `index.html` at theatlasstudios.com/krewe has these edits on top of thi
     - **The Tee** (`#tee`, velvet, still right after the ticket cards, so on laptops it follows Be First in Line). The shirts are now the hero: front and back at full content width (front on the left, back slightly larger on the right, labelled FRONT and BACK), built from new 2560 x 2418 transparent images made from the 300 dpi print files, so the art is sharp. On phones they stack vertically. Below them, three columns (one on phones): the unchanged copy ("THE KREWE DE 30 TEE", "Atlas on the front, the Krewe's street on the back. A limited run made for the night.", "Included with The Court and every tier above it."), a size chart line (S, M, L, XL, 2XL, 3XL, from `TEE_SIZES`) with "Unisex fit. You pick your size when you buy your ticket; sizes are chosen at checkout." (no size picker), and two close ups of the print. `TEE_IMAGE` and `krewe-tee.webp` are replaced by `TEE_FRONT`, `TEE_BACK`, `TEE_DETAILS` and `TEE_SIZES`; `krewe-tee.webp` is no longer used and can come out of the deploy and `vercel.json`. The old `#teeimg` id is gone (new: `#teefront`, `#teeback`, `#teesizes`, `#teedet`).
     - **Fix:** the hidden notification pill (`.toast`) no longer peeks a few pixels above the bottom of the screen when it's empty.
     - Nothing else changed: the scene engine, move timing, video files, Be First in Line, The Strand, The Plan, the tiers and the FAQ are as they were. No new prices.
+24. **The Strand and The Plan redesigned (Jan 1, 2027).**
+    - **The Strand** (`#tracker`) is now the flyer's balcony, painted close up. Fifty painted beads are draped along the railing, one per $100, so the strand is full at the $5,000 goal. They light from both ends toward the gold Krewe de 30 medallion at the center; the first ten to light (five at each end) are the Founding Krewe's solid gold, the rest alternate plum, emerald and gold. At $5,000 the medallion glows and the wall lanterns light (`krewe-balcony-lanterns.webp`); at $10,000 the gas lamps down the street light (`krewe-balcony-street.webp`). The line under the total reads "OF $5,000 GOAL", then "OF $10,000 STRETCH GOAL", then "STRETCH GOAL REACHED". The sub line is now "Every bead is $100 for Agape" (it was $200). The brass plaque above the medallion carries Agape's logo and "EST. 1997"; tapping it opens a small card ("This house belongs to Agape Youth & Family Center. Every bead lights their next 30 years."). `RAISED`, `RAISED_SHEET_URL`, the LIVE dot, the count up and Give directly to Agape work as before. On phones the balcony is wider than the screen and pans sideways ("Swipe along the balcony"), opening on the medallion.
+    - **The Plan** (`#plan`) is a second line parade. **On laptops it is animated:** the section fills the screen and the parade holds in place while you scroll. One small scroll (wheel, swipe, arrow key or the SCROLL cue) dances the whole line forward one marcher; one scroll up plays it back. Front to back, the tuba is I, The Need; the gold parasol dancer II, The Krewe; the trombone III, The Campaign; the bass drum with the cymbal IV, The Feast; the trumpet V, The Shop; the emerald parasol dancer VI, The Giving; and the plum parasol dancer VII, The Reveal. At each stop the dancers keep dancing in place (a loop), "The Plan" sits on the painting in Pinyon Script, and one text box in the top right fades to that step's numeral, dates, DONE, HAPPENING NOW or COMING UP, name, copy and the ◆ sponsor visibility mark. At VII she spins to face the viewer and waves them in, then keeps beckoning, and the box adds a Join the Krewe button that plays back to the mask wall. Seven numeral beads at the bottom left show where you are; click one to jump there. SKIP THE PARADE (bottom right) goes straight to the next section. At either end of the parade the page scrolls on as normal, and a fast scroll that flies past the section settles on it. The parade starts when the section comes into view and pauses when it leaves. All clips dance at the same tempo, and every clip starts and ends on its stop painting, so each scroll hands off with no jump; a scroll in the middle of a loop dissolves into the move over 0.4 s. Videos load a step ahead as you go (about 2 MB per step). With reduced motion on, the stops change as stills. **On phones** The Plan is still the full painting with the seven marchers (all in full color), panning sideways, with the numerals on the cobblestones and the same text box; tap a marcher for its step. The animated phone version comes next. The dates and copy still come from the `steps` list (unchanged).
+    - **The Founding Krewe** names show as engraved brass plaques instead of bead pills, and the sub line is "The first thirty names, engraved".
+    - **Skip the scenes.** A SKIP THE SCENES button sits at the bottom right of the opening scene on laptops and phones, once the march has played, and stays until the last stop. It takes returning visitors straight to the first section below (on laptops the scene settles on the finale first, so scrolling back up works as usual).
+    - The page description meta tag mentions the balcony tracker and the second line.
+    - New files, all to add to the deploy and to `vercel.json`: `krewe-balcony.jpg`, `krewe-balcony-lanterns.webp`, `krewe-balcony-street.webp`, `krewe-beads.webp`, `krewe-medallion.webp`, `krewe-line.jpg`, `krewe-parade-1.webp` through `krewe-parade-7.webp`, `krewe-parade-loop1.mp4` through `krewe-parade-loop6.mp4`, `krewe-parade-move1.mp4` through `krewe-parade-move6.mp4`, `krewe-parade-back1.mp4` through `krewe-parade-back6.mp4`, `krewe-parade-finale.mp4` and `krewe-parade-beckon.mp4` (32 files).
+    - Nothing else changed: the scene engine, move timing, video files, Be First in Line, the tiers, the tee and the FAQ are as they were. No new prices.
