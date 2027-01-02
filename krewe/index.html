@@ -145,7 +145,7 @@ p{margin:0 0 14px;max-width:62ch}
  .maskx .lim2:empty{display:none}
  .maskx .fine2{font:italic 500 clamp(13px,calc(var(--vw,1vw) * .95),15px)/1.5 Montserrat,sans-serif;color:#5a2a52;margin:0 0 12px;max-width:30em}
  .maskx .fine2:empty{display:none}
- #title2{display:block;position:absolute;left:30%;top:5.6%;width:48%;text-align:center;z-index:4;pointer-events:none;opacity:0;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat}
+ #title2{display:block;position:absolute;left:30%;top:65%;width:48%;text-align:center;z-index:4;pointer-events:none;opacity:0;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat}
  #title2.go{opacity:1;animation:brush 2.6s cubic-bezier(.5,0,.3,1) forwards}
  #title2::before{content:"";position:absolute;left:-8%;right:-8%;top:-14%;bottom:-6%;background:radial-gradient(closest-side,rgba(255,238,228,.82),rgba(255,238,228,.5) 55%,transparent);z-index:-1}
  #title2 .fn{font:400 7.2cqw/1 "Pinyon Script",cursive;color:#5e2248;margin:0;letter-spacing:0;text-transform:none;-webkit-text-stroke:.16cqw #5e2248;paint-order:stroke fill;text-shadow:.05cqw .07cqw 0 #d9a943,-.04cqw -.03cqw 0 #f6d488,0 0 .7cqw rgba(255,244,234,.95),.12cqw .16cqw .2cqw rgba(58,20,40,.35)}
@@ -431,6 +431,12 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
 .balc.goal .bl1,.balc.stretch .bl2{opacity:1}
 .bd{position:absolute;width:1.7%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:url(krewe-beads.webp) 0 0/800% 400% no-repeat;filter:saturate(.55) brightness(.62) drop-shadow(.14cqw .2cqw .14cqw rgba(40,15,30,.5));transition:filter .7s}
 .bd.on{filter:drop-shadow(0 0 .45cqw var(--g)) drop-shadow(0 0 .12cqw var(--g)) drop-shadow(.14cqw .2cqw .14cqw rgba(40,15,30,.35))}
+.bd::after{content:"";position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(closest-side,var(--g),transparent);opacity:0;pointer-events:none;mix-blend-mode:screen}
+.bd.on::after{animation:twk 3.8s ease-in-out var(--d,0s) infinite}
+.bd.next::after{--g:#ffd36a;animation:nxt 2.4s ease-in-out infinite}
+@keyframes twk{0%,62%,100%{opacity:0}78%{opacity:.8}}
+@keyframes nxt{0%,100%{opacity:.08}50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){.bd::after{animation:none!important}}
 .medal{position:absolute;left:56.25%;top:47.27%;width:5.99%;aspect-ratio:240/277;filter:drop-shadow(.2cqw .35cqw .25cqw rgba(40,15,30,.5))}
 .medal i{position:absolute;inset:0;background:url(krewe-medallion.webp) 0 0/200% 100% no-repeat}
 .medal i+i{background-position:100% 0;opacity:0;transition:opacity 1.6s}
@@ -784,6 +790,8 @@ io.observe(balc);
 function paintBeads(amount){
   const n=Math.min(NB,Math.floor(amount/BEAD)), lit=new Set(ORDER.slice(0,n));
   bds.forEach((b,j)=>{ const on=lit.has(j); if(b.classList.contains('on')!==on){ b.classList.toggle('on',on); spriteAt(b,on); } });
+  ORDER.forEach((j,i)=>bds[j].style.setProperty('--d',(i%25*0.11)+'s'));   // the shimmer runs from both ends toward the medallion
+  bds.forEach(b=>b.classList.remove('next')); if(n<NB) bds[ORDER[n]].classList.add('next');   // the next $100 lights this one
   balc.classList.toggle('goal',amount>=GOAL); balc.classList.toggle('stretch',amount>=STRETCH);
 }
 function label(amount){
