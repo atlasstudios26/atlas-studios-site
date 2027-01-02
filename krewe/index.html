@@ -25,8 +25,8 @@
 (function(){const d=document.documentElement;function u(){d.style.setProperty('--vw',(d.clientWidth/100)+'px');d.style.setProperty('--vh',(innerHeight/100)+'px')}u();addEventListener('resize',u);addEventListener('orientationchange',u);addEventListener('DOMContentLoaded',u)})();
 </script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4e6df,#1d1018);--ink:light-dark(#2e1a26,#f1e4dc);--soft:light-dark(#674c59,#cdb4bf);--plum:light-dark(#5a2a52,#e0b4d8);--gold:light-dark(#94661c,#e0b45e);--line:light-dark(#e0cbc2,#47293f);--wash:light-dark(rgba(244,230,223,.86),rgba(29,16,24,.9));--ivory:#f3ece2;--vgold:#d9ad55;--velvet:#150b11}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#f4e6df,#1d1018);--ink:light-dark(#2e1a26,#f1e4dc);--soft:light-dark(#674c59,#cdb4bf);--plum:light-dark(#5a2a52,#e0b4d8);--gold:light-dark(#94661c,#e0b45e);--line:light-dark(#e0cbc2,#47293f);--wash:light-dark(rgba(244,230,223,.86),rgba(29,16,24,.9));--ivory:#f3ece2;--vgold:#d9ad55;--velvet:#150b11}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
@@ -217,7 +217,7 @@ p{margin:0 0 14px;max-width:62ch}
       <h2 class="big30">Avery turns 30.<span>So does Agape.</span></h2>
       <svg viewBox="0 0 420 14" preserveAspectRatio="none" aria-hidden="true"><path class="thread" d="M2 8 C 80 2, 160 13, 240 7 S 380 4, 418 8"/></svg>
       <p>Since 1997, Agape Youth &amp; Family Center has walked alongside families in northwest Atlanta through after school programs, school support and mentoring that can last from elementary school to graduation.</p>
-      <p class="steps3">Tickets cover the night <b>◆</b> Net proceeds go to Agape <b>◆</b> Every dollar becomes new clothes</p>
+      <p class="steps3">Tickets cover the night <b>◆</b> Net proceeds go to Agape <b>◆</b> The total is revealed at the Feast</p>
     </div>
     <div class="storyx feastx" id="feastx">
       <p class="k">THE FEAST · SATURDAY, FEBRUARY 6</p>
@@ -375,6 +375,120 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
     <button class="btn ghost share" type="button">Share with your krewe</button>
   </div>
 </section>
+<section id="whofor" class="plaster">
+  <h2>Who It's For</h2>
+  <p class="sub">Avery turns 30. <em>So does Agape.</em></p>
+  <div class="who">
+    <div class="whot">
+      <img class="wlogo" id="wlogo" alt="Agape Youth &amp; Family Center" hidden>
+      <p class="wlead">Avery and Agape were both born in 1997. Thirty years later, one birthday throws a party for the other.</p>
+      <p>Agape Youth &amp; Family Center began as an outreach of Trinity Presbyterian Church in northwest Atlanta. For thirty years it has walked alongside families, helping them discover and embrace their full potential.</p>
+      <ul class="wpill"><li><b>After school</b>programs every week</li><li><b>School support</b>from the classroom to home</li><li><b>Mentoring</b>from elementary school to graduation</li></ul>
+      <p class="wnote">Once the night is paid for, every dollar left goes to Agape. The final total is revealed live at the Feast. Learn more at <a href="https://www.agapeatlanta.org" target="_blank" rel="noopener">agapeatlanta.org</a>.</p>
+    </div>
+    <div class="wph" id="wph" hidden></div>
+  </div>
+</section>
+<style>
+.who{display:grid;gap:32px 56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.wlogo{display:block;height:56px;width:auto;margin:0 0 18px}
+.wlead{font:italic 500 clamp(22px,calc(var(--vw,1vw) * 2.4),30px)/1.3 "Cormorant Garamond",serif;color:var(--plum);max-width:34ch}
+.wpill{list-style:none;padding:0;margin:22px 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.wpill li{border-top:2px solid var(--gold);padding-top:10px;color:var(--soft);font-size:14px}
+.wpill b{display:block;font:600 22px/1.2 "Cormorant Garamond",serif;color:var(--plum)}
+.wnote{font-size:15px;color:var(--soft)}.wnote a{color:var(--plum)}
+.wph{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.wph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;box-shadow:0 12px 26px rgba(60,30,40,.18)}
+.wph img:first-child{grid-column:1/3;aspect-ratio:16/10}
+.wlogo[hidden],.wph[hidden]{display:none}
+.fkrow{margin:34px 0 30px;padding-top:26px;border-top:1px solid rgba(217,173,85,.25)}
+.fkrow .k2{margin:0 0 8px}
+.fkrow #fke{color:#cdbfb3}
+.fkrow .fkc{color:var(--vgold)}
+.ploc{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 22px;padding:0;list-style:none}
+.ploc li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:600 12px Montserrat,sans-serif;letter-spacing:.1em;color:var(--soft)}
+.chip{display:inline-block;margin:0 0 18px;padding:6px 14px;border-radius:999px;background:var(--plum);color:#fbf3ee;font:700 11px Montserrat,sans-serif;letter-spacing:.18em}
+</style>
+<section id="tracker" class="velvet">
+  <div class="stxt1">
+  <p class="livek"><i></i>LIVE FUNDRAISING TRACKER</p>
+  <h2>The Strand</h2>
+  <p class="sub">Every bead is <em>$100</em> raised</p>
+  <div class="raised"><b id="raised">$0</b><span id="of">OF $5,000 GOAL</span></div>
+  <p class="livel">This strand updates live as tickets and gifts come in. Watch it fill.</p>
+  <p class="swipe" aria-hidden="true">SWIPE ALONG THE BALCONY</p>
+  </div>
+  <div class="balcwrap" id="balcwrap">
+    <div class="balc" id="balc">
+      <img src="krewe-balcony.jpg" alt="Painting of a cream French Quarter house with purple shutter doors and a black iron balcony, a strand of plum, emerald and gold beads draped along the railing with a gold Krewe de 30 medallion at its center, and a brass Agape plaque on the wall" width="1536" height="1024" loading="lazy" decoding="async">
+      <img class="bl1" src="krewe-balcony-lanterns.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+      <img class="bl2" src="krewe-balcony-street.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+      <div id="beads" aria-hidden="true"><i class="bd" style="left:31.64%;top:48.89%"></i><i class="bd" style="left:32.43%;top:51.15%"></i><i class="bd" style="left:33.33%;top:53.38%"></i><i class="bd" style="left:34.37%;top:55.52%"></i><i class="bd" style="left:35.56%;top:57.35%"></i><i class="bd" style="left:37.03%;top:58.75%"></i><i class="bd" style="left:38.72%;top:59.16%"></i><i class="bd" style="left:40.37%;top:58.32%"></i><i class="bd" style="left:41.73%;top:56.7%"></i><i class="bd" style="left:42.84%;top:54.76%"></i><i class="bd" style="left:43.81%;top:52.62%"></i><i class="bd" style="left:44.68%;top:50.36%"></i><i class="bd" style="left:45.47%;top:48.0%"></i><i class="bd" style="left:46.19%;top:49.64%"></i><i class="bd" style="left:47.01%;top:52.0%"></i><i class="bd" style="left:47.9%;top:54.17%"></i><i class="bd" style="left:48.97%;top:56.26%"></i><i class="bd" style="left:50.23%;top:58.01%"></i><i class="bd" style="left:51.81%;top:59.09%"></i><i class="bd" style="left:53.52%;top:58.87%"></i><i class="bd" style="left:55.0%;top:57.53%"></i><i class="bd" style="left:56.2%;top:55.64%"></i><i class="bd" style="left:57.19%;top:53.55%"></i><i class="bd" style="left:58.08%;top:51.25%"></i><i class="bd" style="left:58.87%;top:48.89%"></i><i class="bd" style="left:59.59%;top:48.78%"></i><i class="bd" style="left:60.34%;top:51.06%"></i><i class="bd" style="left:61.2%;top:53.3%"></i><i class="bd" style="left:62.19%;top:55.45%"></i><i class="bd" style="left:63.36%;top:57.35%"></i><i class="bd" style="left:64.8%;top:58.77%"></i><i class="bd" style="left:66.51%;top:59.13%"></i><i class="bd" style="left:68.09%;top:58.19%"></i><i class="bd" style="left:69.42%;top:56.43%"></i><i class="bd" style="left:70.48%;top:54.4%"></i><i class="bd" style="left:71.41%;top:52.18%"></i><i class="bd" style="left:72.23%;top:49.85%"></i><i class="bd" style="left:72.95%;top:47.77%"></i><i class="bd" style="left:73.72%;top:50.16%"></i><i class="bd" style="left:74.57%;top:52.45%"></i><i class="bd" style="left:75.48%;top:54.55%"></i><i class="bd" style="left:76.6%;top:56.59%"></i><i class="bd" style="left:77.93%;top:58.26%"></i><i class="bd" style="left:79.51%;top:59.14%"></i><i class="bd" style="left:81.23%;top:58.77%"></i><i class="bd" style="left:82.7%;top:57.35%"></i><i class="bd" style="left:83.9%;top:55.45%"></i><i class="bd" style="left:84.88%;top:53.38%"></i><i class="bd" style="left:85.76%;top:51.15%"></i><i class="bd" style="left:86.56%;top:48.78%"></i></div>
+      <i class="medal" aria-hidden="true"><i></i><i></i></i>
+      <button class="plq" id="plq" type="button" aria-expanded="false" aria-controls="plqcard" aria-label="The brass plaque: Agape Youth and Family Center, established 1997"></button>
+      <div class="plqcard" id="plqcard" hidden><b>AGAPE · EST. 1997</b>This house belongs to Agape Youth &amp; Family Center. Every bead lights their next 30 years.</div>
+    </div>
+  </div>
+  <div class="stxt2">
+  <div class="legend"><span id="lg0">$0</span><span id="lg1">$5,000 GOAL · THE LANTERNS LIGHT</span><span id="lg2">$10,000 STRETCH · THE WHOLE STREET LIGHTS UP</span></div>
+  <p class="note" style="color:#cdbfb3"><span class="live" id="live" hidden>LIVE</span>Every ticket, gift and sponsorship counts toward the total raised, and a bead lights for every $100. Once the night is paid for, every dollar left goes to Agape. The final total is revealed live at the Feast. The gold beads at each end belong to the Founding Krewe.</p>
+  </div>
+  <div class="stxt3">
+  <div class="fkrow">
+    <p class="k2">THE FOUNDING KREWE</p>
+    <p class="fkc" id="fkc"></p>
+    <div class="fk" id="fk"></div>
+    <p id="fke">Thirty friends, $100 each, before the doors open. Entry to the Feast, the Krewe de 30 tee, the custom beads and your name on a gold bead in the Strand.</p>
+    <a class="btn gold" href="mailto:averyjordanj@gmail.com?subject=Join%20the%20Founding%20Krewe">Join the Founding Krewe</a>
+  </div>
+  <div class="give">
+    <a class="btn gold" id="give" href="#" aria-disabled="true">Give directly to Agape</a>
+    <p class="note" id="givenote" style="color:#cdbfb3;margin:0">Direct, tax deductible gifts go straight to Agape Youth &amp; Family Center. A direct gift does not include entry to the Feast. Link coming soon.</p>
+  </div>
+  </div>
+</section>
+<section id="plan" class="velvet" style="padding-top:0">
+  <h2 class="sr">The Plan</h2>
+  <div class="pvid" id="pvid">
+    <div class="art3">
+      <img id="pstill" src="krewe-parade-1.webp" alt="Painting of a New Orleans second line dancing down a French Quarter street, led by a tuba player" width="1600" height="900" loading="lazy" decoding="async">
+      <video id="ploop" muted playsinline preload="none"></video>
+      <video id="pmove" muted playsinline preload="none"></video>
+    </div>
+    <p class="ptitle" aria-hidden="true">The Plan<span>THE TIMELINE</span></p>
+    <div class="pbox" id="pcard" aria-live="polite"></div>
+    <div class="prail" id="prail" aria-label="The seven steps of the plan"></div>
+    <a class="cue" id="pcue" href="#plan"><span>SCROLL</span><i></i></a>
+    <button class="skip" id="pskip" type="button" aria-label="Skip the parade and go to the next section">SKIP THE PARADE <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  </div>
+  <div class="linestage">
+    <div class="linewrap" id="linewrap">
+      <div class="line" id="line">
+        <img src="krewe-line.jpg" alt="Painting of a second line parade dancing down a French Quarter street, seen from the side, led by a tuba player, followed by a dancer with a gold parasol, a trombone player, a bass drummer with a cymbal, a trumpet player, a dancer with an emerald parasol and a dancer with a plum parasol" width="1536" height="1024" loading="lazy" decoding="async">
+        
+        <i class="spot" id="spot" hidden></i>
+        <button class="mr" type="button" data-i="6" style="left:0.0%;top:32.031%;width:16.927%;height:47.07%" aria-label="VII, The Reveal"></button><button class="mr" type="button" data-i="5" style="left:14.648%;top:32.91%;width:16.797%;height:46.094%" aria-label="VI, The Giving"></button><button class="mr" type="button" data-i="4" style="left:29.102%;top:34.082%;width:13.021%;height:47.559%" aria-label="V, The Shop"></button><button class="mr" type="button" data-i="3" style="left:39.909%;top:28.125%;width:18.685%;height:51.66%" aria-label="IV, The Feast"></button><button class="mr" type="button" data-i="2" style="left:56.641%;top:34.082%;width:17.383%;height:45.312%" aria-label="III, The Campaign"></button><button class="mr" type="button" data-i="1" style="left:69.01%;top:30.273%;width:16.602%;height:49.023%" aria-label="II, The Krewe"></button><button class="mr" type="button" data-i="0" style="left:83.984%;top:30.469%;width:16.016%;height:48.633%" aria-label="I, The Need"></button>
+        <div id="labels"></div>
+      </div>
+    </div>
+    <p class="ptitle" aria-hidden="true">The Plan<span>THE TIMELINE</span></p>
+    <div class="pbox" id="plancard" aria-live="polite"></div>
+  </div>
+  <div class="visrow"><p class="vis">◆ SPONSOR VISIBILITY</p><i class="logo" aria-hidden="true"></i></div>
+</section>
+<section id="tee" class="velvet" hidden>
+  <h2>The Tee</h2>
+  <p class="sub">Made for <em>the night</em></p>
+  <div class="teestage">
+    <figure class="tf"><img id="teefront" alt="Front of the Krewe de 30 tee: Atlas kneeling and holding up the Atlas Creative Studios monogram, in black line art with a plum, green and gold bead necklace" width="2560" height="2418" decoding="async"><figcaption>FRONT</figcaption></figure>
+    <figure class="tb"><img id="teeback" alt="Back of the Krewe de 30 tee: Krewe de 30 lettered in plum over a line art French Quarter street with a lamppost, a balcony and a second line parade, with the Agape logo below" width="2560" height="2418" decoding="async"><figcaption>BACK</figcaption></figure>
+  </div>
+  <div class="teeinfo">
+    <div><p class="k2">THE KREWE DE 30 TEE</p><p class="teed">Atlas on the front, the Krewe's street on the back. A limited run made for the night.</p><p class="teet">Included with Royal Court, The Crown and the Founding Krewe. Tee tickets close January 27.</p></div>
+    <div class="sizes"><p class="k2">SIZES</p><ul id="teesizes"></ul><p class="szn">Unisex fit. You pick your size when you buy your ticket; sizes are chosen at checkout.</p></div>
+    <div class="teedet" id="teedet"></div>
+  </div>
+</section>
 
 <style>
 /* the tee: its own velvet panel, the shirts are the hero */
@@ -398,26 +512,14 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
 .teedet figure{margin:0}
 .teedet img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;box-shadow:0 10px 22px rgba(0,0,0,.35)}
 .teedet figcaption{margin-top:6px;font:600 10px Montserrat,sans-serif;letter-spacing:.24em;color:#cdbfb3}
-#tee + #tracker{border-top:1px solid rgba(217,173,85,.22)}
+#plan + #tee{border-top:1px solid rgba(217,173,85,.22)}
 @media(max-width:900px){
  .teestage{left:auto;translate:none;width:auto;display:flex;flex-direction:column;gap:22px;align-items:center}
  .teestage .tf,.teestage .tb{width:min(100%,560px);margin:0}
  .teeinfo{grid-template-columns:1fr}
 }
 </style>
-<section id="tee" class="velvet" hidden>
-  <h2>The Tee</h2>
-  <p class="sub">Made for <em>the night</em></p>
-  <div class="teestage">
-    <figure class="tf"><img id="teefront" alt="Front of the Krewe de 30 tee: Atlas kneeling and holding up the Atlas Creative Studios monogram, in black line art with a plum, green and gold bead necklace" width="2560" height="2418" decoding="async"><figcaption>FRONT</figcaption></figure>
-    <figure class="tb"><img id="teeback" alt="Back of the Krewe de 30 tee: Krewe de 30 lettered in plum over a line art French Quarter street with a lamppost, a balcony and a second line parade, with the Agape logo below" width="2560" height="2418" decoding="async"><figcaption>BACK</figcaption></figure>
-  </div>
-  <div class="teeinfo">
-    <div><p class="k2">THE KREWE DE 30 TEE</p><p class="teed">Atlas on the front, the Krewe's street on the back. A limited run made for the night.</p><p class="teet">Included with Royal Court, The Crown and the Founding Krewe. Tee tickets close January 27.</p></div>
-    <div class="sizes"><p class="k2">SIZES</p><ul id="teesizes"></ul><p class="szn">Unisex fit. You pick your size when you buy your ticket; sizes are chosen at checkout.</p></div>
-    <div class="teedet" id="teedet"></div>
-  </div>
-</section>
+
 
 <style>
 /* the strand: the flyer's balcony, fifty painted beads at $100 each */
@@ -464,6 +566,11 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
  #tracker .note{margin:14px 0 0}
  #tracker .give{margin-top:18px}
  #tracker .raised b{font-size:clamp(40px,calc(var(--vw,1vw) * 3.6),60px)}
+ #tracker{grid-template-rows:minmax(0,calc(var(--vh,1vh) * 50)) minmax(0,calc(var(--vh,1vh) * 50)) auto;min-height:0}
+ #tracker .stxt3{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 56px;align-items:start;padding:clamp(36px,calc(var(--vh,1vh) * 6),72px) max(28px,calc((var(--vw,1vw) * 100 - 1500px) / 2 + 28px)) clamp(48px,calc(var(--vh,1vh) * 8),96px) 0;border-top:1px solid rgba(217,173,85,.22)}
+ #tracker .stxt3 .fkrow,#tracker .stxt3 .give{margin:0}
+ #tracker .stxt3 .fkrow{border-top:0;padding-top:0}
+ #tracker .stxt3 .give{flex-direction:column;align-items:flex-start}
 }
 .swipe{display:none;font:600 10px Montserrat;letter-spacing:.24em;color:#cdbfb3;margin:0 0 6px}
 .live{display:inline-flex;align-items:center;gap:6px;margin-right:10px;font:700 11px Montserrat;letter-spacing:.18em;color:#e0b45e}
@@ -480,35 +587,7 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
  .legend{flex-direction:column;gap:4px}
 }
 </style>
-<section id="tracker" class="velvet">
-  <div class="stxt1">
-  <p class="livek"><i></i>LIVE FUNDRAISING TRACKER</p>
-  <h2>The Strand</h2>
-  <p class="sub">Every bead is <em>$100</em> raised</p>
-  <div class="raised"><b id="raised">$0</b><span id="of">OF $5,000 GOAL</span></div>
-  <p class="livel">This strand updates live as tickets and gifts come in. Watch it fill.</p>
-  <p class="swipe" aria-hidden="true">SWIPE ALONG THE BALCONY</p>
-  </div>
-  <div class="balcwrap" id="balcwrap">
-    <div class="balc" id="balc">
-      <img src="krewe-balcony.jpg" alt="Painting of a cream French Quarter house with purple shutter doors and a black iron balcony, a strand of plum, emerald and gold beads draped along the railing with a gold Krewe de 30 medallion at its center, and a brass Agape plaque on the wall" width="1536" height="1024" loading="lazy" decoding="async">
-      <img class="bl1" src="krewe-balcony-lanterns.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
-      <img class="bl2" src="krewe-balcony-street.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
-      <div id="beads" aria-hidden="true"><i class="bd" style="left:31.64%;top:48.89%"></i><i class="bd" style="left:32.43%;top:51.15%"></i><i class="bd" style="left:33.33%;top:53.38%"></i><i class="bd" style="left:34.37%;top:55.52%"></i><i class="bd" style="left:35.56%;top:57.35%"></i><i class="bd" style="left:37.03%;top:58.75%"></i><i class="bd" style="left:38.72%;top:59.16%"></i><i class="bd" style="left:40.37%;top:58.32%"></i><i class="bd" style="left:41.73%;top:56.7%"></i><i class="bd" style="left:42.84%;top:54.76%"></i><i class="bd" style="left:43.81%;top:52.62%"></i><i class="bd" style="left:44.68%;top:50.36%"></i><i class="bd" style="left:45.47%;top:48.0%"></i><i class="bd" style="left:46.19%;top:49.64%"></i><i class="bd" style="left:47.01%;top:52.0%"></i><i class="bd" style="left:47.9%;top:54.17%"></i><i class="bd" style="left:48.97%;top:56.26%"></i><i class="bd" style="left:50.23%;top:58.01%"></i><i class="bd" style="left:51.81%;top:59.09%"></i><i class="bd" style="left:53.52%;top:58.87%"></i><i class="bd" style="left:55.0%;top:57.53%"></i><i class="bd" style="left:56.2%;top:55.64%"></i><i class="bd" style="left:57.19%;top:53.55%"></i><i class="bd" style="left:58.08%;top:51.25%"></i><i class="bd" style="left:58.87%;top:48.89%"></i><i class="bd" style="left:59.59%;top:48.78%"></i><i class="bd" style="left:60.34%;top:51.06%"></i><i class="bd" style="left:61.2%;top:53.3%"></i><i class="bd" style="left:62.19%;top:55.45%"></i><i class="bd" style="left:63.36%;top:57.35%"></i><i class="bd" style="left:64.8%;top:58.77%"></i><i class="bd" style="left:66.51%;top:59.13%"></i><i class="bd" style="left:68.09%;top:58.19%"></i><i class="bd" style="left:69.42%;top:56.43%"></i><i class="bd" style="left:70.48%;top:54.4%"></i><i class="bd" style="left:71.41%;top:52.18%"></i><i class="bd" style="left:72.23%;top:49.85%"></i><i class="bd" style="left:72.95%;top:47.77%"></i><i class="bd" style="left:73.72%;top:50.16%"></i><i class="bd" style="left:74.57%;top:52.45%"></i><i class="bd" style="left:75.48%;top:54.55%"></i><i class="bd" style="left:76.6%;top:56.59%"></i><i class="bd" style="left:77.93%;top:58.26%"></i><i class="bd" style="left:79.51%;top:59.14%"></i><i class="bd" style="left:81.23%;top:58.77%"></i><i class="bd" style="left:82.7%;top:57.35%"></i><i class="bd" style="left:83.9%;top:55.45%"></i><i class="bd" style="left:84.88%;top:53.38%"></i><i class="bd" style="left:85.76%;top:51.15%"></i><i class="bd" style="left:86.56%;top:48.78%"></i></div>
-      <i class="medal" aria-hidden="true"><i></i><i></i></i>
-      <button class="plq" id="plq" type="button" aria-expanded="false" aria-controls="plqcard" aria-label="The brass plaque: Agape Youth and Family Center, established 1997"></button>
-      <div class="plqcard" id="plqcard" hidden><b>AGAPE · EST. 1997</b>This house belongs to Agape Youth &amp; Family Center. Every bead lights their next 30 years.</div>
-    </div>
-  </div>
-  <div class="stxt2">
-  <div class="legend"><span id="lg0">$0</span><span id="lg1">$5,000 GOAL · THE LANTERNS LIGHT</span><span id="lg2">$10,000 STRETCH · THE WHOLE STREET LIGHTS UP</span></div>
-  <p class="note" style="color:#cdbfb3"><span class="live" id="live" hidden>LIVE</span>Every ticket, gift and sponsorship counts toward the total raised, and a bead lights for every $100. Once the night is paid for, every dollar left goes to Agape. The final total is revealed live at the Feast. The gold beads at each end belong to the Founding Krewe.</p>
-  <div class="give">
-    <a class="btn gold" id="give" href="#" aria-disabled="true">Give directly to Agape</a>
-    <p class="note" id="givenote" style="color:#cdbfb3;margin:0">Direct, tax deductible gifts go straight to Agape Youth &amp; Family Center. A direct gift does not include entry to the Feast. Link coming soon.</p>
-  </div>
-  </div>
-</section>
+
 
 
 <style>
@@ -578,61 +657,19 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
  .pbox{left:12px;right:12px;top:auto;bottom:12px;width:auto;padding:14px 16px}
 }
 </style>
-<section id="plan" class="velvet" style="padding-top:0">
-  <h2 class="sr">The Plan</h2>
-  <div class="pvid" id="pvid">
-    <div class="art3">
-      <img id="pstill" src="krewe-parade-1.webp" alt="Painting of a New Orleans second line dancing down a French Quarter street, led by a tuba player" width="1600" height="900" loading="lazy" decoding="async">
-      <video id="ploop" muted playsinline preload="none"></video>
-      <video id="pmove" muted playsinline preload="none"></video>
-    </div>
-    <p class="ptitle" aria-hidden="true">The Plan<span>THE TIMELINE</span></p>
-    <div class="pbox" id="pcard" aria-live="polite"></div>
-    <div class="prail" id="prail" aria-label="The seven steps of the plan"></div>
-    <a class="cue" id="pcue" href="#plan"><span>SCROLL</span><i></i></a>
-    <button class="skip" id="pskip" type="button" aria-label="Skip the parade and go to the next section">SKIP THE PARADE <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-  </div>
-  <div class="linestage">
-    <div class="linewrap" id="linewrap">
-      <div class="line" id="line">
-        <img src="krewe-line.jpg" alt="Painting of a second line parade dancing down a French Quarter street, seen from the side, led by a tuba player, followed by a dancer with a gold parasol, a trombone player, a bass drummer with a cymbal, a trumpet player, a dancer with an emerald parasol and a dancer with a plum parasol" width="1536" height="1024" loading="lazy" decoding="async">
-        
-        <i class="spot" id="spot" hidden></i>
-        <button class="mr" type="button" data-i="6" style="left:0.0%;top:32.031%;width:16.927%;height:47.07%" aria-label="VII, The Reveal"></button><button class="mr" type="button" data-i="5" style="left:14.648%;top:32.91%;width:16.797%;height:46.094%" aria-label="VI, The Giving"></button><button class="mr" type="button" data-i="4" style="left:29.102%;top:34.082%;width:13.021%;height:47.559%" aria-label="V, The Shop"></button><button class="mr" type="button" data-i="3" style="left:39.909%;top:28.125%;width:18.685%;height:51.66%" aria-label="IV, The Feast"></button><button class="mr" type="button" data-i="2" style="left:56.641%;top:34.082%;width:17.383%;height:45.312%" aria-label="III, The Campaign"></button><button class="mr" type="button" data-i="1" style="left:69.01%;top:30.273%;width:16.602%;height:49.023%" aria-label="II, The Krewe"></button><button class="mr" type="button" data-i="0" style="left:83.984%;top:30.469%;width:16.016%;height:48.633%" aria-label="I, The Need"></button>
-        <div id="labels"></div>
-      </div>
-    </div>
-    <p class="ptitle" aria-hidden="true">The Plan<span>THE TIMELINE</span></p>
-    <div class="pbox" id="plancard" aria-live="polite"></div>
-  </div>
-  <div class="visrow"><p class="vis">◆ SPONSOR VISIBILITY</p><i class="logo" aria-hidden="true"></i></div>
-</section>
+
 <style>
 .fk{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 22px}
 .fk span{display:inline-flex;align-items:center;min-height:40px;padding:8px 18px;border-radius:6px;background:linear-gradient(145deg,#ecca7d,#b4842f 45%,#e2bb68 70%,#9c6d22);color:#3a2408;font:700 15px/1.2 "Cormorant Garamond",serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.2),0 6px 14px rgba(60,30,0,.2);text-shadow:0 1px 0 rgba(255,240,200,.5)}
 .fkc{font:700 13px Montserrat;letter-spacing:.2em;color:var(--gold);margin:0 0 6px}
 </style>
-<section id="founding" class="plaster">
-  <h2>The Founding Krewe</h2>
-  <p class="sub">The first thirty names, <em>engraved</em></p>
-  <p class="fkc" id="fkc"></p>
-  <div class="fk" id="fk"></div>
-  <p id="fke">Thirty friends, $100 each, before the doors open. Entry to the Feast, the Krewe de 30 tee, the custom beads and your name on a gold bead in the Strand.</p>
-  <a class="btn" href="mailto:averyjordanj@gmail.com?subject=Join%20the%20Founding%20Krewe">Join the Founding Krewe</a>
-</section>
+
 
 <style>
 .cause{display:grid;gap:30px 56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .cause a{color:var(--plum)}
 </style>
-<section id="cause" class="plaster">
-  <h2>The Cause</h2>
-  <p class="sub">Who we <em>give</em> with</p>
-  <div class="cause">
-    <p>Agape Youth &amp; Family Center began in 1997 as an outreach of Trinity Presbyterian Church in northwest Atlanta. Its mission is to empower and support underserved families to discover and embrace their full potential, through after school programs, school support and mentoring that can last from elementary school to graduation.</p>
-    <p>Net proceeds from the Feast become new clothes for the families Agape serves, chosen from what they tell us they need, and handed out together on February 13. Learn more at <a href="https://www.agapeatlanta.org">agapeatlanta.org</a>.</p>
-  </div>
-</section>
+
 
 <style>
 #partners{border-top:1px solid var(--line)}
@@ -655,9 +692,11 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
   </div>
   <h2>Partner with Us</h2>
   <p class="sub">Put your brand <em>in the room</em></p>
+  <span class="chip">LOGOS DUE JANUARY 27</span>
+  <ul class="ploc" aria-label="Where your logo lives"><li>This page</li><li>The night's screen</li><li>The tee, from $1,000</li><li>The recap film</li></ul>
   <div class="pkgs" id="pkgs"></div>
   <a class="btn" href="mailto:averyjordanj@gmail.com?subject=Krewe%20de%2030%20sponsorship">Request the sponsor deck</a>
-  <p class="note">Or email <b>averyjordanj@gmail.com</b>. Logos due January 27 to make the tee and the night's screen.</p>
+  <p class="note">Or email <b>averyjordanj@gmail.com</b>.</p>
 </section>
 
 <style>
@@ -718,6 +757,8 @@ const TEE_BACK = 'krewe-tee-back.webp';
 const TEE_DETAILS = [];   // optional close ups of the print
 const TEE_SIZES = ['S','M','L','XL','2XL','3XL'];   // the size chart line
 const FOUNDING = [];           // Founding Krewe names, e.g. ['Jane Smith','The Brown Family']
+const AGAPE_LOGO = '';         // Agape's logo, e.g. 'krewe-agape-logo.png'. Hidden until set
+const AGAPE_PHOTOS = [];       // Agape photos (with their permission), e.g. [{src:'krewe-agape-1.jpg', alt:'Agape students at homework time'}]. First one runs wide
 const PARTNERS = [];           // partner logos, e.g. [{name:'Aguasol', logo:'partner-aguasol.png', url:'https://...'}]
 const GOAL = 5000, STRETCH = 10000;
 const PARTY = new Date('2027-02-06T20:00:00-05:00');
@@ -843,6 +884,9 @@ const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 document.getElementById('fk').innerHTML=FOUNDING.map(n=>`<span>${esc(n)}</span>`).join('');
 document.getElementById('fkc').textContent=`${Math.min(FOUNDING.length,30)} OF 30 FOUNDING MEMBERS`;
 if(FOUNDING.length) document.getElementById('fke').textContent=FOUNDING.length>=30?'The Founding Krewe is complete. Thank you.':`${30-FOUNDING.length} spots left at $100 each. Be part of the first strand.`;
+// Who It's For: Agape's logo and photos
+if(AGAPE_LOGO){ const l=document.getElementById('wlogo'); l.src=AGAPE_LOGO; l.hidden=false; }
+if(AGAPE_PHOTOS.length){ const w=document.getElementById('wph'); w.innerHTML=AGAPE_PHOTOS.slice(0,3).map(p=>`<img src="${esc(p.src)}" alt="${esc(p.alt||'Agape Youth and Family Center')}" loading="lazy" decoding="async">`).join(''); w.hidden=false; }
 // partner logos
 if(PARTNERS.length){ document.getElementById('logos').innerHTML=PARTNERS.map(p=>{ const inner=p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}">`:`<b>${esc(p.name)}</b>`;
   return p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a>`:`<span>${inner}</span>`; }).join(''); document.getElementById('thanks').hidden=false; }
@@ -1153,7 +1197,7 @@ ui();
   function jump(k){ if(busy||k===ps) return; if(Math.abs(k-ps)===1){ go(k>ps?1:-1); return; } busy=true; vL.classList.remove('on'); hideMove(); arriveP(k,0); }
   rb.forEach(b=>b.addEventListener('click',()=>jump(+b.dataset.i)));
   card.addEventListener('click',e=>{ const j=e.target.closest('#pjoin'); if(!j||!land()) return; e.preventDefault(); scrollTo(0,0); if(!marchDone){ vm.pause(); finishMarch(); } arrive(4); });
-  pskip.addEventListener('click',()=>{ skipUntil=performance.now()+1600; const n=$('founding'); (n&&n.offsetParent?n:psec.nextElementSibling).scrollIntoView({behavior:'smooth',block:'start'}); });
+  pskip.addEventListener('click',()=>{ skipUntil=performance.now()+1600; let n=psec.nextElementSibling; while(n&&(n.tagName!=='SECTION'||!n.offsetParent)) n=n.nextElementSibling; (n||psec).scrollIntoView({behavior:'smooth',block:'start'}); });
   const top=()=>psec.getBoundingClientRect().top;
   pcue.addEventListener('click',e=>{ if(!land()) return; e.preventDefault(); if(Math.abs(top())>4) scrollBy(0,top()); else go(1); });
   // start and pause with visibility
