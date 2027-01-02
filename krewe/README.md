@@ -143,12 +143,13 @@ The live `index.html` at theatlasstudios.com/krewe has these edits on top of thi
     - Good to Know: new answers for "Why The Feast Before the Fast?" and "Is it 21 and up?"; money answer rewritten.
     - The Feast beats: a custom Krewe de 30 strand for every guest.
     - (Built by the other project on the change 24 page and applied on top of the live page, so changes 25 to 29 are kept.)
-31. **The rest of the page (Jan 2, 2027).** index.html only, no new files.
-    - **New order after Be First in Line:** Who It's For, The Strand (with the Founding Krewe inside it), The Plan, The Tee, Partner with Us, Good to Know. The Founding Krewe and The Cause are no longer separate sections.
-    - **Who It's For** (`#whofor`, all devices): "Avery turns 30. So does Agape." The full circle line (both born in 1997), who Agape is, three pillars (after school, school support, mentoring), and the net proceeds line with a link to agapeatlanta.org. Agape's logo and up to three photos show once set: `AGAPE_LOGO` and `AGAPE_PHOTOS` at the top of the script (first photo runs wide). Use Agape's photos only with their permission.
-    - **The Founding Krewe inside The Strand:** the counter, the gold name plates (`FOUNDING`), what $100 gets, and the Join button sit under the balcony, beside Give directly to Agape. On laptops they form a full-width row below the one-screen balcony view (`.stxt3`), so the balcony still fits the screen; on phones they stack.
+31. **The rest of the page (Jan 2, 2027).** Built on the live page (changes 25 to 30 kept).
+    - **New order after Be First in Line:** Who It's For, The Strand (with the Founding Krewe inside it), The Plan, The Tee, Partner with Us, Good to Know. The separate Founding Krewe and Cause sections are gone.
+    - **Who It's For** (`#whofor`, on laptops and phones): "Avery turns 30. So does Agape.", the full circle line (both born in 1997), who Agape is, three pillars (after school, school support, mentoring), and the net proceeds line with a link to agapeatlanta.org. Agape's logo and up to three photos show once set: `AGAPE_LOGO` and `AGAPE_PHOTOS` at the top of the script (the first photo runs wide). Use Agape's photos only with their permission, and add each new file name to `vercel.json`.
+    - **The Founding Krewe inside The Strand** (`.fkrow` in `.stxt2`): "THE FOUNDING KREWE 0 OF 30", the gold name plates (`FOUNDING`), what $100 gets, and Join the Founding Krewe next to Give directly to Agape. On laptops The Strand's text column is wider (the balcony leaves 470 px) and sizes to its content, so it still fits one screen at 1280 x 800 and up.
     - **Partner with Us, simpler:** a "Logos due January 27" chip and a row showing where a logo lives (this page, the night's screen, the tee from $1,000, the recap film), then the three packages.
-    - **Light everywhere:** the plaster sections stay light on phones and laptops set to dark mode.
+    - **Palette knife plaster:** the light sections now sit on `krewe-plaster.jpg` (a seamless 1024 px tile, shown at 640 px under a light blush wash), matching the painted balcony and parade. `wall.jpg` is no longer used.
+    - **Light everywhere:** the plaster sections stay light on phones and laptops set to dark mode (`color-scheme:light`).
     - **Opening scene cause line:** "Every dollar becomes new clothes" is now "The total is revealed at the Feast" until what the money funds at Agape is confirmed.
     - **Skip the Parade** now jumps to the next section that's showing.
-    - (Built by the other project on its change 25 file and applied on top of the live page, so changes 25 to 30 are kept. New styles use the `--vw`/`--vh` variables from item 26.)
+    - New file: `krewe-plaster.jpg` (add to the deploy and to `vercel.json`).
