@@ -67,15 +67,15 @@ p{margin:0 0 14px;max-width:62ch}
 @keyframes brush{to{-webkit-mask-position:0 0;mask-position:0 0}}
 #dust{z-index:3;pointer-events:none}
 .veil{position:absolute;inset:0;background:#fff4e6;animation:veil 1.8s .1s ease-out forwards;pointer-events:none;z-index:5}
-.corners{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;gap:16px;padding:20px clamp(20px,calc(var(--vw,1vw) * 3),40px);font:500 11px/1.5 Montserrat,sans-serif;letter-spacing:.28em;color:#4a2c3e;z-index:6;transition:opacity .4s}
+.corners{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;gap:16px;padding:20px clamp(20px,calc(var(--vw,1vw) * 3),40px);font:700 12px/1.5 Montserrat,sans-serif;letter-spacing:.26em;color:#3a1f33;z-index:6;transition:opacity .4s}
 .corners span:last-child{text-align:right}
-.corners{text-shadow:0 0 10px rgba(255,240,225,.9),0 0 2px rgba(255,240,225,.9)}
-.cl{display:flex;gap:10px;align-items:center}.cl .logo{width:34px;flex:none;color:#3a1f33}
+.corners{text-shadow:0 0 12px rgba(255,242,230,1),0 0 5px rgba(255,242,230,1),0 0 2px rgba(255,242,230,1)}
+.cl{display:flex;gap:12px;align-items:center}.cl .logo{width:46px;flex:none;color:#6a0134;filter:drop-shadow(0 0 6px rgba(255,242,230,1)) drop-shadow(0 0 2px rgba(255,242,230,1))}
+.srail{display:none}
 .call{position:absolute;left:0;right:0;top:clamp(84px,13svh,150px);text-align:center;padding:0 20px;z-index:6;opacity:0;transform:translateY(14px);transition:opacity 1s,transform 1s}
 .call.on{opacity:1;transform:none}
-.std{font:600 12px Montserrat,sans-serif;letter-spacing:.32em;color:#8a5f1c;margin:0 0 6px}
 .ttl{width:min(calc(var(--vw,1vw) * 86),clamp(260px,calc(var(--vw,1vw) * 26),480px));margin:4px auto 12px;filter:drop-shadow(0 0 10px rgba(255,240,225,.85)) drop-shadow(0 0 2px rgba(255,240,225,.9))}
-.tag{font:italic 600 13px/1.5 Montserrat,sans-serif;letter-spacing:.3em;color:#4a2140;margin:0 auto 18px;max-width:30ch}
+.tag{font:italic 700 15px/1.5 Montserrat,sans-serif;letter-spacing:.28em;color:#5a0f3c;margin:0 auto 18px;max-width:30ch;text-shadow:0 0 12px rgba(255,242,230,1),0 0 5px rgba(255,242,230,1),0 0 2px rgba(255,242,230,1)}
 .cue{position:absolute;left:0;right:0;margin:auto;width:max-content;bottom:16px;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 10px Montserrat;letter-spacing:.3em;color:#fff8ee;text-shadow:0 1px 6px rgba(40,10,30,.6);text-decoration:none;z-index:6;opacity:0;transition:opacity 1s}
 .cue.on{opacity:1}
 .skip{position:absolute;right:clamp(16px,calc(var(--vw,1vw) * 2.4),36px);bottom:16px;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,248,238,.6);background:rgba(58,31,51,.35);color:#fff8ee;font:600 10px Montserrat,sans-serif;letter-spacing:.24em;cursor:pointer;z-index:7;opacity:0;pointer-events:none;transition:opacity .6s;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
@@ -84,6 +84,7 @@ p{margin:0 0 14px;max-width:62ch}
 .skip svg{width:10px;height:10px}
 .cue i{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#d9ad55 45%,#8a5e17);animation:bob 1.6s infinite}
 .storyx{display:none}
+@media (max-aspect-ratio:9/10){.corners{font-size:10px;letter-spacing:.22em}.cl .logo{width:40px}.call{top:clamp(110px,17svh,190px)}.cue{bottom:76px}.cue span{max-width:none}}
 @keyframes flick{0%,100%{opacity:.85}22%{opacity:1}40%{opacity:.72}63%{opacity:.95}80%{opacity:.78}}
 @keyframes bob{50%{transform:translateY(6px)}}
 @keyframes veil{to{opacity:0}}
@@ -99,6 +100,15 @@ p{margin:0 0 14px;max-width:62ch}
  .glow{left:26.3%;top:15%;width:16%}
  .call{left:calc(56% - calc(var(--vw,1vw) * 21));right:auto;width:calc(var(--vw,1vw) * 42);top:clamp(36px,calc(var(--vh,1vh) * 7),80px)}
  .tag{max-width:none;margin-bottom:14px}
+ .srail{display:flex;align-items:center;gap:14px;position:absolute;left:clamp(16px,calc(var(--vw,1vw) * 2.4),36px);bottom:22px;z-index:7;opacity:0;pointer-events:none;transition:opacity .6s}
+ .srail.on{opacity:1;pointer-events:auto}
+ .srb{display:flex;gap:9px}
+ .srb button{width:16px;height:16px;border-radius:50%;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(243,222,228,.8) 60%);box-shadow:0 2px 6px rgba(40,10,30,.35);transition:transform .25s}
+ .srb button.past{background:radial-gradient(circle at 35% 30%,#fff3c4,#d9ad55 45%,#8a5e17)}
+ .srb button.on{transform:scale(1.3);background:radial-gradient(circle at 35% 30%,#fff3c4,#d9ad55 45%,#8a5e17);outline:2px solid #fff8ee;outline-offset:3px}
+ .srb button:hover{transform:scale(1.3)}
+ .srb button:focus-visible{outline:3px solid #d9ad55;outline-offset:3px}
+ .srl{font:600 10px Montserrat,sans-serif;letter-spacing:.3em;color:#fff8ee;text-shadow:0 1px 6px rgba(40,10,30,.7)}
  .storyx{display:block;position:absolute;left:clamp(24px,calc(var(--vw,1vw) * 5.5),90px);top:max(96px,calc(var(--vh,1vh) * 15));width:min(760px,calc(var(--vw,1vw) * 40.5));z-index:6;color:#3a1f33;opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
  .storyx.on{opacity:1;transform:none}
  .storyx:not(.on){pointer-events:none}
@@ -255,12 +265,11 @@ p{margin:0 0 14px;max-width:62ch}
     </div>
   </div>
   <div class="call" id="call">
-    <p class="std">SAVE THE DATE</p>
     <h1 class="ttl"><span class="vh">Krewe de 30</span><img class="wm" src="krewe-wordmark.webp" alt="" width="1600" height="434"></h1>
     <p class="tag">SUIT UP SO SOMEBODY ELSE CAN</p>
-    <a class="btn" id="join1" href="#tickets">Join the Krewe</a>
   </div>
-  <a class="cue" id="cue" href="#feast"><span>SCROLL</span><i></i></a>
+  <a class="cue" id="cue" href="#feast"><span>SCROLL TO JOIN THE KREWE</span><i></i></a>
+  <nav class="srail" id="srail" aria-label="Jump to a scene"><div class="srb" id="srb"></div><span class="srl" id="srl" aria-hidden="true"></span></nav>
   <button class="skip" id="skip" type="button" aria-label="Skip the scenes and go to the event details">SKIP THE SCENES <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
 </header>
 </div>
@@ -660,6 +669,26 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
  .prail button.on{transform:scale(1.15);outline:2px solid #5a2a52;outline-offset:3px}
  .prail button:focus-visible{outline:3px solid var(--vgold);outline-offset:3px}
 }
+@media (max-aspect-ratio:9/10){
+ main section#plan{padding:0}
+ #plan .linestage,#plan .visrow{display:none}
+ #plan .pvid{display:block;position:relative;height:calc(var(--vh,1vh) * 100);overflow:hidden;background:#d9b3bd}
+ .art3{position:absolute;left:50%;top:50%;width:max(calc(var(--vw,1vw) * 100),calc(calc(var(--vh,1vh) * 100) * 9 / 16));aspect-ratio:9/16;transform:translate(-50%,-50%)}
+ .art3>img,.art3>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+ .art3>video{opacity:0;transition:opacity .4s}
+ .art3>video.on{opacity:1}
+ .pvid .ptitle{left:16px;top:16px;font-size:clamp(38px,calc(var(--vw,1vw) * 11),60px);z-index:4}
+ .pvid .ptitle span{font-size:.24em}
+ .pvid #pskip{top:20px;bottom:auto;right:12px;min-height:34px;padding:0 12px;font-size:9px;letter-spacing:.2em}
+ .pvid .pbox{z-index:5;left:12px;right:12px;top:auto;bottom:58px;width:auto;padding:16px 18px 18px;border-radius:14px}
+ .pvid .pbox b{font-size:clamp(22px,calc(var(--vw,1vw) * 6.4),30px)}
+ .pvid .pbox p{font-size:14px;line-height:1.5}
+ .prail{position:absolute;left:12px;right:12px;bottom:14px;display:flex;justify-content:center;gap:8px;z-index:6}
+ .prail button{width:34px;height:34px;flex:none;border-radius:50%;border:0;padding:0;cursor:pointer;font:700 10px/1 "Cormorant Garamond",serif;color:#5a2a52;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.88),rgba(243,222,228,.8) 60%);box-shadow:0 3px 8px rgba(40,10,30,.28);transition:transform .25s}
+ .prail button.past{color:#3a2408;background:radial-gradient(circle at 35% 30%,#fff3c4,#d9ad55 45%,#8a5e17)}
+ .prail button.on{transform:scale(1.12);outline:2px solid #5a2a52;outline-offset:2px}
+ .pvid #pcue{display:none}
+}
 @media(max-width:700px){
  .linewrap{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
  .linewrap::-webkit-scrollbar{display:none}
@@ -758,6 +787,7 @@ footer a{color:#d8cbbf}
   <p>AN ATLAS CREATIVE STUDIOS PRODUCTION</p>
   <p style="letter-spacing:.06em"><a href="https://theatlasstudios.com">theatlasstudios.com</a></p>
   <p style="margin-top:18px"><button class="btn gold share" type="button">Share with your krewe</button></p>
+  <p style="margin-top:12px;letter-spacing:.06em"><a href="krewe-flyer-story.jpg" download="Krewe_de_30_flyer.jpg">Save the flyer</a></p>
 </footer>
 </main>
 
@@ -1003,6 +1033,7 @@ function finishMarch(){
   letter.classList.remove('go'); letter.classList.add('done');
   vm.classList.remove('on'); glow.style.opacity=1;
   call.classList.add('on'); cue.classList.add('on'); skipBtn.classList.add('on');
+  setTimeout(ui,0);   // brings in the scene rail once the script has finished loading
 }
 function startMarch(){
   if(!land()||reduceMotion){ finishMarch(); return; }
@@ -1058,6 +1089,7 @@ function ui(){
   call.classList.toggle('on',marchDone&&st);
   cue.classList.toggle('on',marchDone&&!mv&&stop<LAST);   // a scroll hint at every scene, not just the first
   corners.style.opacity=mv?0:1;
+  srUp();
   skipBtn.classList.toggle('on',marchDone&&!(!mv&&stop===LAST));   // skip: on at every scene until the last, on phones and laptops
   storyx.classList.toggle('on',(!mv&&stop===1)||early===1);
   causex.classList.toggle('on',(!mv&&stop===2)||early===2);
@@ -1069,6 +1101,22 @@ function ui(){
   letter.style.visibility=st?'visible':'hidden';
   glow.style.opacity=st&&marchDone?1:0;
 }
+// scene rail: jump to any scene; a neighbor plays its move, anything farther cuts straight there
+const SCN=['THE STREET','THE STORY','THE CAUSE','THE FEAST','THE TICKETS','THE FINALE'], srail=$('srail'), srl=$('srl');
+$('srb').innerHTML=SCN.map((n,i)=>`<button type="button" data-i="${i}" aria-label="Go to ${n.toLowerCase()}"></button>`).join('');
+const srbs=[...$('srb').children]; let srHover=-1;
+function srUp(){ const at=mv?(mv.dir>0?mv.i+1:mv.i):stop;
+  srail.classList.toggle('on',marchDone);
+  srbs.forEach((b,i)=>{ b.classList.toggle('on',i===at); b.classList.toggle('past',i<at); b.setAttribute('aria-current',i===at?'step':'false'); });
+  srl.textContent=SCN[srHover>=0?srHover:at]; }
+srbs.forEach(b=>{ const i=+b.dataset.i;
+  b.addEventListener('mouseenter',()=>{ srHover=i; srUp(); }); b.addEventListener('mouseleave',()=>{ srHover=-1; srUp(); });
+  b.addEventListener('click',()=>{ if(!marchDone){ vm.pause(); finishMarch(); }
+    if(scrollY>2) scrollTo(0,0);
+    const at=mv?(mv.dir>0?mv.i+1:mv.i):stop;
+    if(i===at) return;
+    if(!mv && Math.abs(i-stop)===1){ ask(i>stop?1:-1); return; }
+    arrive(i); }); });
 function arrive(s,keep){
   tok++; mv=null; early=null; stop=s; ALLV.forEach(v=>v.pause());
   if(s===0){ showVid(null); at.classList.remove('on'); fit.classList.remove('on'); gdn.classList.remove('on'); }
@@ -1156,8 +1204,6 @@ cue.addEventListener('click',e=>{ if(land()){ e.preventDefault(); ask(1); } });
 skipBtn.addEventListener('click',()=>{ if(!marchDone){ vm.pause(); finishMarch(); } if(land()) arrive(LAST);
   const next=[...document.querySelectorAll('main section')].find(x=>x.offsetParent&&!x.hidden);
   if(next) requestAnimationFrame(()=>next.scrollIntoView({behavior:'smooth',block:'start'})); });
-// Join the Krewe on laptops: go to the mask wall to pick a tier (the ticket cards only show on phones)
-$('join1').addEventListener('click',e=>{ if(!land()) return; e.preventDefault(); if(!marchDone){vm.pause();finishMarch();} arrive(4); });
 $('join2').addEventListener('click',e=>{ if(!land()) return; e.preventDefault(); if(!mv&&stop===5) go(4,-1); else arrive(4); });
 // jumping down the page any other way (a link, the scrollbar) lands on the finale
 addEventListener('scroll',()=>{ if(land() && scrollY>2 && !atEnd()){ if(!marchDone){vm.pause();finishMarch();} arrive(LAST); } },{passive:true});
@@ -1171,14 +1217,15 @@ function placeCall(){
 addEventListener('resize',()=>{ loadMoves(); placeCall(); ui(); });
 placeCall(); document.fonts&&document.fonts.ready.then(placeCall); addEventListener('load',placeCall);
 ui();
-// ===== the plan on laptops: the second line, one scroll per marcher =====
+// ===== the plan: the second line, one scroll per marcher (laptops 16:9, phones held upright 9:16) =====
 // stop k (0 to 6) puts step k's marcher at center left. Move i goes from stop i-1 to stop i; back i is the same move played in reverse.
 // Every clip starts and ends on its stop's painting, so handoffs line up. The finale plays once, then her beckon loops.
 {
+  const pOn=()=>land()||matchMedia('(max-aspect-ratio: 9/10)').matches, pp=()=>land()?'':'p';   // phones play their own tall crops of the same clips
   const pv=$('pvid'), pst=$('pstill'), vL=$('ploop'), vM=$('pmove'), card=$('pcard'), prail=$('prail'), pcue=$('pcue'), pskip=$('pskip'), psec=$('plan');
-  const LOOP=k=>k===6?'krewe-parade-beckon.mp4':`krewe-parade-loop${k+1}.mp4`;
-  const MOVE=(i,d)=>d>0?`krewe-parade-move${i}.mp4`:`krewe-parade-back${i}.mp4`;
-  const STILL=k=>`krewe-parade-${k+1}.webp`;
+  const LOOP=k=>k===6?`krewe-parade-${pp()}beckon.mp4`:`krewe-parade-${pp()}loop${k+1}.mp4`, FIN=()=>`krewe-parade-${pp()}finale.mp4`;
+  const MOVE=(i,d)=>d>0?`krewe-parade-${pp()}move${i}.mp4`:`krewe-parade-${pp()}back${i}.mp4`;
+  const STILL=k=>`krewe-parade-${pp()}${k+1}.webp`;
   let ps=0, busy=false, started=false, skipUntil=0;
   prail.innerHTML=steps.map((x,i)=>`<button type="button" data-i="${i}" aria-label="${x.d}, ${x.t}">${x.d}</button>`).join('');
   const rb=[...prail.children];
@@ -1190,14 +1237,14 @@ ui();
     pcue.classList.toggle('on',k<6); pskip.classList.add('on');
   }
   const pre={}; function preload(src){ if(pre[src]) return; const v=document.createElement('video'); v.muted=true; v.preload='auto'; v.src=src; pre[src]=v; }
-  function preNext(){ if(ps<6){ preload(MOVE(ps+1,1)); preload(ps+1===6?'krewe-parade-finale.mp4':LOOP(ps+1)); } if(ps>0){ preload(MOVE(ps,-1)); preload(LOOP(ps-1)); } }
+  function preNext(){ if(ps<6){ preload(MOVE(ps+1,1)); preload(ps+1===6?FIN():LOOP(ps+1)); } if(ps>0){ preload(MOVE(ps,-1)); preload(LOOP(ps-1)); } }
   function hideMove(){ vM.style.transition='none'; vM.classList.remove('on'); void vM.offsetWidth; vM.style.transition=''; vM.pause(); }
   function arriveP(k,dir){
     ps=k; pst.src=STILL(k); show(k); preNext();
     if(reduceMotion){ hideMove(); vL.classList.remove('on'); busy=false; return; }
     const intro=k===6&&dir>0;
     vL.onended=intro?()=>{ vL.onended=null; vL.loop=true; vL.src=LOOP(6); vL.play().catch(()=>{}); }:null;
-    vL.loop=!intro; vL.src=intro?'krewe-parade-finale.mp4':LOOP(k);
+    vL.loop=!intro; vL.src=intro?FIN():LOOP(k);
     vL.play().then(()=>{ vL.classList.add('on'); hideMove(); busy=false; }).catch(()=>{ hideMove(); busy=false; });
   }
   function go(dir){
@@ -1215,19 +1262,19 @@ ui();
   }
   function jump(k){ if(busy||k===ps) return; if(Math.abs(k-ps)===1){ go(k>ps?1:-1); return; } busy=true; vL.classList.remove('on'); hideMove(); arriveP(k,0); }
   rb.forEach(b=>b.addEventListener('click',()=>jump(+b.dataset.i)));
-  card.addEventListener('click',e=>{ const j=e.target.closest('#pjoin'); if(!j||!land()) return; e.preventDefault(); scrollTo(0,0); if(!marchDone){ vm.pause(); finishMarch(); } arrive(4); });
+  card.addEventListener('click',e=>{ const j=e.target.closest('#pjoin'); if(!j||!land()) return;   /* phones: the link scrolls to the ticket cards */ e.preventDefault(); scrollTo(0,0); if(!marchDone){ vm.pause(); finishMarch(); } arrive(4); });
   pskip.addEventListener('click',()=>{ skipUntil=performance.now()+1600; let n=psec.nextElementSibling; while(n&&(n.tagName!=='SECTION'||!n.offsetParent)) n=n.nextElementSibling; (n||psec).scrollIntoView({behavior:'smooth',block:'start'}); });
   const top=()=>psec.getBoundingClientRect().top;
-  pcue.addEventListener('click',e=>{ if(!land()) return; e.preventDefault(); if(Math.abs(top())>4) scrollBy(0,top()); else go(1); });
+  pcue.addEventListener('click',e=>{ if(!pOn()) return; e.preventDefault(); if(Math.abs(top())>4) scrollBy(0,top()); else go(1); });
   // start and pause with visibility
-  new IntersectionObserver(es=>es.forEach(e=>{ if(!land()) return;
+  new IntersectionObserver(es=>es.forEach(e=>{ if(!pOn()) return;
     if(e.isIntersecting){ if(!started){ started=true; arriveP(ps,0); } else if(!busy && !reduceMotion) vL.play().catch(()=>{}); }
     else { vL.pause(); } }),{threshold:.35}).observe(pv);
   // input: while the section fills the screen, one gesture moves the line one marcher; at either end the page scrolls on
-  const engaged=()=>land() && Math.abs(top())<=4 && performance.now()>skipUntil;
+  const engaged=()=>pOn() && Math.abs(top())<=4 && performance.now()>skipUntil;
   let lastW=0, used=false;
   addEventListener('wheel',e=>{
-    if(!land() || performance.now()<skipUntil || Math.abs(e.deltaY)<1) return;
+    if(!pOn() || performance.now()<skipUntil || Math.abs(e.deltaY)<1) return;
     const now=performance.now(), fresh=now-lastW>220; lastW=now; if(fresh) used=false;
     const t=top(), dir=e.deltaY>0?1:-1;
     if(Math.abs(t)<=4){
@@ -1237,7 +1284,7 @@ ui();
       else if(dir<0 && t<-4 && t>-innerHeight*0.45 && ps>0){ e.preventDefault(); scrollBy(0,t); used=true; }
   },{passive:false});
   let lastTop=null;
-  addEventListener('scroll',()=>{ if(!land()){ lastTop=null; return; } const t=top();
+  addEventListener('scroll',()=>{ if(!pOn()){ lastTop=null; return; } const t=top();
     if(lastTop!==null && performance.now()>skipUntil){
       if(lastTop>4 && t<-4 && ps<6 && t>-innerHeight) scrollBy(0,t);          // flew past going down: settle on the parade
       else if(lastTop<-4 && t>4 && ps>0 && t<innerHeight) scrollBy(0,t);     // flew past going up
@@ -1251,6 +1298,9 @@ ui();
   addEventListener('touchstart',e=>{ ty2=engaged()?e.touches[0].clientY:null; tu2=false; },{passive:true});
   addEventListener('touchmove',e=>{ if(ty2===null) return; const dy=ty2-e.touches[0].clientY, dir=dy>0?1:-1;
     if((dir>0&&ps<6)||(dir<0&&ps>0)){ e.preventDefault(); if(!tu2&&Math.abs(dy)>24){ tu2=true; go(dir); } } },{passive:false});
+  let lastMode=pp();
+  addEventListener('resize',()=>{ if(pp()===lastMode) return; lastMode=pp(); if(!pOn()) return; pst.src=STILL(ps); if(started){ vL.classList.remove('on'); hideMove(); busy=false; arriveP(ps,0); } });
+  if(pOn()) pst.src=STILL(0);
   show(0);
 }
 // bead rail: page progress
