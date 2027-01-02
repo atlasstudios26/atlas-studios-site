@@ -42,6 +42,8 @@ p{margin:0 0 14px;max-width:62ch}
 .velvet h2{color:var(--ivory)}.velvet .sub{color:var(--ivory)}.velvet .sub em{color:var(--vgold)}
 .logo{display:inline-block;aspect-ratio:600/504;background:currentColor;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
 .plaster{background:linear-gradient(rgba(244,230,223,.5),rgba(244,230,223,.5)),url(krewe-plaster.jpg) center/640px,#f4e6df}
+.wm{display:block;width:100%;height:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -71,7 +73,7 @@ p{margin:0 0 14px;max-width:62ch}
 .call{position:absolute;left:0;right:0;top:clamp(84px,13svh,150px);text-align:center;padding:0 20px;z-index:6;opacity:0;transform:translateY(14px);transition:opacity 1s,transform 1s}
 .call.on{opacity:1;transform:none}
 .std{font:600 12px Montserrat,sans-serif;letter-spacing:.32em;color:#8a5f1c;margin:0 0 6px}
-.ttl{font:400 clamp(44px,calc(var(--vw,1vw) * 4.6),76px)/1.05 "Pinyon Script",cursive;color:#5a2a52;margin:0 0 8px;letter-spacing:0;text-transform:none;text-shadow:0 0 14px rgba(255,240,225,.85),0 0 3px rgba(255,240,225,.9)}
+.ttl{width:min(calc(var(--vw,1vw) * 86),clamp(260px,calc(var(--vw,1vw) * 26),480px));margin:4px auto 12px;filter:drop-shadow(0 0 10px rgba(255,240,225,.85)) drop-shadow(0 0 2px rgba(255,240,225,.9))}
 .tag{font:italic 600 13px/1.5 Montserrat,sans-serif;letter-spacing:.3em;color:#4a2140;margin:0 auto 18px;max-width:30ch}
 .cue{position:absolute;left:0;right:0;margin:auto;width:max-content;bottom:16px;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 10px Montserrat;letter-spacing:.3em;color:#fff8ee;text-shadow:0 1px 6px rgba(40,10,30,.6);text-decoration:none;z-index:6;opacity:0;transition:opacity 1s}
 .cue.on{opacity:1}
@@ -148,7 +150,7 @@ p{margin:0 0 14px;max-width:62ch}
  #title2{display:block;position:absolute;left:30%;top:65%;width:48%;text-align:center;z-index:4;pointer-events:none;opacity:0;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/260% 100% no-repeat}
  #title2.go{opacity:1;animation:brush 2.6s cubic-bezier(.5,0,.3,1) forwards}
  #title2::before{content:"";position:absolute;left:-8%;right:-8%;top:-14%;bottom:-6%;background:radial-gradient(closest-side,rgba(255,238,228,.82),rgba(255,238,228,.5) 55%,transparent);z-index:-1}
- #title2 .fn{font:400 7.2cqw/1 "Pinyon Script",cursive;color:#5e2248;margin:0;letter-spacing:0;text-transform:none;-webkit-text-stroke:.16cqw #5e2248;paint-order:stroke fill;text-shadow:.05cqw .07cqw 0 #d9a943,-.04cqw -.03cqw 0 #f6d488,0 0 .7cqw rgba(255,244,234,.95),.12cqw .16cqw .2cqw rgba(58,20,40,.35)}
+ #title2 .fn{width:62%;margin:0 auto;filter:drop-shadow(0 0 .6cqw rgba(255,244,234,.95)) drop-shadow(.1cqw .14cqw .16cqw rgba(58,20,40,.35))}
  #title2 .fs{font:700 1.75cqw/1 "Cormorant Garamond",serif;letter-spacing:.2em;text-transform:uppercase;color:#6b2c52;margin:.7cqw 0 1.1cqw;max-width:none;text-shadow:0 0 .5cqw rgba(255,244,234,.95),0 0 .2cqw rgba(255,244,234,.95)}
  #title2 .btn{min-height:0;height:2.7cqw;padding:0 1.9cqw;font-size:.92cqw;pointer-events:none}
  #title2.go .btn{pointer-events:auto}
@@ -198,7 +200,7 @@ p{margin:0 0 14px;max-width:62ch}
     <video class="w layer" id="vscrub5" muted playsinline preload="auto"></video>
     <video class="w layer" id="vrev5" muted playsinline preload="auto"></video>
     <img class="w layer" id="finale" src="finale.jpg" alt="Painting of Avery Jordan in a plum velvet double breasted suit and a gold half mask, smirking beside the wall of Mardi Gras masks">
-    <div id="title2"><p class="fn">Krewe de 30</p><p class="fs">Suit up so somebody else can</p><a class="btn" id="join2" href="#tickets">Join the Krewe</a></div>
+    <div id="title2"><p class="fn"><span class="vh">Krewe de 30</span><img class="wm" src="krewe-wordmark.webp" alt="" width="1600" height="434"></p><p class="fs">Suit up so somebody else can</p><a class="btn" id="join2" href="#tickets">Join the Krewe</a></div>
     <video class="w layer on" id="vmarch" muted playsinline preload="auto" poster="march-poster.jpg"></video>
     <div id="letter" aria-hidden="true"></div>
     <i class="glow" id="glow"></i>
@@ -253,7 +255,7 @@ p{margin:0 0 14px;max-width:62ch}
   </div>
   <div class="call" id="call">
     <p class="std">SAVE THE DATE</p>
-    <h1 class="ttl">Krewe de 30</h1>
+    <h1 class="ttl"><span class="vh">Krewe de 30</span><img class="wm" src="krewe-wordmark.webp" alt="" width="1600" height="434"></h1>
     <p class="tag">SUIT UP SO SOMEBODY ELSE CAN</p>
     <a class="btn" id="join1" href="#tickets">Join the Krewe</a>
   </div>
@@ -266,7 +268,7 @@ p{margin:0 0 14px;max-width:62ch}
 <main>
 <style>
 main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((calc(var(--vw,1vw) * 100) - 1180px) / 2))}
-@media (min-aspect-ratio:9/10) and (min-height:501px){.mobstory,#feast,#tickets{display:none}}
+@media (min-aspect-ratio:9/10) and (min-height:501px){.mobstory,#feast,#cause,#tickets{display:none}}
 </style>
 
 <style>
@@ -375,7 +377,6 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
     <button class="btn ghost share" type="button">Share with your krewe</button>
   </div>
 </section>
-
 <section id="whofor" class="plaster">
   <h2>Who It's For</h2>
   <p class="sub">Avery turns 30. <em>So does Agape.</em></p>
@@ -393,7 +394,7 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
 <style>
 .who{display:grid;gap:32px 56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
 .wlogo{display:block;height:56px;width:auto;margin:0 0 18px}
-.wlead{font:italic 500 clamp(22px,2.4vw,30px)/1.3 "Cormorant Garamond",serif;color:var(--plum);max-width:34ch}
+.wlead{font:italic 500 clamp(22px,calc(var(--vw,1vw) * 2.4),30px)/1.3 "Cormorant Garamond",serif;color:var(--plum);max-width:34ch}
 .wpill{list-style:none;padding:0;margin:22px 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
 .wpill li{border-top:2px solid var(--gold);padding-top:10px;color:var(--soft);font-size:14px}
 .wpill b{display:block;font:600 22px/1.2 "Cormorant Garamond",serif;color:var(--plum)}
@@ -402,18 +403,14 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
 .wph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;box-shadow:0 12px 26px rgba(60,30,40,.18)}
 .wph img:first-child{grid-column:1/3;aspect-ratio:16/10}
 .wlogo[hidden],.wph[hidden]{display:none}
-.fkrow{margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(217,173,85,.25)}
-.fkrow .k2{margin:0 0 10px;color:var(--vgold)}
-.fkrow .k2 .fkc{display:inline;margin-left:10px;font:inherit;letter-spacing:inherit;color:#cdbfb3}
-.fkrow .fk{margin:0 0 12px}.fkrow .fk:empty{display:none}
-.fkrow #fke{font-size:15px;line-height:1.55;color:#e3d6cc;max-width:34em;margin:0}
-#tracker .give{gap:12px 14px}#tracker .give #givenote{flex-basis:100%}
-#tracker .give .btn{padding:0 22px}
+.fkrow{margin:34px 0 30px;padding-top:26px;border-top:1px solid rgba(217,173,85,.25)}
+.fkrow .k2{margin:0 0 8px}
+.fkrow #fke{color:#cdbfb3}
+.fkrow .fkc{color:var(--vgold)}
 .ploc{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 22px;padding:0;list-style:none}
 .ploc li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:600 12px Montserrat,sans-serif;letter-spacing:.1em;color:var(--soft)}
 .chip{display:inline-block;margin:0 0 18px;padding:6px 14px;border-radius:999px;background:var(--plum);color:#fbf3ee;font:700 11px Montserrat,sans-serif;letter-spacing:.18em}
 </style>
-
 <section id="tracker" class="velvet">
   <div class="stxt1">
   <p class="livek"><i></i>LIVE FUNDRAISING TRACKER</p>
@@ -436,20 +433,22 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
   </div>
   <div class="stxt2">
   <div class="legend"><span id="lg0">$0</span><span id="lg1">$5,000 GOAL · THE LANTERNS LIGHT</span><span id="lg2">$10,000 STRETCH · THE WHOLE STREET LIGHTS UP</span></div>
-  <p class="note" style="color:#cdbfb3"><span class="live" id="live" hidden>LIVE</span>Every ticket, gift and sponsorship counts toward the total raised, and a bead lights for every $100. Once the night is paid for, every dollar left goes to Agape. The final total is revealed live at the Feast.</p>
+  <p class="note" style="color:#cdbfb3"><span class="live" id="live" hidden>LIVE</span>Every ticket, gift and sponsorship counts toward the total raised, and a bead lights for every $100. Once the night is paid for, every dollar left goes to Agape. The final total is revealed live at the Feast. The gold beads at each end belong to the Founding Krewe.</p>
+  </div>
+  <div class="stxt3">
   <div class="fkrow">
-    <p class="k2">THE FOUNDING KREWE <span class="fkc" id="fkc"></span></p>
+    <p class="k2">THE FOUNDING KREWE</p>
+    <p class="fkc" id="fkc"></p>
     <div class="fk" id="fk"></div>
-    <p id="fke">Thirty friends, $100 each, before the doors open: entry, the tee, the custom beads, and your name on one of the gold beads at each end of the strand.</p>
+    <p id="fke">Thirty friends, $100 each, before the doors open. Entry to the Feast, the Krewe de 30 tee, the custom beads and your name on a gold bead in the Strand.</p>
+    <a class="btn gold" href="mailto:averyjordanj@gmail.com?subject=Join%20the%20Founding%20Krewe">Join the Founding Krewe</a>
   </div>
   <div class="give">
-    <a class="btn gold" href="mailto:averyjordanj@gmail.com?subject=Join%20the%20Founding%20Krewe">Join the Founding Krewe</a>
     <a class="btn gold" id="give" href="#" aria-disabled="true">Give directly to Agape</a>
     <p class="note" id="givenote" style="color:#cdbfb3;margin:0">Direct, tax deductible gifts go straight to Agape Youth &amp; Family Center. A direct gift does not include entry to the Feast. Link coming soon.</p>
   </div>
   </div>
 </section>
-
 <section id="plan" class="velvet" style="padding-top:0">
   <h2 class="sr">The Plan</h2>
   <div class="pvid" id="pvid">
@@ -479,7 +478,6 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
   </div>
   <div class="visrow"><p class="vis">◆ SPONSOR VISIBILITY</p><i class="logo" aria-hidden="true"></i></div>
 </section>
-
 <section id="tee" class="velvet" hidden>
   <h2>The Tee</h2>
   <p class="sub">Made for <em>the night</em></p>
@@ -524,6 +522,7 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
 }
 </style>
 
+
 <style>
 /* the strand: the flyer's balcony, fifty painted beads at $100 each */
 .raised{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:8px}
@@ -564,14 +563,16 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
  #tracker{display:grid;grid-template-columns:minmax(300px,1fr) auto;grid-template-rows:1fr 1fr;column-gap:clamp(28px,calc(var(--vw,1vw) * 3.2),60px);min-height:calc(var(--vh,1vh) * 100);padding:0 0 0 max(28px,calc((calc(var(--vw,1vw) * 100) - 1500px) / 2 + 28px));overflow:hidden}
  #tracker .stxt1{grid-column:1;grid-row:1;align-self:end;padding-bottom:18px}
  #tracker .stxt2{grid-column:1;grid-row:2;align-self:start;padding-top:18px;border-top:1px solid rgba(217,173,85,.25)}
- #tracker{grid-template-rows:1fr auto}
- #tracker .stxt2{padding-bottom:max(28px,calc(var(--vh,1vh) * 5))}
- #tracker .fkrow #fke{font-size:14px}
- #tracker .balcwrap{grid-column:2;grid-row:1/3;align-self:center;margin:0;border-radius:0;box-shadow:-24px 0 48px rgba(0,0,0,.45);width:min(calc(calc(var(--vh,1vh) * 100) * 1.5),calc(calc(var(--vw,1vw) * 100) - 470px - calc(var(--vw,1vw) * 6)),1700px)}
+ #tracker .balcwrap{grid-column:2;grid-row:1/3;align-self:center;margin:0;border-radius:0;box-shadow:-24px 0 48px rgba(0,0,0,.45);width:min(calc(calc(var(--vh,1vh) * 100) * 1.5),calc(calc(var(--vw,1vw) * 100) - 380px - calc(var(--vw,1vw) * 6)),1700px)}
  #tracker .legend{flex-direction:column;gap:6px}
  #tracker .note{margin:14px 0 0}
  #tracker .give{margin-top:18px}
  #tracker .raised b{font-size:clamp(40px,calc(var(--vw,1vw) * 3.6),60px)}
+ #tracker{grid-template-rows:minmax(0,calc(var(--vh,1vh) * 50)) minmax(0,calc(var(--vh,1vh) * 50)) auto;min-height:0}
+ #tracker .stxt3{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 56px;align-items:start;padding:clamp(36px,calc(var(--vh,1vh) * 6),72px) max(28px,calc((var(--vw,1vw) * 100 - 1500px) / 2 + 28px)) clamp(48px,calc(var(--vh,1vh) * 8),96px) 0;border-top:1px solid rgba(217,173,85,.22)}
+ #tracker .stxt3 .fkrow,#tracker .stxt3 .give{margin:0}
+ #tracker .stxt3 .fkrow{border-top:0;padding-top:0}
+ #tracker .stxt3 .give{flex-direction:column;align-items:flex-start}
 }
 .swipe{display:none;font:600 10px Montserrat;letter-spacing:.24em;color:#cdbfb3;margin:0 0 6px}
 .live{display:inline-flex;align-items:center;gap:6px;margin-right:10px;font:700 11px Montserrat;letter-spacing:.18em;color:#e0b45e}
@@ -588,6 +589,7 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
  .legend{flex-direction:column;gap:4px}
 }
 </style>
+
 
 
 <style>
@@ -657,21 +659,31 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
  .pbox{left:12px;right:12px;top:auto;bottom:12px;width:auto;padding:14px 16px}
 }
 </style>
+
 <style>
 .fk{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 22px}
 .fk span{display:inline-flex;align-items:center;min-height:40px;padding:8px 18px;border-radius:6px;background:linear-gradient(145deg,#ecca7d,#b4842f 45%,#e2bb68 70%,#9c6d22);color:#3a2408;font:700 15px/1.2 "Cormorant Garamond",serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.2),0 6px 14px rgba(60,30,0,.2);text-shadow:0 1px 0 rgba(255,240,200,.5)}
 .fkc{font:700 13px Montserrat;letter-spacing:.2em;color:var(--gold);margin:0 0 6px}
 </style>
 
+
 <style>
 .cause{display:grid;gap:30px 56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .cause a{color:var(--plum)}
 </style>
 
+
 <style>
 #partners{border-top:1px solid var(--line)}
 .pkgs{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-bottom:28px}
-.pkg{border:1px solid var(--line);border-radius:14px;padding:22px;background:light-dark(rgba(255,255,255,.45),rgba(0,0,0,.2))}
+.pkg{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,250,246,.6);transition:transform .35s,box-shadow .35s}
+.pkgb{padding:20px 22px 24px}
+.door{position:relative;aspect-ratio:4/3;overflow:hidden}
+.door img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%;transition:transform .6s,filter .6s;filter:saturate(.92) brightness(.96)}
+.door::after{content:"";position:absolute;left:11%;top:18%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,130,.75),rgba(255,190,90,.22) 40%,transparent 70%);mix-blend-mode:screen;opacity:0;transition:opacity .6s;pointer-events:none}
+.pkg:hover,.pkg:focus-within{transform:translateY(-4px);box-shadow:0 18px 36px rgba(60,20,40,.18)}
+.pkg:hover .door img,.pkg:focus-within .door img{transform:scale(1.04);filter:saturate(1.08) brightness(1.06)}
+.pkg:hover .door::after,.pkg:focus-within .door::after{opacity:1}
 .pkg.top{border-color:var(--gold)}
 .pkg b{display:block;font:600 26px/1.1 "Cormorant Garamond",serif;color:var(--plum)}
 .pkg em{display:block;font:600 14px Montserrat;font-style:normal;color:var(--gold);letter-spacing:.1em;margin:4px 0 12px}
@@ -724,14 +736,14 @@ details p{color:var(--soft)}
 
 <style>
 footer{padding:48px clamp(20px,calc(var(--vw,1vw) * 6),76px) 60px;text-align:center}
-footer b{display:block;font:400 clamp(40px,calc(var(--vw,1vw) * 6),56px)/1 "Pinyon Script",cursive;color:var(--vgold);margin-bottom:14px}
+footer b{display:block;width:min(calc(var(--vw,1vw) * 78),340px);margin:0 auto 16px}
 footer p{margin:6px auto;font:500 12px Montserrat;letter-spacing:.28em;color:#d8cbbf;max-width:none}
 footer a{color:#d8cbbf}
 .flogo{width:64px;color:var(--vgold);margin-bottom:18px}
 </style>
 <footer class="velvet">
   <i class="logo flogo" aria-label="Atlas Creative Studios"></i>
-  <b>Krewe de 30</b>
+  <b><span class="vh">Krewe de 30</span><img class="wm" src="krewe-wordmark-gold.webp" alt="" width="1600" height="434" loading="lazy"></b>
   <p style="font-style:italic;font-weight:600;color:var(--vgold)">SUIT UP SO SOMEBODY ELSE CAN</p>
   <p>AN ATLAS CREATIVE STUDIOS PRODUCTION</p>
   <p style="letter-spacing:.06em"><a href="https://theatlasstudios.com">theatlasstudios.com</a></p>
@@ -777,11 +789,11 @@ document.getElementById('tiers').innerHTML = tiers.map((t,i)=>`
   </div>`).join('');
 
 const pkgs = [
-  {n:'Partner', p:'$500', l:['2 tickets','Logo on this page and the night\'s screen','Thank you in the recap']},
-  {n:'Krewe Partner', p:'$1,000', l:['4 tickets','Everything in Partner','Logo on the Krewe de 30 tee','Feature in the recap film']},
-  {n:'Presenting Partner', p:'$2,500 · one only', l:['8 tickets','Everything in Krewe Partner','"Presented by" on every touchpoint','A moment on the mic'], top:true}
+  {n:'Partner', p:'$500', d:'plum', l:['2 tickets','Logo on this page and the night\'s screen','Thank you in the recap']},
+  {n:'Krewe Partner', p:'$1,000', d:'emerald', l:['4 tickets','Everything in Partner','Logo on the Krewe de 30 tee','Feature in the recap film']},
+  {n:'Presenting Partner', p:'$2,500 · one only', d:'gold', l:['8 tickets','Everything in Krewe Partner','"Presented by" on every touchpoint','A moment on the mic'], top:true}
 ];
-document.getElementById('pkgs').innerHTML = pkgs.map(k=>`<div class="pkg${k.top?' top':''}"><b>${k.n}</b><em>${k.p}</em><ul>${k.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('pkgs').innerHTML = pkgs.map(k=>`<div class="pkg${k.top?' top':''}"><div class="door"><img src="krewe-door-${k.d}.webp" alt="A painted ${k.d} French Quarter door" width="540" height="810" loading="lazy" decoding="async"></div><div class="pkgb"><b>${k.n}</b><em>${k.p}</em><ul>${k.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
 
 // the plan, as in the deck
 const steps = [
@@ -879,8 +891,8 @@ if(TEE_FRONT){ document.getElementById('teefront').src=TEE_FRONT; document.getEl
 // the Founding Krewe
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.getElementById('fk').innerHTML=FOUNDING.map(n=>`<span>${esc(n)}</span>`).join('');
-document.getElementById('fkc').textContent=`${Math.min(FOUNDING.length,30)} OF 30`;
-if(FOUNDING.length) document.getElementById('fke').textContent=FOUNDING.length>=30?'The Founding Krewe is complete. Thank you.':`${30-FOUNDING.length} spots left at $100 each: entry, the tee, the custom beads, and your name on one of the gold beads at each end of the strand.`;
+document.getElementById('fkc').textContent=`${Math.min(FOUNDING.length,30)} OF 30 FOUNDING MEMBERS`;
+if(FOUNDING.length) document.getElementById('fke').textContent=FOUNDING.length>=30?'The Founding Krewe is complete. Thank you.':`${30-FOUNDING.length} spots left at $100 each. Be part of the first strand.`;
 // Who It's For: Agape's logo and photos
 if(AGAPE_LOGO){ const l=document.getElementById('wlogo'); l.src=AGAPE_LOGO; l.hidden=false; }
 if(AGAPE_PHOTOS.length){ const w=document.getElementById('wph'); w.innerHTML=AGAPE_PHOTOS.slice(0,3).map(p=>`<img src="${esc(p.src)}" alt="${esc(p.alt||'Agape Youth and Family Center')}" loading="lazy" decoding="async">`).join(''); w.hidden=false; }
