@@ -557,7 +557,12 @@ main section{padding:clamp(60px,calc(var(--vw,1vw) * 9),104px) max(20px,calc((ca
  .art3>video{opacity:0;transition:opacity .4s}
  .art3>video.on{opacity:1}
  .pvid .ptitle{left:3.2%;top:4%;z-index:4}
- .pvid .pbox{z-index:5;top:clamp(20px,calc(var(--vh,1vh) * 4),44px);right:3%}
+ .pvid .pbox{z-index:5;top:clamp(56px,calc(var(--vh,1vh) * 10),120px);right:3.2%;width:min(720px,44%);padding:26px 32px 28px;border-radius:18px}
+ .pvid .pbox .d{font-size:14px;margin-bottom:10px}
+ .pvid .pbox .st{font-size:11px;padding:4px 12px}
+ .pvid .pbox b{font-size:clamp(32px,calc(var(--vw,1vw) * 2.9),46px);margin-bottom:10px}
+ .pvid .pbox p{font-size:clamp(16px,calc(var(--vw,1vw) * 1.3),20px);line-height:1.6}
+ .pvid .pbox .v{font-size:12px;margin-top:14px}
  .prail{position:absolute;left:3.2%;bottom:24px;display:flex;gap:10px;z-index:6}
  .prail button{width:36px;height:36px;border-radius:50%;border:0;padding:0;cursor:pointer;font:700 11px/1 "Cormorant Garamond",serif;color:#5a2a52;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),rgba(243,222,228,.75) 60%);box-shadow:0 3px 8px rgba(40,10,30,.28);transition:transform .25s}
  .prail button.past{color:#3a2408;background:radial-gradient(circle at 35% 30%,#fff3c4,#d9ad55 45%,#8a5e17)}
